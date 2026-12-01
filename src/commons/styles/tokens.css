@@ -1,0 +1,24 @@
+:root {
+  /* Color Guide */
+  --bg-color: #f4f4f4;
+  --sub-bg-color: #c1bc9e;
+  --main-font-color: #20201d;
+  --sub-font-color: #3a2c1f;
+  --sub-font2-color: #6a5746;
+
+  /* Font Family */
+  --font-aboreto: 'Aboreto', system-ui;
+  --font-pretendard: 'Pretendard', 'PretendardVariable', -apple-system,
+    BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+
+  /* Font Size */
+  --h1-font-size: 48px;
+  --h2-font-size: 40px;
+  --body-font-size: 16px;
+
+  /* System Guide Layout */
+  --layout-max-width: 1920px;
+  --layout-side-margin: 80px;
+  --header-height: 80px;
+  --header-dropdown-height: 184px;
+}

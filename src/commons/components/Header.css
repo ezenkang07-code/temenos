@@ -1,0 +1,233 @@
+.commons-header-spacer {
+  width: 100%;
+  height: var(--header-height);
+}
+
+.commons-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 40;
+  width: 100%;
+  height: var(--header-height);
+  background-color: var(--sub-bg-color);
+  transform: translateY(0);
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.commons-header--hidden {
+  transform: translateY(-100%);
+  pointer-events: none;
+}
+
+.commons-header__inner {
+  width: 100%;
+  max-width: var(--layout-max-width);
+  height: 100%;
+  margin: 0 auto;
+  padding: 0 var(--layout-side-margin);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.commons-header__logo {
+  font-size: 24px;
+  line-height: 1;
+  color: var(--main-font-color);
+  white-space: nowrap;
+}
+
+.commons-header__right {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  gap: 80px;
+}
+
+.commons-header__nav {
+  height: 100%;
+  display: flex;
+  align-items: center;
+}
+
+.commons-header__nav-list {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  gap: 80px;
+}
+
+.commons-header__nav-item {
+  position: relative;
+  height: 100%;
+  display: flex;
+  align-items: center;
+}
+
+.commons-header__link {
+  font-size: 16px;
+  line-height: 1;
+  color: var(--main-font-color);
+  white-space: nowrap;
+  transition: color 180ms ease;
+}
+
+.commons-header__link:hover {
+  color: var(--sub-font-color);
+}
+
+.commons-header__dropdown-bg {
+  position: absolute;
+  top: var(--header-height);
+  left: 0;
+  width: 100%;
+  height: var(--header-dropdown-height);
+  background-color: var(--sub-bg-color);
+  z-index: 30;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-6px);
+  pointer-events: none;
+  transition:
+    opacity 200ms ease,
+    transform 200ms ease,
+    visibility 200ms ease;
+}
+
+.commons-header__submenu {
+  position: absolute;
+  top: var(--header-height);
+  left: 0;
+  z-index: 31;
+  padding-top: 20px;
+  padding-bottom: 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-6px);
+  pointer-events: none;
+  transition:
+    opacity 200ms ease,
+    transform 200ms ease,
+    visibility 200ms ease;
+}
+
+.commons-header--open .commons-header__dropdown-bg,
+.commons-header--open .commons-header__submenu {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.commons-header__sublink {
+  display: block;
+  font-family: var(--font-pretendard);
+  font-size: 16px;
+  font-weight: 300;
+  line-height: 1;
+  color: var(--main-font-color);
+  white-space: nowrap;
+  transition: color 180ms ease;
+}
+
+.commons-header__sublink:hover {
+  color: var(--sub-font-color);
+}
+
+.commons-header__reserve-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 10px;
+  background-color: var(--main-font-color);
+  color: var(--bg-color);
+  font-family: var(--font-pretendard);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.2;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 180ms ease;
+}
+
+.commons-header__reserve-btn:hover {
+  background-color: var(--sub-font-color);
+}
+
+.commons-header__menu-btn {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid rgba(32, 32, 29, 0.25);
+  background: transparent;
+  color: var(--main-font-color);
+  cursor: pointer;
+}
+
+.commons-header__mobile-drawer {
+  display: none;
+}
+
+@media (max-width: 1120px) {
+  .commons-header__inner {
+    padding: 0 32px;
+  }
+
+  .commons-header__right,
+  .commons-header__nav-list {
+    gap: 40px;
+  }
+}
+
+@media (max-width: 960px) {
+  .commons-header__inner {
+    padding: 0 20px;
+  }
+
+  .commons-header__right,
+  .commons-header__dropdown-bg {
+    display: none;
+  }
+
+  .commons-header__menu-btn {
+    display: inline-flex;
+  }
+
+  .commons-header__mobile-drawer {
+    position: relative;
+    z-index: 30;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding: 20px 20px 24px;
+    background-color: var(--sub-bg-color);
+    border-top: 1px solid rgba(32, 32, 29, 0.14);
+  }
+
+  .commons-header__mobile-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .commons-header__mobile-group {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .commons-header__mobile-subnav {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding-left: 12px;
+  }
+}
