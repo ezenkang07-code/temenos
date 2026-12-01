@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { Menu, X } from 'lucide-react';
+import { ChevronDown, Menu, X } from 'lucide-react';
 import './Header.css';
 
 export interface SubNavItem {
@@ -68,24 +68,45 @@ export function Header({
   onReserveClick,
 }: HeaderProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [openMobileGroup, setOpenMobileGroup] = useState<string | null>(
+    navItems[0]?.label ?? null,
+  );
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const [isHidden, setIsHidden] = useState(false);
   const [isInKv, setIsInKv] = useState(variant === 'kv');
+  const headerRef = useRef<HTMLElement | null>(null);
   const lastScrollY = useRef(0);
 
   useEffect(() => {
+    const getHeaderHeight = () => headerRef.current?.offsetHeight || 80;
+
     const updateKvState = () => {
       if (variant !== 'kv') {
         setIsInKv(false);
         return;
       }
 
+      const headerHeight = getHeaderHeight();
       const kvEl = document.getElementById('kv');
       if (kvEl) {
         const rect = kvEl.getBoundingClientRect();
-        setIsInKv(rect.bottom > 80);
+        setIsInKv(rect.bottom > headerHeight);
       } else {
-        setIsInKv(window.scrollY < Math.max(1, window.innerHeight - 80));
+        setIsInKv(window.scrollY < Math.max(1, window.innerHeight - headerHeight));
+      }
+    };
+
+    const handleResize = () => {
+      if (window.innerWidth > 960) {
+        setMobileOpen(false);
+      }
+      updateKvState();
+    };
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setMobileOpen(false);
+        setDropdownOpen(false);
       }
     };
 
@@ -95,10 +116,11 @@ export function Header({
     const handleScroll = () => {
       updateKvState();
 
+      const headerHeight = getHeaderHeight();
       const currentScrollY = window.scrollY;
       const diff = currentScrollY - lastScrollY.current;
 
-      if (currentScrollY <= 80 || mobileOpen) {
+      if (currentScrollY <= headerHeight || mobileOpen) {
         setIsHidden(false);
         lastScrollY.current = currentScrollY;
         return;
@@ -119,10 +141,12 @@ export function Header({
     };
 
     window.addEventListener('scroll', handleScroll, { passive: true });
-    window.addEventListener('resize', updateKvState);
+    window.addEventListener('resize', handleResize);
+    window.addEventListener('keydown', handleKeyDown);
     return () => {
       window.removeEventListener('scroll', handleScroll);
-      window.removeEventListener('resize', updateKvState);
+      window.removeEventListener('resize', handleResize);
+      window.removeEventListener('keydown', handleKeyDown);
     };
   }, [mobileOpen, variant]);
 
@@ -132,12 +156,15 @@ export function Header({
         <div className="commons-header-spacer" aria-hidden="true" />
       )}
       <header
+        ref={headerRef}
         className={`commons-header ${isInKv ? 'commons-header--kv' : ''} ${dropdownOpen ? 'commons-header--open' : ''} ${isHidden ? 'commons-header--hidden' : ''}`}
         onMouseEnter={() => {
-          if (!isHidden) setDropdownOpen(true);
+          if (!isHidden && window.innerWidth > 960) setDropdownOpen(true);
         }}
         onMouseLeave={() => setDropdownOpen(false)}
-        onFocus={() => setDropdownOpen(true)}
+        onFocus={() => {
+          if (window.innerWidth > 960) setDropdownOpen(true);
+        }}
         onBlur={(e) => {
           if (!e.currentTarget.contains(e.relatedTarget)) {
             setDropdownOpen(false);
@@ -205,37 +232,64 @@ export function Header({
         {mobileOpen && (
           <div className="commons-header__mobile-drawer">
             <nav className="commons-header__mobile-nav" aria-label="모바일 메뉴">
-              {navItems.map((item) => (
-                <div key={item.href} className="commons-header__mobile-group">
-                  <a
-                    href={item.href}
-                    className="commons-header__link aboreto-regular"
-                    onClick={() => setMobileOpen(false)}
-                  >
-                    {item.label}
-                  </a>
-                  {item.subItems && item.subItems.length > 0 && (
-                    <ul className="commons-header__mobile-subnav">
-                      {item.subItems.map((subItem) => (
-                        <li key={subItem.href}>
-                          <a
-                            href={subItem.href}
-                            className="commons-header__sublink"
-                            onClick={() => setMobileOpen(false)}
-                          >
-                            {subItem.label}
-                          </a>
-                        </li>
-                      ))}
-                    </ul>
-                  )}
-                </div>
-              ))}
+              {navItems.map((item) => {
+                const hasSubItems = Boolean(item.subItems?.length);
+                const isGroupOpen = openMobileGroup === item.label;
+
+                return (
+                  <div key={item.href} className="commons-header__mobile-group">
+                    <div className="commons-header__mobile-group-head">
+                      <a
+                        href={item.href}
+                        className="commons-header__link aboreto-regular"
+                        onClick={() => setMobileOpen(false)}
+                      >
+                        {item.label}
+                      </a>
+                      {hasSubItems && (
+                        <button
+                          type="button"
+                          className={`commons-header__mobile-toggle ${
+                            isGroupOpen
+                              ? 'commons-header__mobile-toggle--open'
+                              : ''
+                          }`}
+                          aria-label={`${item.label} 하위 메뉴 ${
+                            isGroupOpen ? '접기' : '펼치기'
+                          }`}
+                          aria-expanded={isGroupOpen}
+                          onClick={() =>
+                            setOpenMobileGroup(isGroupOpen ? null : item.label)
+                          }
+                        >
+                          <ChevronDown size={18} />
+                        </button>
+                      )}
+                    </div>
+
+                    {hasSubItems && isGroupOpen && (
+                      <ul className="commons-header__mobile-subnav">
+                        {item.subItems!.map((subItem) => (
+                          <li key={subItem.href}>
+                            <a
+                              href={subItem.href}
+                              className="commons-header__sublink"
+                              onClick={() => setMobileOpen(false)}
+                            >
+                              {subItem.label}
+                            </a>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                  </div>
+                );
+              })}
             </nav>
 
             <button
               type="button"
-              className="commons-header__reserve-btn"
+              className="commons-header__reserve-btn commons-header__reserve-btn--mobile"
               onClick={() => {
                 setMobileOpen(false);
                 onReserveClick?.();

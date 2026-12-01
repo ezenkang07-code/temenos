@@ -119,7 +119,6 @@
   transform: translateY(-6px);
   pointer-events: none;
   transition:
-    background-color 240ms ease,
     opacity 200ms ease,
     transform 200ms ease,
     visibility 200ms ease;
@@ -176,7 +175,8 @@
   justify-content: center;
   width: 40px;
   height: 40px;
-  border: 1px solid rgba(32, 32, 29, 0.25);
+  padding: 0;
+  border: none;
   background: transparent;
   color: var(--main-font-color);
   cursor: pointer;
@@ -186,22 +186,21 @@
   display: none;
 }
 
-@media (max-width: 1120px) {
-  .commons-header__inner {
-    padding: 0 32px;
-  }
-
+@media (max-width: 1279px) {
   .commons-header__right,
   .commons-header__nav-list {
-    gap: 40px;
+    gap: 48px;
+  }
+}
+
+@media (max-width: 1024px) {
+  .commons-header__right,
+  .commons-header__nav-list {
+    gap: 36px;
   }
 }
 
 @media (max-width: 960px) {
-  .commons-header__inner {
-    padding: 0 20px;
-  }
-
   .commons-header__right,
   .commons-header__dropdown-bg {
     display: none;
@@ -217,27 +216,71 @@
     display: flex;
     flex-direction: column;
     gap: 20px;
-    padding: 20px 20px 24px;
+    max-height: calc(100dvh - var(--header-height));
+    overflow-y: auto;
+    padding: 20px var(--layout-side-margin) 28px;
     background-color: var(--sub-bg-color);
     border-top: 1px solid rgba(32, 32, 29, 0.14);
+    backdrop-filter: blur(8px);
+  }
+
+  .commons-header--kv .commons-header__mobile-drawer {
+    background-color: rgba(244, 244, 244, 0.85);
   }
 
   .commons-header__mobile-nav {
     display: flex;
     flex-direction: column;
-    gap: 18px;
+    gap: 14px;
   }
 
   .commons-header__mobile-group {
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid rgba(32, 32, 29, 0.12);
+  }
+
+  .commons-header__mobile-group-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .commons-header__mobile-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    border: none;
+    background: transparent;
+    color: var(--main-font-color);
+    cursor: pointer;
+    transition: transform 200ms ease;
+  }
+
+  .commons-header__mobile-toggle--open {
+    transform: rotate(180deg);
   }
 
   .commons-header__mobile-subnav {
     display: flex;
     flex-direction: column;
-    gap: 10px;
-    padding-left: 12px;
+    gap: 14px;
+    padding: 14px 0 4px 12px;
+  }
+
+  .commons-header__reserve-btn--mobile {
+    width: 100%;
+    padding: 12px 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .commons-header__logo {
+    font-size: 20px;
   }
 }
