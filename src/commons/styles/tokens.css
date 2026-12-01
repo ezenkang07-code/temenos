@@ -1,6 +1,7 @@
 :root {
   /* Color Guide */
   --bg-color: #f4f4f4;
+  --bg-color-50: rgba(244, 244, 244, 0.5);
   --sub-bg-color: #c1bc9e;
   --main-font-color: #20201d;
   --sub-font-color: #3a2c1f;

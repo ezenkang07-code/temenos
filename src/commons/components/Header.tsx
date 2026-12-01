@@ -14,6 +14,7 @@ export interface NavItem {
 }
 
 export interface HeaderProps {
+  variant?: 'default' | 'kv';
   logoText?: string;
   navItems?: NavItem[];
   reserveLabel?: string;
@@ -60,6 +61,7 @@ const DEFAULT_NAV_ITEMS: NavItem[] = [
 ];
 
 export function Header({
+  variant = 'default',
   logoText = 'TEMENOS',
   navItems = DEFAULT_NAV_ITEMS,
   reserveLabel = '예약하기',
@@ -68,12 +70,31 @@ export function Header({
   const [mobileOpen, setMobileOpen] = useState(false);
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const [isHidden, setIsHidden] = useState(false);
+  const [isInKv, setIsInKv] = useState(variant === 'kv');
   const lastScrollY = useRef(0);
 
   useEffect(() => {
+    const updateKvState = () => {
+      if (variant !== 'kv') {
+        setIsInKv(false);
+        return;
+      }
+
+      const kvEl = document.getElementById('kv');
+      if (kvEl) {
+        const rect = kvEl.getBoundingClientRect();
+        setIsInKv(rect.bottom > 80);
+      } else {
+        setIsInKv(window.scrollY < Math.max(1, window.innerHeight - 80));
+      }
+    };
+
+    updateKvState();
     lastScrollY.current = window.scrollY;
 
     const handleScroll = () => {
+      updateKvState();
+
       const currentScrollY = window.scrollY;
       const diff = currentScrollY - lastScrollY.current;
 
@@ -98,14 +119,20 @@ export function Header({
     };
 
     window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, [mobileOpen]);
+    window.addEventListener('resize', updateKvState);
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+      window.removeEventListener('resize', updateKvState);
+    };
+  }, [mobileOpen, variant]);
 
   return (
     <>
-      <div className="commons-header-spacer" aria-hidden="true" />
+      {variant !== 'kv' && (
+        <div className="commons-header-spacer" aria-hidden="true" />
+      )}
       <header
-        className={`commons-header ${dropdownOpen ? 'commons-header--open' : ''} ${isHidden ? 'commons-header--hidden' : ''}`}
+        className={`commons-header ${isInKv ? 'commons-header--kv' : ''} ${dropdownOpen ? 'commons-header--open' : ''} ${isHidden ? 'commons-header--hidden' : ''}`}
         onMouseEnter={() => {
           if (!isHidden) setDropdownOpen(true);
         }}
