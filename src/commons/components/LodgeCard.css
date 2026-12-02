@@ -1,0 +1,145 @@
+.commons-lodge-card {
+  width: 100%;
+  min-height: 442px;
+  background-color: #ffffff;
+  border-radius: 20px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.commons-lodge-card__media {
+  width: 100%;
+  aspect-ratio: 567 / 284;
+  border-radius: 20px 20px 0 0;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.commons-lodge-card__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.commons-lodge-card__body {
+  width: 100%;
+  min-height: 158px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.commons-lodge-card__top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.commons-lodge-card__title {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 1;
+  color: var(--main-font-color);
+}
+
+.commons-lodge-card__view-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  font-family: var(--font-pretendard);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1;
+  color: var(--main-font-color);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.commons-lodge-card__info-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.commons-lodge-card__features {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-pretendard);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1;
+  color: var(--sub-font2-color);
+}
+
+.commons-lodge-card__price {
+  font-family: var(--font-pretendard);
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--sub-font2-color);
+  white-space: nowrap;
+}
+
+.commons-lodge-card__reserve-btn {
+  width: 100%;
+  padding: 20px 20px;
+  border: none;
+  border-radius: 10px;
+  background-color: var(--main-font-color);
+  color: var(--bg-color);
+  font-family: var(--font-pretendard);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1;
+  text-align: center;
+  cursor: pointer;
+  transition: background-color 180ms ease;
+}
+
+.commons-lodge-card__reserve-btn:hover {
+  background-color: var(--sub-font-color);
+}
+
+@media (max-width: 480px) {
+  .commons-lodge-card {
+    min-height: auto;
+  }
+
+  .commons-lodge-card__body {
+    min-height: auto;
+  }
+
+  .commons-lodge-card__title {
+    font-size: 18px;
+  }
+
+  .commons-lodge-card__view-more {
+    font-size: 14px;
+  }
+
+  .commons-lodge-card__info-row {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .commons-lodge-card__features {
+    font-size: 14px;
+    gap: 8px;
+  }
+
+  .commons-lodge-card__price {
+    font-size: 16px;
+  }
+}

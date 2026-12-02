@@ -10,6 +10,13 @@ export {
   type SubNavItem,
 } from './components/Header';
 export {
+  Footer,
+  type FooterProps,
+  type FooterNavColumn,
+  type FooterSubItem,
+} from './components/Footer';
+export {
   ViewMoreButton,
   type ViewMoreButtonProps,
 } from './components/ViewMoreButton';
+export { LodgeCard, type LodgeCardProps } from './components/LodgeCard';

@@ -1,4 +1,4 @@
-import { Header } from './commons';
+import { Footer, Header } from './commons';
 import { MainPage } from './pages/MainPage';
 
 export function App() {
@@ -6,6 +6,7 @@ export function App() {
     <div id="top">
       <Header variant="kv" />
       <MainPage />
+      <Footer />
     </div>
   );
 }

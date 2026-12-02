@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { ViewMoreButton } from '../commons';
+import { LodgeCard, ViewMoreButton } from '../commons';
 import {
   ScheduleDatePicker,
   addDaysToIso,
@@ -100,21 +100,82 @@ const SERVICE_SECTIONS: readonly ServiceSectionItem[] = [
 const LODGE_CARDS = [
   {
     id: 'forest-villa',
-    name: 'Forest Villa',
-    imageSrc: '/images/main-house-img.jpg',
+    name: 'FOREST VILLA',
+    imageSrc: '/images/lodge-forest-villa.jpg',
     imageAlt: 'Forest Villa 프라이빗 독채',
+    features: ['독채', '조식 포함', '단독 풀 이용 가능'],
+    price: '₩550,000~',
   },
   {
     id: 'stone-villa',
-    name: 'Stone Villa',
-    imageSrc: '/images/main-center-img.jpg',
+    name: 'STONE VILLA',
+    imageSrc: '/images/lodge-stone-villa.jpg',
     imageAlt: 'Stone Villa 프라이빗 독채',
+    features: ['독채', '조식 포함', '단독 풀 이용 가능'],
+    price: '₩550,000~',
   },
   {
     id: 'valley-suite',
-    name: 'Valley Suite',
-    imageSrc: '/images/main-kv-img.jpg',
+    name: 'VALLEY SUITE',
+    imageSrc: '/images/lodge-valley-suite.jpg',
     imageAlt: 'Valley Suite 프라이빗 독채',
+    features: ['독채', '조식 포함', '단독 풀 이용 가능'],
+    price: '₩550,000~',
+  },
+] as const;
+
+const EXPERIENCE_CARDS = [
+  {
+    id: 'pool',
+    category: '수영장',
+    title: 'Swimming Pool',
+    descriptionLines: [
+      '사계절 내내 쾌적한 온수로',
+      '운영되는 프라이빗 풀에서',
+      '여유로운 휴식을 즐겨보세요.',
+    ],
+    href: '#service',
+    imageSrc: '/images/beyond-pool.jpg',
+    imageAlt: '테메노스 프라이빗 풀',
+  },
+  {
+    id: 'fitness',
+    category: '피트니스',
+    title: 'Fitness',
+    descriptionLines: [
+      '최신식 운동 기구와 쾌적한 공간에서',
+      '일상의 활력을 깨우는 건강한',
+      '운동 루틴을 경험해보세요.',
+    ],
+    href: '#service',
+    imageSrc: '/images/beyond-fitness.jpg',
+    imageAlt: '테메노스 피트니스 공간',
+  },
+  {
+    id: 'spa',
+    category: '스파',
+    title: 'Private Spa',
+    descriptionLines: [
+      '프라이빗 테라피와 섬세한 케어로',
+      '지친 몸과 마음에 온전한 평온과',
+      '휴식을 선사합니다.',
+    ],
+    href: '#shala',
+    imageSrc: '/images/beyond-spa.jpg',
+    imageAlt: '테메노스 스파 공간',
+  },
+  {
+    id: 'trail',
+    category: '산책로',
+    title: 'Forest Trail',
+    descriptionLines: [
+      '사계절의 아름다운 숲길을 따라',
+      '걸으며 맑은 공기와 자연의 고요함',
+      '속에서 여유로운 산책을 즐겨보세요.',
+    ],
+    href: '#about',
+    imageSrc: '/images/beyond-trail.jpg',
+    imageAlt: '테메노스 숲 산책로',
   },
 ] as const;
 
@@ -161,6 +222,9 @@ export function MainPage() {
     'schedule' | 'guests' | 'room' | null
   >(null);
   const [activeSlide, setActiveSlide] = useState<number>(0);
+  const [activeExperienceCard, setActiveExperienceCard] = useState<
+    string | null
+  >(null);
 
   const currentTypeConfig = TAB_TYPE_CONFIG[activeTab];
   const currentSelectedType = selectedTypes[activeTab];
@@ -171,6 +235,8 @@ export function MainPage() {
   const kvRef = useRef<HTMLElement | null>(null);
   const introRef = useRef<HTMLElement | null>(null);
   const lodgesRef = useRef<HTMLElement | null>(null);
+  const experienceRef = useRef<HTMLElement | null>(null);
+  const bannerRef = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
     const kvEl = kvRef.current;
@@ -386,6 +452,85 @@ export function MainPage() {
   }, []);
 
   useEffect(() => {
+    const experienceEl = experienceRef.current;
+    if (!experienceEl) return;
+
+    const mm = gsap.matchMedia();
+
+    mm.add(
+      '(prefers-reduced-motion: no-preference)',
+      () => {
+        const tl = gsap.timeline({
+          scrollTrigger: {
+            trigger: experienceEl,
+            start: 'top 80%',
+            once: true,
+          },
+        });
+
+        tl.from(['.main-experience__title', '.main-experience__desc'], {
+          y: 26,
+          opacity: 0,
+          duration: 0.85,
+          stagger: 0.12,
+          ease: 'power3.out',
+          clearProps: 'transform,opacity',
+        }).from(
+          '.main-experience__card',
+          {
+            y: 32,
+            opacity: 0,
+            duration: 0.9,
+            stagger: 0.1,
+            ease: 'power3.out',
+            clearProps: 'transform,opacity',
+          },
+          0.22,
+        );
+      },
+      experienceEl,
+    );
+
+    return () => mm.revert();
+  }, []);
+
+  useEffect(() => {
+    const bannerEl = bannerRef.current;
+    if (!bannerEl) return;
+
+    const mm = gsap.matchMedia();
+
+    mm.add(
+      '(prefers-reduced-motion: no-preference)',
+      () => {
+        gsap.from(
+          [
+            '.main-banner__title',
+            '.main-banner__desc',
+            '.main-banner__actions',
+          ],
+          {
+            y: 28,
+            opacity: 0,
+            duration: 0.85,
+            stagger: 0.14,
+            ease: 'power3.out',
+            clearProps: 'transform,opacity',
+            scrollTrigger: {
+              trigger: bannerEl,
+              start: 'top 80%',
+              once: true,
+            },
+          },
+        );
+      },
+      bannerEl,
+    );
+
+    return () => mm.revert();
+  }, []);
+
+  useEffect(() => {
     const timerId = window.setInterval(() => {
       setActiveSlide((prev) => (prev + 1) % INTRO_GALLERY_IMAGES.length);
     }, 2000);
@@ -467,7 +612,7 @@ export function MainPage() {
         </div>
       </section>
 
-      <section className="main-reserve" aria-label="예약 탭">
+      <section id="reserve-box" className="main-reserve" aria-label="예약 탭">
         <div className="main-reserve__box">
           <div className="main-reserve__tabs" role="tablist" aria-label="예약 구분">
             <button
@@ -851,16 +996,129 @@ export function MainPage() {
           </p>
         </div>
 
-        <div className="main-lodges__grid">
-          {LODGE_CARDS.map((card) => (
-            <article key={card.id} className="main-lodges__card">
-              <img
-                src={card.imageSrc}
-                alt={card.imageAlt}
-                className="main-lodges__card-img"
+        <div className="main-lodges__band">
+          <div className="main-lodges__grid">
+            {LODGE_CARDS.map((card) => (
+              <LodgeCard
+                key={card.id}
+                className="main-lodges__card"
+                imageSrc={card.imageSrc}
+                imageAlt={card.imageAlt}
+                title={card.name}
+                features={card.features}
+                price={card.price}
               />
-            </article>
-          ))}
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section
+        id="experience"
+        className="main-experience"
+        ref={experienceRef}
+        aria-label="EXPERIENCE BEYOND STAY"
+      >
+        <div className="main-experience__header">
+          <h2 className="main-experience__title aboreto-regular">
+            experience beyond stay
+          </h2>
+          <p className="main-experience__desc">
+            머무는 시간을 넘어 몸과 마음의 감각을 깊이 깨우는 테메노스만의 웰니스 공간입니다.
+          </p>
+        </div>
+
+        <div className="main-experience__grid">
+          {EXPERIENCE_CARDS.map((card) => {
+            const isCardActive = activeExperienceCard === card.id;
+            return (
+              <article
+                key={card.id}
+                className={`main-experience__card ${
+                  isCardActive ? 'main-experience__card--active' : ''
+                }`}
+                onClick={() =>
+                  setActiveExperienceCard((prev) =>
+                    prev === card.id ? null : card.id,
+                  )
+                }
+              >
+                <img
+                  src={card.imageSrc}
+                  alt={card.imageAlt}
+                  className="main-experience__card-img"
+                />
+                <div
+                  className="main-experience__card-scrim"
+                  aria-hidden="true"
+                />
+                <div
+                  className="main-experience__card-hover-gradient"
+                  aria-hidden="true"
+                />
+
+                <div className="main-experience__card-overlay">
+                  <div className="main-experience__card-title-wrap">
+                    <span className="main-experience__card-category">
+                      {card.category}
+                    </span>
+                    <h3 className="main-experience__card-title">
+                      {card.title}
+                    </h3>
+                  </div>
+
+                  <div className="main-experience__card-hover-detail">
+                    <p className="main-experience__card-desc">
+                      {card.descriptionLines.map((line, idx) => (
+                        <span key={line}>
+                          {line}
+                          {idx < card.descriptionLines.length - 1 && <br />}
+                        </span>
+                      ))}
+                    </p>
+                    <a
+                      href={card.href}
+                      className="main-experience__card-more"
+                      onClick={(e) => e.stopPropagation()}
+                    >
+                      view more →
+                    </a>
+                  </div>
+                </div>
+              </article>
+            );
+          })}
+        </div>
+      </section>
+
+      <section
+        className="main-banner"
+        ref={bannerRef}
+        aria-label="테메노스 초대 배너"
+      >
+        <div className="main-banner__inner">
+          <h2 className="main-banner__title">
+            자연이 허락한 가장 사적인 안식처,
+            <br />
+            테메노스로 당신을 초대합니다.
+          </h2>
+          <p className="main-banner__desc">
+            사계절의 숲이 머무는 프라이빗 빌라에서 특별한 휴식을 계획해 보세요.
+          </p>
+          <div className="main-banner__actions">
+            <a
+              href="#reserve-box"
+              className="main-banner__btn main-banner__btn--primary"
+            >
+              일정 및 객실 조회
+            </a>
+            <a
+              href="#house"
+              className="main-banner__btn main-banner__btn--outline"
+            >
+              서비스 보러가기
+            </a>
+          </div>
         </div>
       </section>
     </main>

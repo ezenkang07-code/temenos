@@ -41,6 +41,7 @@ function easeSectionProgress(rawRatio: number, maxIndex: number): number {
 
 export function ServiceScrollShowcase({ items }: ServiceScrollShowcaseProps) {
   const containerRef = useRef<HTMLDivElement | null>(null);
+  const stickyRef = useRef<HTMLDivElement | null>(null);
   const textRefs = useRef<Array<HTMLDivElement | null>>([]);
   const cardRefs = useRef<Array<HTMLDivElement | null>>([]);
   const [activeIndex, setActiveIndex] = useState<number>(0);
@@ -96,11 +97,14 @@ export function ServiceScrollShowcase({ items }: ServiceScrollShowcaseProps) {
 
     const readTargetProgress = () => {
       const el = containerRef.current;
-      if (!el || maxIndex === 0) return 0;
+      const stickyEl = stickyRef.current;
+      if (!el || !stickyEl || maxIndex === 0) return 0;
       const rect = el.getBoundingClientRect();
-      const scrollableDistance = el.offsetHeight - window.innerHeight;
+      const stickyHeight = stickyEl.offsetHeight;
+      const stickyTop = parseFloat(window.getComputedStyle(stickyEl).top) || 0;
+      const scrollableDistance = el.offsetHeight - stickyHeight;
       if (scrollableDistance <= 0) return 0;
-      const rawRatio = clamp(-rect.top / scrollableDistance, 0, 1);
+      const rawRatio = clamp((stickyTop - rect.top) / scrollableDistance, 0, 1);
       return easeSectionProgress(rawRatio, maxIndex);
     };
 
@@ -154,7 +158,7 @@ export function ServiceScrollShowcase({ items }: ServiceScrollShowcaseProps) {
     <div id="house" className="service-showcase" ref={containerRef}>
       {/* Desktop Sticky Scroll Showcase */}
       <div className="service-showcase__desktop">
-        <div className="service-showcase__sticky">
+        <div className="service-showcase__sticky" ref={stickyRef}>
           <div className="service-showcase__inner">
             <div className="service-showcase__text-col">
               {items.map((item, index) => (
