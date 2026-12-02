@@ -1,7 +1,35 @@
 import { useEffect, useRef, useState } from 'react';
+import {
+  ScheduleDatePicker,
+  addDaysToIso,
+} from '../components/ScheduleDatePicker';
 import './MainPage.css';
 
 type ReserveTab = 'lodge' | 'cellar';
+
+const TAB_TYPE_CONFIG: Record<
+  ReserveTab,
+  { label: string; options: readonly string[] }
+> = {
+  lodge: {
+    label: '객실 선택',
+    options: ['Forest Villa', 'Stone Villa', 'Valley Suite'],
+  },
+  cellar: {
+    label: '타입 선택',
+    options: ['Main Cellar', 'Botanica', 'The Amber Lounge'],
+  },
+};
+
+const INTRO_MAIN_IMAGE = '/images/main-center-img.jpg';
+
+const INTRO_GALLERY_IMAGES = [
+  { id: 1, src: '/images/main-side-img1.jpg', alt: '테메노스 공간 이미지 1' },
+  { id: 2, src: '/images/main-side-img2.jpg', alt: '테메노스 공간 이미지 2' },
+  { id: 3, src: '/images/main-side-img3.jpg', alt: '테메노스 공간 이미지 3' },
+  { id: 4, src: '/images/main-side-img4.jpg', alt: '테메노스 공간 이미지 4' },
+  { id: 5, src: '/images/main-side-img5.jpg', alt: '테메노스 공간 이미지 5' },
+] as const;
 
 function formatKoreanMonthDay(isoDate: string): string {
   if (!isoDate) return '';
@@ -19,12 +47,36 @@ export function MainPage() {
   const [checkOutDate, setCheckOutDate] = useState<string>('2026-11-15');
   const [adults, setAdults] = useState<number>(2);
   const [children, setChildren] = useState<number>(1);
-  const [openPopover, setOpenPopover] = useState<'schedule' | 'guests' | null>(
-    null,
-  );
+  const [selectedTypes, setSelectedTypes] = useState<Record<ReserveTab, string>>({
+    lodge: TAB_TYPE_CONFIG.lodge.options[0],
+    cellar: TAB_TYPE_CONFIG.cellar.options[0],
+  });
+  const [openPopover, setOpenPopover] = useState<
+    'schedule' | 'guests' | 'room' | null
+  >(null);
+  const [activeSlide, setActiveSlide] = useState<number>(0);
+
+  const currentTypeConfig = TAB_TYPE_CONFIG[activeTab];
+  const currentSelectedType = selectedTypes[activeTab];
 
   const scheduleRef = useRef<HTMLDivElement | null>(null);
   const guestsRef = useRef<HTMLDivElement | null>(null);
+  const roomRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    const timerId = window.setInterval(() => {
+      setActiveSlide((prev) => (prev + 1) % INTRO_GALLERY_IMAGES.length);
+    }, 2000);
+
+    return () => window.clearInterval(timerId);
+  }, [activeSlide]);
+
+  const closePopover = () => {
+    setOpenPopover(null);
+    if (checkInDate && !checkOutDate) {
+      setCheckOutDate(addDaysToIso(checkInDate, 1));
+    }
+  };
 
   useEffect(() => {
     if (!openPopover) return;
@@ -33,16 +85,17 @@ export function MainPage() {
       const target = event.target as Node;
       if (
         scheduleRef.current?.contains(target) ||
-        guestsRef.current?.contains(target)
+        guestsRef.current?.contains(target) ||
+        roomRef.current?.contains(target)
       ) {
         return;
       }
-      setOpenPopover(null);
+      closePopover();
     };
 
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
-        setOpenPopover(null);
+        closePopover();
       }
     };
 
@@ -52,18 +105,7 @@ export function MainPage() {
       document.removeEventListener('mousedown', handleClickOutside);
       window.removeEventListener('keydown', handleKeyDown);
     };
-  }, [openPopover]);
-
-  const handleCheckInChange = (nextDate: string) => {
-    setCheckInDate(nextDate);
-    if (nextDate && checkOutDate && nextDate >= checkOutDate) {
-      const dateObj = new Date(nextDate);
-      if (!Number.isNaN(dateObj.getTime())) {
-        dateObj.setDate(dateObj.getDate() + 1);
-        setCheckOutDate(dateObj.toISOString().slice(0, 10));
-      }
-    }
-  };
+  }, [openPopover, checkInDate, checkOutDate]);
 
   return (
     <main>
@@ -129,14 +171,14 @@ export function MainPage() {
             </button>
           </div>
 
-          {activeTab === 'lodge' && (
-            <div className="main-reserve__panel" role="tabpanel">
+          <div className="main-reserve__panel" role="tabpanel">
+            <div className="main-reserve__options">
               <div className="main-reserve__field" ref={scheduleRef}>
                 <span className="main-reserve__field-label">일정</span>
 
                 <button
                   type="button"
-                  className="main-reserve__date-trigger"
+                  className="main-reserve__trigger main-reserve__date-trigger"
                   aria-expanded={openPopover === 'schedule'}
                   onClick={() =>
                     setOpenPopover((prev) =>
@@ -154,7 +196,11 @@ export function MainPage() {
                     <span className="main-reserve__dates">
                       <span>{formatKoreanMonthDay(checkInDate)}</span>
                       <span aria-hidden="true">-</span>
-                      <span>{formatKoreanMonthDay(checkOutDate)}</span>
+                      <span>
+                        {formatKoreanMonthDay(
+                          checkOutDate || addDaysToIso(checkInDate, 1),
+                        )}
+                      </span>
                     </span>
                   </span>
                   <img
@@ -170,34 +216,15 @@ export function MainPage() {
                 </button>
 
                 {openPopover === 'schedule' && (
-                  <div className="main-reserve__popover">
-                    <label className="main-reserve__popover-row">
-                      <span className="main-reserve__popover-label">체크인</span>
-                      <input
-                        type="date"
-                        className="main-reserve__popover-input"
-                        value={checkInDate}
-                        onChange={(e) => handleCheckInChange(e.target.value)}
-                      />
-                    </label>
-                    <label className="main-reserve__popover-row">
-                      <span className="main-reserve__popover-label">체크아웃</span>
-                      <input
-                        type="date"
-                        className="main-reserve__popover-input"
-                        value={checkOutDate}
-                        min={checkInDate}
-                        onChange={(e) => setCheckOutDate(e.target.value)}
-                      />
-                    </label>
-                    <button
-                      type="button"
-                      className="main-reserve__popover-done"
-                      onClick={() => setOpenPopover(null)}
-                    >
-                      선택 완료
-                    </button>
-                  </div>
+                  <ScheduleDatePicker
+                    checkInDate={checkInDate}
+                    checkOutDate={checkOutDate}
+                    onChangeRange={(nextCheckIn, nextCheckOut) => {
+                      setCheckInDate(nextCheckIn);
+                      setCheckOutDate(nextCheckOut);
+                    }}
+                    onClose={closePopover}
+                  />
                 )}
               </div>
 
@@ -213,7 +240,7 @@ export function MainPage() {
 
                 <button
                   type="button"
-                  className="main-reserve__guest-trigger"
+                  className="main-reserve__trigger main-reserve__guest-trigger"
                   aria-expanded={openPopover === 'guests'}
                   onClick={() =>
                     setOpenPopover((prev) =>
@@ -221,16 +248,29 @@ export function MainPage() {
                     )
                   }
                 >
+                  <span className="main-reserve__guest-main">
+                    <img
+                      src="/icons/person-icon.svg"
+                      alt=""
+                      aria-hidden="true"
+                      className="main-reserve__person-icon"
+                    />
+                    <span className="main-reserve__guests">
+                      <span>성인{adults}</span>
+                      <span aria-hidden="true">/</span>
+                      <span>아동{children}</span>
+                    </span>
+                  </span>
                   <img
-                    src="/icons/person-icon.svg"
+                    src="/icons/drop-down-icon.svg"
                     alt=""
                     aria-hidden="true"
-                    className="main-reserve__person-icon"
+                    className={`main-reserve__dropdown-icon ${
+                      openPopover === 'guests'
+                        ? 'main-reserve__dropdown-icon--open'
+                        : ''
+                    }`}
                   />
-                  <span className="main-reserve__guests">
-                    <span>성인{adults}</span>
-                    <span>아동{children}</span>
-                  </span>
                 </button>
 
                 {openPopover === 'guests' && (
@@ -310,8 +350,173 @@ export function MainPage() {
                 aria-hidden="true"
                 className="main-reserve__divider main-reserve__divider--after-guests"
               />
+
+              <div className="main-reserve__field" ref={roomRef}>
+                <span className="main-reserve__field-label">
+                  {currentTypeConfig.label}
+                </span>
+
+                <button
+                  type="button"
+                  className="main-reserve__trigger main-reserve__room-trigger"
+                  aria-expanded={openPopover === 'room'}
+                  aria-haspopup="listbox"
+                  onClick={() =>
+                    setOpenPopover((prev) => (prev === 'room' ? null : 'room'))
+                  }
+                >
+                  <span className="main-reserve__room-value">
+                    {currentSelectedType}
+                  </span>
+                  <img
+                    src="/icons/drop-down-icon.svg"
+                    alt=""
+                    aria-hidden="true"
+                    className={`main-reserve__dropdown-icon ${
+                      openPopover === 'room'
+                        ? 'main-reserve__dropdown-icon--open'
+                        : ''
+                    }`}
+                  />
+                </button>
+
+                {openPopover === 'room' && (
+                  <div
+                    className="main-reserve__popover main-reserve__popover--room"
+                    role="listbox"
+                    aria-label={currentTypeConfig.label}
+                  >
+                    {currentTypeConfig.options.map((type) => {
+                      const isSelected = currentSelectedType === type;
+                      return (
+                        <button
+                          key={type}
+                          type="button"
+                          role="option"
+                          aria-selected={isSelected}
+                          className={`main-reserve__room-option ${
+                            isSelected ? 'main-reserve__room-option--active' : ''
+                          }`}
+                          onClick={() => {
+                            setSelectedTypes((prev) => ({
+                              ...prev,
+                              [activeTab]: type,
+                            }));
+                            setOpenPopover(null);
+                          }}
+                        >
+                          {type}
+                        </button>
+                      );
+                    })}
+                  </div>
+                )}
+              </div>
             </div>
-          )}
+
+            <button
+              type="button"
+              className="main-reserve__search-btn"
+              onClick={closePopover}
+            >
+              <span className="main-reserve__search-label">Search</span>
+              <img
+                src="/icons/right-up-arrow.svg"
+                alt=""
+                aria-hidden="true"
+                className="main-reserve__search-icon"
+              />
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section className="main-intro" aria-label="테메노스 소개">
+        <div className="main-intro__grid">
+          <div className="main-intro__title-col">
+            <h1 className="main-intro__title">
+              Nothing
+              <br />
+              More
+              <br />
+              Than the
+              <br />
+              Whispering
+              <br />
+              Green.
+            </h1>
+          </div>
+
+          <div className="main-intro__media">
+            <img
+              src={INTRO_MAIN_IMAGE}
+              alt="테메노스 건축과 숲 전경"
+              className="main-intro__main-img"
+            />
+          </div>
+
+          <div className="main-intro__content">
+            <p className="main-intro__desc">
+              통창 너머로 스며드는 숲의 빛과 나뭇잎을 스치는
+              <br />
+              바람 소리 외에는 아무것도 허락되지 않는 곳.
+              <br />
+              테메노스는 자연을 거스르지 않는 절제된 건축 속에
+              <br />
+              온전한 침묵과 고요를 담아냈습니다.
+            </p>
+
+            <a href="#about" className="main-intro__more-btn">
+              <span className="main-intro__more-label">View more</span>
+              <img
+                src="/icons/btn-arrow.svg"
+                alt=""
+                aria-hidden="true"
+                className="main-intro__more-icon"
+              />
+            </a>
+
+            <div className="main-intro__gallery">
+              <div className="main-intro__gallery-frame">
+                {INTRO_GALLERY_IMAGES.map((item, index) => (
+                  <img
+                    key={item.id}
+                    src={item.src}
+                    alt={item.alt}
+                    aria-hidden={activeSlide !== index}
+                    className={`main-intro__gallery-img ${
+                      activeSlide === index
+                        ? 'main-intro__gallery-img--active'
+                        : ''
+                    }`}
+                  />
+                ))}
+              </div>
+
+              <div
+                className="main-intro__anchors"
+                role="tablist"
+                aria-label="소개 이미지 선택"
+              >
+                {INTRO_GALLERY_IMAGES.map((item, index) => {
+                  const isActive = activeSlide === index;
+                  return (
+                    <button
+                      key={item.id}
+                      type="button"
+                      role="tab"
+                      aria-selected={isActive}
+                      aria-label={`이미지 ${index + 1} 보기`}
+                      className={`main-intro__anchor ${
+                        isActive ? 'main-intro__anchor--active' : ''
+                      }`}
+                      onClick={() => setActiveSlide(index)}
+                    />
+                  );
+                })}
+              </div>
+            </div>
+          </div>
         </div>
       </section>
     </main>

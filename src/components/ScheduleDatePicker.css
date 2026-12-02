@@ -1,0 +1,249 @@
+.main-reserve__popover.temenos-datepicker {
+  min-width: 600px;
+  padding: 24px 28px;
+  gap: 20px;
+  background-color: var(--main-font-color);
+  border: 1px solid rgba(193, 188, 158, 0.2);
+  border-radius: 14px;
+  box-shadow: 0 24px 56px rgba(16, 16, 13, 0.45);
+  animation: temenosDatepickerIn 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes temenosDatepickerIn {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.temenos-datepicker__calendars {
+  position: relative;
+}
+
+.temenos-datepicker__nav {
+  position: absolute;
+  top: -2px;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.temenos-datepicker__nav-btn {
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(193, 188, 158, 0.28);
+  border-radius: 50%;
+  background-color: rgba(244, 244, 244, 0.03);
+  color: var(--sub-bg-color);
+  cursor: pointer;
+  pointer-events: auto;
+  transition:
+    background-color 160ms ease,
+    border-color 160ms ease,
+    color 160ms ease;
+}
+
+.temenos-datepicker__nav-btn:hover {
+  background-color: rgba(193, 188, 158, 0.16);
+  border-color: var(--sub-bg-color);
+  color: var(--bg-color);
+}
+
+.temenos-datepicker__months {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px;
+}
+
+.temenos-datepicker__month {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.temenos-datepicker__month-title {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 24px;
+}
+
+.temenos-datepicker__month-num {
+  font-family: var(--font-pretendard);
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: var(--bg-color);
+  font-variant-numeric: tabular-nums;
+}
+
+.temenos-datepicker__weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  text-align: center;
+}
+
+.temenos-datepicker__weekday {
+  font-family: var(--font-pretendard);
+  font-size: 11px;
+  font-weight: 400;
+  line-height: 24px;
+  color: rgba(193, 188, 158, 0.72);
+}
+
+.temenos-datepicker__weekday:first-child {
+  color: rgba(209, 148, 130, 0.82);
+}
+
+.temenos-datepicker__grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  row-gap: 4px;
+}
+
+.temenos-datepicker__cell {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 36px;
+}
+
+.temenos-datepicker__cell--in-range {
+  background-color: rgba(193, 188, 158, 0.18);
+}
+
+.temenos-datepicker__cell--in-range.temenos-datepicker__cell--preview {
+  background-color: rgba(193, 188, 158, 0.1);
+}
+
+.temenos-datepicker__cell--in-range:nth-child(7n + 1) {
+  border-top-left-radius: 18px;
+  border-bottom-left-radius: 18px;
+}
+
+.temenos-datepicker__cell--in-range:nth-child(7n) {
+  border-top-right-radius: 18px;
+  border-bottom-right-radius: 18px;
+}
+
+.temenos-datepicker__cell--range-start {
+  background: linear-gradient(
+    to right,
+    transparent 50%,
+    rgba(193, 188, 158, 0.18) 50%
+  );
+}
+
+.temenos-datepicker__cell--range-end {
+  background: linear-gradient(
+    to left,
+    transparent 50%,
+    rgba(193, 188, 158, 0.18) 50%
+  );
+}
+
+.temenos-datepicker__day {
+  position: relative;
+  z-index: 1;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 50%;
+  background: transparent;
+  font-family: var(--font-pretendard);
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1;
+  color: var(--bg-color);
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  transition:
+    background-color 140ms ease,
+    border-color 140ms ease,
+    color 140ms ease;
+}
+
+.temenos-datepicker__cell:nth-child(7n + 1)
+  .temenos-datepicker__day:not(.temenos-datepicker__day--selected) {
+  color: rgba(236, 186, 170, 0.9);
+}
+
+.temenos-datepicker__day:hover:not(.temenos-datepicker__day--selected) {
+  border-color: rgba(193, 188, 158, 0.55);
+  background-color: rgba(193, 188, 158, 0.12);
+}
+
+.temenos-datepicker__day--preview-end {
+  border-color: rgba(193, 188, 158, 0.65);
+  background-color: rgba(193, 188, 158, 0.22);
+}
+
+.temenos-datepicker__day--selected {
+  background-color: var(--sub-bg-color);
+  border-color: var(--sub-bg-color);
+  color: var(--main-font-color);
+  font-weight: 600;
+}
+
+.temenos-datepicker__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(193, 188, 158, 0.16);
+}
+
+.temenos-datepicker__hint {
+  font-family: var(--font-pretendard);
+  font-size: 12px;
+  color: rgba(193, 188, 158, 0.78);
+}
+
+.temenos-datepicker__done {
+  transition: background-color 160ms ease;
+}
+
+.temenos-datepicker__done:hover {
+  background-color: #d0cbb1;
+}
+
+@media (max-width: 767px) {
+  .main-reserve__popover.temenos-datepicker {
+    min-width: 0;
+    width: min(336px, calc(100vw - 48px));
+    max-width: 100%;
+    padding: 20px;
+  }
+
+  .temenos-datepicker__months {
+    grid-template-columns: 1fr;
+  }
+
+  .temenos-datepicker__month--secondary {
+    display: none;
+  }
+
+  .temenos-datepicker__footer {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .temenos-datepicker__done {
+    align-self: flex-end;
+  }
+}
