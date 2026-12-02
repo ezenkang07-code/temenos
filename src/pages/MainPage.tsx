@@ -1,4 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ViewMoreButton } from '../commons';
 import {
   ScheduleDatePicker,
@@ -9,6 +11,8 @@ import {
   type ServiceSectionItem,
 } from '../components/ServiceScrollShowcase';
 import './MainPage.css';
+
+gsap.registerPlugin(ScrollTrigger);
 
 type ReserveTab = 'lodge' | 'cellar';
 
@@ -27,6 +31,24 @@ const TAB_TYPE_CONFIG: Record<
 };
 
 const INTRO_MAIN_IMAGE = '/images/main-center-img.jpg';
+
+const KV_EYEBROW_ITEMS = ['LODGE', '|', 'SHALA', '|', 'CELLAR'] as const;
+const KV_TITLE_LINES = ['TEMENOS', 'HOUSE'] as const;
+
+const INTRO_TITLE_LINES = [
+  'Nothing',
+  'More',
+  'Than the',
+  'Whispering',
+  'Green.',
+] as const;
+
+const INTRO_DESC_LINES = [
+  '통창 너머로 스며드는 숲의 빛과 나뭇잎을 스치는',
+  '바람 소리 외에는 아무것도 허락되지 않는 곳.',
+  '테메노스는 자연을 거스르지 않는 절제된 건축 속에',
+  '온전한 침묵과 고요를 담아냈습니다.',
+] as const;
 
 const INTRO_GALLERY_IMAGES = [
   { id: 1, src: '/images/main-side-img1.jpg', alt: '테메노스 공간 이미지 1' },
@@ -85,6 +107,25 @@ function formatKoreanMonthDay(isoDate: string): string {
   return `${month}월 ${day}일`;
 }
 
+function renderSplitLines(
+  lines: readonly string[],
+  maskClass: string,
+  lineClass: string,
+  charClass: string,
+) {
+  return lines.map((line) => (
+    <span key={line} className={maskClass} aria-hidden="true">
+      <span className={lineClass}>
+        {Array.from(line).map((char, charIdx) => (
+          <span key={`${line}-${charIdx}`} className={charClass}>
+            {char === ' ' ? '\u00A0' : char}
+          </span>
+        ))}
+      </span>
+    </span>
+  ));
+}
+
 export function MainPage() {
   const [activeTab, setActiveTab] = useState<ReserveTab>('lodge');
   const [checkInDate, setCheckInDate] = useState<string>('2026-11-13');
@@ -106,6 +147,178 @@ export function MainPage() {
   const scheduleRef = useRef<HTMLDivElement | null>(null);
   const guestsRef = useRef<HTMLDivElement | null>(null);
   const roomRef = useRef<HTMLDivElement | null>(null);
+  const kvRef = useRef<HTMLElement | null>(null);
+  const introRef = useRef<HTMLElement | null>(null);
+
+  useEffect(() => {
+    const kvEl = kvRef.current;
+    if (!kvEl) return;
+
+    const mm = gsap.matchMedia();
+
+    mm.add(
+      '(prefers-reduced-motion: no-preference)',
+      () => {
+        const kvTl = gsap.timeline({ defaults: { ease: 'power3.out' } });
+
+        kvTl
+          .from('.main-kv__img', {
+            scale: 1.07,
+            duration: 1.8,
+            ease: 'power2.out',
+            clearProps: 'transform',
+          })
+          .from(
+            '.main-kv__title-line',
+            {
+              letterSpacing: '0.1em',
+              duration: 1.35,
+              ease: 'expo.out',
+              clearProps: 'letterSpacing',
+            },
+            0.05,
+          )
+          .from(
+            '.main-kv__title-char',
+            {
+              yPercent: 100,
+              opacity: 0,
+              filter: 'blur(8px)',
+              duration: 1.15,
+              stagger: { each: 0.035, from: 'center' },
+              ease: 'expo.out',
+              clearProps: 'transform,opacity,filter',
+            },
+            0.05,
+          )
+          .from(
+            '.main-kv__eyebrow-item',
+            {
+              y: 14,
+              opacity: 0,
+              duration: 0.85,
+              stagger: 0.08,
+              clearProps: 'transform,opacity',
+            },
+            0.45,
+          );
+      },
+      kvEl,
+    );
+
+    return () => mm.revert();
+  }, []);
+
+  useEffect(() => {
+    const introEl = introRef.current;
+    if (!introEl) return;
+
+    const mm = gsap.matchMedia();
+
+    mm.add(
+      {
+        isDesktop: '(min-width: 1280px)',
+        canAnimate: '(prefers-reduced-motion: no-preference)',
+      },
+      (context) => {
+        const { isDesktop, canAnimate } = context.conditions ?? {};
+        if (!canAnimate) return;
+
+        const revealTl = gsap.timeline({
+          scrollTrigger: {
+            trigger: introEl,
+            start: 'top 76%',
+            once: true,
+          },
+        });
+
+        revealTl
+          .from('.main-intro__title-char', {
+            y: 34,
+            rotateX: -32,
+            rotateZ: 2.5,
+            opacity: 0,
+            filter: 'blur(7px)',
+            duration: 1.05,
+            stagger: { each: 0.024, from: 'start' },
+            ease: 'expo.out',
+            clearProps: 'transform,opacity,filter',
+          })
+          .from(
+            '.main-intro__media',
+            {
+              y: 36,
+              opacity: 0,
+              clipPath: 'inset(8% 0% 0% 0%)',
+              duration: 1.05,
+              ease: 'power3.out',
+              clearProps: 'transform,opacity,clipPath',
+            },
+            0.12,
+          )
+          .from(
+            '.main-intro__desc-line',
+            {
+              x: -20,
+              opacity: 0,
+              clipPath: 'inset(0 100% 0 0)',
+              duration: 0.95,
+              stagger: 0.14,
+              ease: 'power2.out',
+              clearProps: 'transform,opacity,clipPath',
+            },
+            0.22,
+          )
+          .from(
+            ['.main-intro__more-btn', '.main-intro__gallery'],
+            {
+              y: 22,
+              scale: 0.97,
+              opacity: 0,
+              duration: 0.85,
+              stagger: 0.14,
+              ease: 'power3.out',
+              clearProps: 'transform,opacity',
+            },
+            0.48,
+          );
+
+        if (isDesktop) {
+          gsap.to('.main-intro__title-col', {
+            y: 44,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: introEl,
+              start: 'top 30%',
+              end: 'bottom top',
+              scrub: 1.4,
+              invalidateOnRefresh: true,
+            },
+          });
+        }
+
+        gsap.fromTo(
+          '.main-intro__main-img',
+          { yPercent: -5, scale: 1.1 },
+          {
+            yPercent: 5,
+            scale: 1.1,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: '.main-intro__media',
+              start: 'top bottom',
+              end: 'bottom top',
+              scrub: 1.2,
+              invalidateOnRefresh: true,
+            },
+          },
+        );
+      },
+      introEl,
+    );
+
+    return () => mm.revert();
+  }, []);
 
   useEffect(() => {
     const timerId = window.setInterval(() => {
@@ -153,7 +366,7 @@ export function MainPage() {
 
   return (
     <main>
-      <section id="kv" className="main-kv" aria-label="메인 키비주얼">
+      <section id="kv" className="main-kv" ref={kvRef} aria-label="메인 키비주얼">
         <img
           src="/images/main-kv-img.jpg"
           alt="TEMENOS 메인 키비주얼"
@@ -163,17 +376,27 @@ export function MainPage() {
         <div className="main-kv__overlay">
           <div className="main-kv__center">
             <p className="main-kv__eyebrow aboreto-regular">
-              <span>LODGE</span>
-              <span aria-hidden="true">|</span>
-              <span>SHALA</span>
-              <span aria-hidden="true">|</span>
-              <span>CELLAR</span>
+              {KV_EYEBROW_ITEMS.map((item, idx) => (
+                <span
+                  key={`${item}-${idx}`}
+                  className="main-kv__eyebrow-item"
+                  aria-hidden={item === '|' ? 'true' : undefined}
+                >
+                  {item}
+                </span>
+              ))}
             </p>
 
-            <h1 className="main-kv__title aboreto-regular">
-              TEMENOS
-              <br />
-              HOUSE
+            <h1
+              className="main-kv__title aboreto-regular"
+              aria-label="TEMENOS HOUSE"
+            >
+              {renderSplitLines(
+                KV_TITLE_LINES,
+                'main-kv__title-mask',
+                'main-kv__title-line',
+                'main-kv__title-char',
+              )}
             </h1>
           </div>
         </div>
@@ -186,9 +409,8 @@ export function MainPage() {
               type="button"
               role="tab"
               aria-selected={activeTab === 'lodge'}
-              className={`main-reserve__tab ${
-                activeTab === 'lodge' ? 'main-reserve__tab--active' : ''
-              }`}
+              className={`main-reserve__tab ${activeTab === 'lodge' ? 'main-reserve__tab--active' : ''
+                }`}
               onClick={() => {
                 setActiveTab('lodge');
                 setOpenPopover(null);
@@ -202,9 +424,8 @@ export function MainPage() {
               type="button"
               role="tab"
               aria-selected={activeTab === 'cellar'}
-              className={`main-reserve__tab ${
-                activeTab === 'cellar' ? 'main-reserve__tab--active' : ''
-              }`}
+              className={`main-reserve__tab ${activeTab === 'cellar' ? 'main-reserve__tab--active' : ''
+                }`}
               onClick={() => {
                 setActiveTab('cellar');
                 setOpenPopover(null);
@@ -251,11 +472,10 @@ export function MainPage() {
                     src="/icons/drop-down-icon.svg"
                     alt=""
                     aria-hidden="true"
-                    className={`main-reserve__dropdown-icon ${
-                      openPopover === 'schedule'
+                    className={`main-reserve__dropdown-icon ${openPopover === 'schedule'
                         ? 'main-reserve__dropdown-icon--open'
                         : ''
-                    }`}
+                      }`}
                   />
                 </button>
 
@@ -309,11 +529,10 @@ export function MainPage() {
                     src="/icons/drop-down-icon.svg"
                     alt=""
                     aria-hidden="true"
-                    className={`main-reserve__dropdown-icon ${
-                      openPopover === 'guests'
+                    className={`main-reserve__dropdown-icon ${openPopover === 'guests'
                         ? 'main-reserve__dropdown-icon--open'
                         : ''
-                    }`}
+                      }`}
                   />
                 </button>
 
@@ -416,11 +635,10 @@ export function MainPage() {
                     src="/icons/drop-down-icon.svg"
                     alt=""
                     aria-hidden="true"
-                    className={`main-reserve__dropdown-icon ${
-                      openPopover === 'room'
+                    className={`main-reserve__dropdown-icon ${openPopover === 'room'
                         ? 'main-reserve__dropdown-icon--open'
                         : ''
-                    }`}
+                      }`}
                   />
                 </button>
 
@@ -438,9 +656,8 @@ export function MainPage() {
                           type="button"
                           role="option"
                           aria-selected={isSelected}
-                          className={`main-reserve__room-option ${
-                            isSelected ? 'main-reserve__room-option--active' : ''
-                          }`}
+                          className={`main-reserve__room-option ${isSelected ? 'main-reserve__room-option--active' : ''
+                            }`}
                           onClick={() => {
                             setSelectedTypes((prev) => ({
                               ...prev,
@@ -475,19 +692,19 @@ export function MainPage() {
         </div>
       </section>
 
-      <section className="main-intro" aria-label="테메노스 소개">
+      <section className="main-intro" ref={introRef} aria-label="테메노스 소개">
         <div className="main-intro__grid">
           <div className="main-intro__title-col">
-            <h1 className="main-intro__title">
-              Nothing
-              <br />
-              More
-              <br />
-              Than the
-              <br />
-              Whispering
-              <br />
-              Green.
+            <h1
+              className="main-intro__title"
+              aria-label="Nothing More Than the Whispering Green."
+            >
+              {renderSplitLines(
+                INTRO_TITLE_LINES,
+                'main-intro__title-mask',
+                'main-intro__title-line',
+                'main-intro__title-char',
+              )}
             </h1>
           </div>
 
@@ -501,13 +718,11 @@ export function MainPage() {
 
           <div className="main-intro__content">
             <p className="main-intro__desc">
-              통창 너머로 스며드는 숲의 빛과 나뭇잎을 스치는
-              <br />
-              바람 소리 외에는 아무것도 허락되지 않는 곳.
-              <br />
-              테메노스는 자연을 거스르지 않는 절제된 건축 속에
-              <br />
-              온전한 침묵과 고요를 담아냈습니다.
+              {INTRO_DESC_LINES.map((line) => (
+                <span key={line} className="main-intro__desc-line">
+                  {line}
+                </span>
+              ))}
             </p>
 
             <ViewMoreButton href="#about" className="main-intro__more-btn" />
@@ -520,11 +735,10 @@ export function MainPage() {
                     src={item.src}
                     alt={item.alt}
                     aria-hidden={activeSlide !== index}
-                    className={`main-intro__gallery-img ${
-                      activeSlide === index
+                    className={`main-intro__gallery-img ${activeSlide === index
                         ? 'main-intro__gallery-img--active'
                         : ''
-                    }`}
+                      }`}
                   />
                 ))}
               </div>
@@ -543,9 +757,8 @@ export function MainPage() {
                       role="tab"
                       aria-selected={isActive}
                       aria-label={`이미지 ${index + 1} 보기`}
-                      className={`main-intro__anchor ${
-                        isActive ? 'main-intro__anchor--active' : ''
-                      }`}
+                      className={`main-intro__anchor ${isActive ? 'main-intro__anchor--active' : ''
+                        }`}
                       onClick={() => setActiveSlide(index)}
                     />
                   );

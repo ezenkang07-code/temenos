@@ -61,6 +61,27 @@
   text-shadow: 0 4px 28px rgba(32, 32, 29, 0.25);
 }
 
+.main-kv__title-mask {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.06em;
+  margin-bottom: -0.06em;
+}
+
+.main-kv__title-line {
+  display: block;
+}
+
+.main-kv__title-char {
+  display: inline-block;
+  will-change: transform, opacity, filter;
+}
+
+.main-kv__eyebrow-item {
+  display: inline-block;
+  will-change: transform, opacity;
+}
+
 /* KV Reservation Tab Box */
 .main-reserve {
   position: relative;
@@ -514,6 +535,24 @@
   margin: 0;
   color: var(--main-font-color);
   line-height: 1.15;
+  perspective: 600px;
+}
+
+.main-intro__title-mask {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.1em;
+  margin-bottom: -0.1em;
+}
+
+.main-intro__title-line {
+  display: block;
+}
+
+.main-intro__title-char {
+  display: inline-block;
+  transform-origin: center bottom;
+  will-change: transform, opacity, filter;
 }
 
 .main-intro__media {
@@ -547,6 +586,11 @@
   font-weight: 300;
   line-height: 1.5;
   color: var(--sub-font-color);
+}
+
+.main-intro__desc-line {
+  display: block;
+  will-change: transform, opacity, clip-path;
 }
 
 .main-intro__more-btn {
