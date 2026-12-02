@@ -1,6 +1,7 @@
 .service-showcase {
   position: relative;
   width: 100%;
+  margin-bottom: 80px;
 }
 
 .service-showcase__desktop {

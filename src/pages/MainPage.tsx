@@ -97,6 +97,27 @@ const SERVICE_SECTIONS: readonly ServiceSectionItem[] = [
   },
 ];
 
+const LODGE_CARDS = [
+  {
+    id: 'forest-villa',
+    name: 'Forest Villa',
+    imageSrc: '/images/main-house-img.jpg',
+    imageAlt: 'Forest Villa 프라이빗 독채',
+  },
+  {
+    id: 'stone-villa',
+    name: 'Stone Villa',
+    imageSrc: '/images/main-center-img.jpg',
+    imageAlt: 'Stone Villa 프라이빗 독채',
+  },
+  {
+    id: 'valley-suite',
+    name: 'Valley Suite',
+    imageSrc: '/images/main-kv-img.jpg',
+    imageAlt: 'Valley Suite 프라이빗 독채',
+  },
+] as const;
+
 function formatKoreanMonthDay(isoDate: string): string {
   if (!isoDate) return '';
   const parts = isoDate.split('-');
@@ -149,6 +170,7 @@ export function MainPage() {
   const roomRef = useRef<HTMLDivElement | null>(null);
   const kvRef = useRef<HTMLElement | null>(null);
   const introRef = useRef<HTMLElement | null>(null);
+  const lodgesRef = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
     const kvEl = kvRef.current;
@@ -315,6 +337,49 @@ export function MainPage() {
         );
       },
       introEl,
+    );
+
+    return () => mm.revert();
+  }, []);
+
+  useEffect(() => {
+    const lodgesEl = lodgesRef.current;
+    if (!lodgesEl) return;
+
+    const mm = gsap.matchMedia();
+
+    mm.add(
+      '(prefers-reduced-motion: no-preference)',
+      () => {
+        const tl = gsap.timeline({
+          scrollTrigger: {
+            trigger: lodgesEl,
+            start: 'top 78%',
+            once: true,
+          },
+        });
+
+        tl.from(['.main-lodges__title', '.main-lodges__desc'], {
+          y: 26,
+          opacity: 0,
+          duration: 0.85,
+          stagger: 0.12,
+          ease: 'power3.out',
+          clearProps: 'transform,opacity',
+        }).from(
+          '.main-lodges__card',
+          {
+            y: 32,
+            opacity: 0,
+            duration: 0.9,
+            stagger: 0.12,
+            ease: 'power3.out',
+            clearProps: 'transform,opacity',
+          },
+          0.22,
+        );
+      },
+      lodgesEl,
     );
 
     return () => mm.revert();
@@ -770,6 +835,34 @@ export function MainPage() {
       </section>
 
       <ServiceScrollShowcase items={SERVICE_SECTIONS} />
+
+      <section
+        id="lodges"
+        className="main-lodges"
+        ref={lodgesRef}
+        aria-label="THE LODGES"
+      >
+        <div className="main-lodges__header">
+          <h2 className="main-lodges__title aboreto-regular">THE LODGES</h2>
+          <p className="main-lodges__desc">
+            서로 다른 자연의 풍경을 품은 세 가지 형태의 프라이빗 독채입니다.
+            <br />
+            계절의 변화를 온몸으로 마주하며 누구의 방해도 받지 않는 고요한 휴식을 누리고싶은 공간을 선택해보세요.
+          </p>
+        </div>
+
+        <div className="main-lodges__grid">
+          {LODGE_CARDS.map((card) => (
+            <article key={card.id} className="main-lodges__card">
+              <img
+                src={card.imageSrc}
+                alt={card.imageAlt}
+                className="main-lodges__card-img"
+              />
+            </article>
+          ))}
+        </div>
+      </section>
     </main>
   );
 }
