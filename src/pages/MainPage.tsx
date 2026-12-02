@@ -32,7 +32,13 @@ const TAB_TYPE_CONFIG: Record<
 
 const INTRO_MAIN_IMAGE = '/images/main-center-img.jpg';
 
-const KV_EYEBROW_ITEMS = ['LODGE', '|', 'SHALA', '|', 'CELLAR'] as const;
+const KV_EYEBROW_ITEMS = [
+  { label: 'LODGE', href: '/lodge' },
+  { label: '|', href: null },
+  { label: 'SHALA', href: '/shala' },
+  { label: '|', href: null },
+  { label: 'CELLAR', href: '/cellar' },
+] as const;
 const KV_TITLE_LINES = ['TEMENOS', 'HOUSE'] as const;
 
 const INTRO_TITLE_LINES = [
@@ -208,7 +214,11 @@ function renderSplitLines(
   ));
 }
 
-export function MainPage() {
+export interface MainPageProps {
+  onNavigate?: (path: string) => void;
+}
+
+export function MainPage({ onNavigate }: MainPageProps) {
   const [activeTab, setActiveTab] = useState<ReserveTab>('lodge');
   const [checkInDate, setCheckInDate] = useState<string>('2026-11-13');
   const [checkOutDate, setCheckOutDate] = useState<string>('2026-11-15');
@@ -234,7 +244,6 @@ export function MainPage() {
   const roomRef = useRef<HTMLDivElement | null>(null);
   const kvRef = useRef<HTMLElement | null>(null);
   const introRef = useRef<HTMLElement | null>(null);
-  const lodgesRef = useRef<HTMLElement | null>(null);
   const experienceRef = useRef<HTMLElement | null>(null);
   const bannerRef = useRef<HTMLElement | null>(null);
 
@@ -409,49 +418,6 @@ export function MainPage() {
   }, []);
 
   useEffect(() => {
-    const lodgesEl = lodgesRef.current;
-    if (!lodgesEl) return;
-
-    const mm = gsap.matchMedia();
-
-    mm.add(
-      '(prefers-reduced-motion: no-preference)',
-      () => {
-        const tl = gsap.timeline({
-          scrollTrigger: {
-            trigger: lodgesEl,
-            start: 'top 78%',
-            once: true,
-          },
-        });
-
-        tl.from(['.main-lodges__title', '.main-lodges__desc'], {
-          y: 26,
-          opacity: 0,
-          duration: 0.85,
-          stagger: 0.12,
-          ease: 'power3.out',
-          clearProps: 'transform,opacity',
-        }).from(
-          '.main-lodges__card',
-          {
-            y: 32,
-            opacity: 0,
-            duration: 0.9,
-            stagger: 0.12,
-            ease: 'power3.out',
-            clearProps: 'transform,opacity',
-          },
-          0.22,
-        );
-      },
-      lodgesEl,
-    );
-
-    return () => mm.revert();
-  }, []);
-
-  useEffect(() => {
     const experienceEl = experienceRef.current;
     if (!experienceEl) return;
 
@@ -586,15 +552,31 @@ export function MainPage() {
         <div className="main-kv__overlay">
           <div className="main-kv__center">
             <p className="main-kv__eyebrow aboreto-regular">
-              {KV_EYEBROW_ITEMS.map((item, idx) => (
-                <span
-                  key={`${item}-${idx}`}
-                  className="main-kv__eyebrow-item"
-                  aria-hidden={item === '|' ? 'true' : undefined}
-                >
-                  {item}
-                </span>
-              ))}
+              {KV_EYEBROW_ITEMS.map((item, idx) =>
+                item.href ? (
+                  <a
+                    key={item.label}
+                    href={item.href}
+                    className="main-kv__eyebrow-item main-kv__eyebrow-link"
+                    onClick={(e) => {
+                      if (onNavigate) {
+                        e.preventDefault();
+                        onNavigate(item.href);
+                      }
+                    }}
+                  >
+                    {item.label}
+                  </a>
+                ) : (
+                  <span
+                    key={`${item.label}-${idx}`}
+                    className="main-kv__eyebrow-item"
+                    aria-hidden="true"
+                  >
+                    {item.label}
+                  </span>
+                ),
+              )}
             </p>
 
             <h1
@@ -984,7 +966,6 @@ export function MainPage() {
       <section
         id="lodges"
         className="main-lodges"
-        ref={lodgesRef}
         aria-label="THE LODGES"
       >
         <div className="main-lodges__header">
@@ -997,6 +978,7 @@ export function MainPage() {
         </div>
 
         <div className="main-lodges__band">
+          <div className="main-lodges__band-bg" aria-hidden="true" />
           <div className="main-lodges__grid">
             {LODGE_CARDS.map((card) => (
               <LodgeCard

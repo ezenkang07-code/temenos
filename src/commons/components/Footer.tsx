@@ -22,6 +22,7 @@ export interface FooterProps {
   businessNumberLine?: string;
   instagramHref?: string;
   kakaoHref?: string;
+  onLogoClick?: () => void;
 }
 
 const DEFAULT_FOOTER_COLUMNS: FooterNavColumn[] = [
@@ -71,13 +72,23 @@ export function Footer({
   businessNumberLine = '사업자 등록 번호 : 123-456-7890',
   instagramHref = 'https://www.instagram.com',
   kakaoHref = 'https://pf.kakao.com',
+  onLogoClick,
 }: FooterProps) {
   return (
     <footer className="commons-footer">
       <div className="commons-footer__inner">
         <div className="commons-footer__top">
           <div className="commons-footer__brand-col">
-            <a href="#top" className="commons-footer__logo aboreto-regular">
+            <a
+              href="/"
+              className="commons-footer__logo aboreto-regular"
+              onClick={(e) => {
+                if (onLogoClick) {
+                  e.preventDefault();
+                  onLogoClick();
+                }
+              }}
+            >
               {logoText}
             </a>
 

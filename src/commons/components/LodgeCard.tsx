@@ -33,11 +33,13 @@ export function LodgeCard({
   return (
     <article className={classes}>
       <div className="commons-lodge-card__media">
-        <img
-          src={imageSrc}
-          alt={imageAlt}
-          className="commons-lodge-card__img"
-        />
+        <div className="commons-lodge-card__media-inner">
+          <img
+            src={imageSrc}
+            alt={imageAlt}
+            className="commons-lodge-card__img"
+          />
+        </div>
       </div>
 
       <div className="commons-lodge-card__body">

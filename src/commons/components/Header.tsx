@@ -19,6 +19,7 @@ export interface HeaderProps {
   navItems?: NavItem[];
   reserveLabel?: string;
   onReserveClick?: () => void;
+  onLogoClick?: () => void;
 }
 
 const DEFAULT_NAV_ITEMS: NavItem[] = [
@@ -66,6 +67,7 @@ export function Header({
   navItems = DEFAULT_NAV_ITEMS,
   reserveLabel = '예약하기',
   onReserveClick,
+  onLogoClick,
 }: HeaderProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [openMobileGroup, setOpenMobileGroup] = useState<string | null>(
@@ -172,7 +174,16 @@ export function Header({
         }}
       >
         <div className="commons-header__inner">
-          <a href="#top" className="commons-header__logo aboreto-regular">
+          <a
+            href="/"
+            className="commons-header__logo aboreto-regular"
+            onClick={(e) => {
+              if (onLogoClick) {
+                e.preventDefault();
+                onLogoClick();
+              }
+            }}
+          >
             {logoText}
           </a>
 
