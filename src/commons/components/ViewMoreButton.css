@@ -1,0 +1,47 @@
+.commons-view-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 24px;
+  border: none;
+  border-radius: 10px;
+  background-color: var(--sub-bg-color);
+  color: var(--main-font-color);
+  font-family: var(--font-pretendard);
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 180ms ease;
+}
+
+.commons-view-more:hover {
+  background-color: #b4af8e;
+}
+
+.commons-view-more__label {
+  display: inline-flex;
+  align-items: center;
+  line-height: 1;
+  text-box-trim: trim-both;
+  text-box-edge: cap alphabetic;
+}
+
+.commons-view-more__icon {
+  display: block;
+  width: 12px;
+  height: 10px;
+  flex-shrink: 0;
+  transition: transform 180ms ease;
+}
+
+.commons-view-more:hover .commons-view-more__icon {
+  transform: translateX(3px);
+}
+
+@media (max-width: 640px) {
+  .commons-view-more {
+    font-size: 16px;
+  }
+}

@@ -1,8 +1,13 @@
 import { useEffect, useRef, useState } from 'react';
+import { ViewMoreButton } from '../commons';
 import {
   ScheduleDatePicker,
   addDaysToIso,
 } from '../components/ScheduleDatePicker';
+import {
+  ServiceScrollShowcase,
+  type ServiceSectionItem,
+} from '../components/ServiceScrollShowcase';
 import './MainPage.css';
 
 type ReserveTab = 'lodge' | 'cellar';
@@ -30,6 +35,45 @@ const INTRO_GALLERY_IMAGES = [
   { id: 4, src: '/images/main-side-img4.jpg', alt: '테메노스 공간 이미지 4' },
   { id: 5, src: '/images/main-side-img5.jpg', alt: '테메노스 공간 이미지 5' },
 ] as const;
+
+const SERVICE_SECTIONS: readonly ServiceSectionItem[] = [
+  {
+    id: 'house',
+    title: 'HOUSE',
+    lines: [
+      '바람의 소리와 햇살의 온기가 머무는 프라이빗 스테이.',
+      '번잡한 도심을 떠나 자연이 건네는 다정한 위로 속에',
+      '머물러보세요.',
+    ],
+    href: '#lodge',
+    imageSrc: '/images/main-house-img.jpg',
+    imageAlt: 'TEMENOS HOUSE 공간',
+  },
+  {
+    id: 'shala',
+    title: 'SHALA',
+    lines: [
+      '숲의 숨결과 고요한 정적이 깃든 요가와 명상의 공간.',
+      '몸과 마음이 본연의 균형을 되찾는 깊이 있는',
+      '수련의 시간을 선사합니다.',
+    ],
+    href: '#shala',
+    imageSrc: '/images/main-shala-img.jpg',
+    imageAlt: 'TEMENOS SHALA 공간',
+  },
+  {
+    id: 'cellar',
+    title: 'CELLAR',
+    lines: [
+      '세월의 결이 깃든 아늑하고 프라이빗한 테이스팅',
+      '라운지. 머무는 시간의 가치를 더욱 풍요롭게 만드는',
+      '미식의 여정을 선사합니다.',
+    ],
+    href: '#cellar',
+    imageSrc: '/images/main-cellar-img.jpg',
+    imageAlt: 'TEMENOS CELLAR 공간',
+  },
+];
 
 function formatKoreanMonthDay(isoDate: string): string {
   if (!isoDate) return '';
@@ -466,15 +510,7 @@ export function MainPage() {
               온전한 침묵과 고요를 담아냈습니다.
             </p>
 
-            <a href="#about" className="main-intro__more-btn">
-              <span className="main-intro__more-label">View more</span>
-              <img
-                src="/icons/btn-arrow.svg"
-                alt=""
-                aria-hidden="true"
-                className="main-intro__more-icon"
-              />
-            </a>
+            <ViewMoreButton href="#about" className="main-intro__more-btn" />
 
             <div className="main-intro__gallery">
               <div className="main-intro__gallery-frame">
@@ -519,6 +555,8 @@ export function MainPage() {
           </div>
         </div>
       </section>
+
+      <ServiceScrollShowcase items={SERVICE_SECTIONS} />
     </main>
   );
 }

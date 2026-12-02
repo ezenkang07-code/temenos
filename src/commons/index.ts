@@ -9,3 +9,7 @@ export {
   type NavItem,
   type SubNavItem,
 } from './components/Header';
+export {
+  ViewMoreButton,
+  type ViewMoreButtonProps,
+} from './components/ViewMoreButton';
