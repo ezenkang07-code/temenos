@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { AboutKvSection, renderRevealChars } from './AboutKvSection';
 import './BrandStoryPage.css';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -8,8 +9,6 @@ gsap.registerPlugin(ScrollTrigger);
 export interface SubMenuPageProps {
   onBackHome: () => void;
 }
-
-const KV_TITLE = 'BRAND STORY';
 
 interface ValueCardItem {
   id: string;
@@ -110,217 +109,9 @@ function renderDetailParagraphs(
   ));
 }
 
-function renderRevealChars(text: string, keyPrefix: string) {
-  return Array.from(text).map((char, index) =>
-    char === ' ' ? (
-      ' '
-    ) : (
-      <span key={`${keyPrefix}-${index}`} className="brand-story__copy-char">
-        {char}
-      </span>
-    ),
-  );
-}
-
 export function BrandStoryPage(_props: SubMenuPageProps) {
   const [hoveredCardId, setHoveredCardId] = useState<string | null>(null);
-  const kvRef = useRef<HTMLElement | null>(null);
-  const stickyRef = useRef<HTMLDivElement | null>(null);
-  const introRef = useRef<HTMLDivElement | null>(null);
   const valuesRef = useRef<HTMLElement | null>(null);
-
-  useEffect(() => {
-    const kvEl = kvRef.current;
-    const stickyEl = stickyRef.current;
-    const introEl = introRef.current;
-    const valuesEl = valuesRef.current;
-    if (!kvEl || !stickyEl || !introEl) return;
-
-    const mm = gsap.matchMedia();
-
-    mm.add(
-      '(prefers-reduced-motion: no-preference)',
-      () => {
-        const rootStyles = getComputedStyle(document.documentElement);
-        const subBgColor =
-          rootStyles.getPropertyValue('--sub-bg-color').trim() || '#c1bc9e';
-        const subFontColor =
-          rootStyles.getPropertyValue('--sub-font-color').trim() || '#3a2c1f';
-
-        const introTl = gsap.timeline({ defaults: { ease: 'power3.out' } });
-
-        introTl
-          .from('.brand-kv__img', {
-            scale: 1.07,
-            duration: 1.6,
-            ease: 'power2.out',
-            clearProps: 'transform',
-          })
-          .from(
-            '.brand-kv__title-line',
-            {
-              letterSpacing: '0.1em',
-              duration: 1.25,
-              ease: 'expo.out',
-              clearProps: 'letterSpacing',
-            },
-            0.05,
-          )
-          .from(
-            '.brand-kv__title-char',
-            {
-              yPercent: 100,
-              opacity: 0,
-              filter: 'blur(8px)',
-              duration: 1.05,
-              stagger: { each: 0.03, from: 'center' },
-              ease: 'expo.out',
-              clearProps: 'transform,opacity,filter',
-            },
-            0.05,
-          );
-
-        const getHeaderHeight = () => {
-          const val = parseFloat(rootStyles.getPropertyValue('--header-height'));
-          return Number.isNaN(val) ? 80 : val;
-        };
-
-        const getInitialWidth = () => stickyEl.clientWidth;
-
-        const getInitialHeight = () => {
-          const w = window.innerWidth;
-          if (w <= 640) {
-            return Math.min(280, Math.max(220, Math.round(window.innerHeight * 0.3)));
-          }
-          if (w <= 1024) {
-            return Math.min(340, Math.max(260, Math.round(window.innerHeight * 0.34)));
-          }
-          return Math.min(450, Math.max(280, Math.round((w * 450) / 1920)));
-        };
-
-        const getTargetWidth = () => {
-          const sideMargin = parseFloat(
-            rootStyles.getPropertyValue('--layout-side-margin'),
-          );
-          const margin = Number.isNaN(sideMargin) ? 80 : sideMargin;
-          return Math.min(1760, window.innerWidth - margin * 2);
-        };
-
-        const getTargetHeight = () => {
-          if (window.innerWidth >= 1280) return 300;
-          return Math.max(180, Math.round((getTargetWidth() * 300) / 1760));
-        };
-
-        const getStageDropY = () => 80;
-
-        const updateValuesMargin = () => {
-          if (!valuesEl) return;
-          const settledBottom =
-            getStageDropY() + getTargetHeight() + 40 + introEl.offsetHeight;
-          const remaining = stickyEl.clientHeight - settledBottom;
-          const desiredGap =
-            window.innerWidth <= 640
-              ? 56
-              : window.innerWidth <= 1024
-                ? 72
-                : 120;
-          const nextMarginTop =
-            remaining > 0 ? desiredGap - remaining : desiredGap;
-          valuesEl.style.marginTop = `${Math.round(nextMarginTop)}px`;
-        };
-
-        updateValuesMargin();
-        ScrollTrigger.addEventListener('refreshInit', updateValuesMargin);
-
-        const scrollTl = gsap.timeline({
-          scrollTrigger: {
-            trigger: kvEl,
-            start: () => `top ${getHeaderHeight()}px`,
-            end: 'bottom bottom',
-            scrub: 1.5,
-            invalidateOnRefresh: true,
-          },
-        });
-
-        scrollTl
-          .to(
-            '.brand-kv__overlay',
-            {
-              opacity: 0,
-              y: -20,
-              duration: 0.3,
-              ease: 'power2.out',
-            },
-            0,
-          )
-          .to(
-            '.brand-kv__scrim',
-            {
-              opacity: 0,
-              duration: 0.35,
-              ease: 'power2.out',
-            },
-            0,
-          )
-          .fromTo(
-            '.brand-kv__frame',
-            {
-              width: getInitialWidth,
-              height: getInitialHeight,
-            },
-            {
-              width: getTargetWidth,
-              height: getTargetHeight,
-              duration: 0.55,
-              ease: 'power2.inOut',
-            },
-            0,
-          )
-          .fromTo(
-            '.brand-kv__stage',
-            { y: 0 },
-            {
-              y: getStageDropY,
-              duration: 0.55,
-              ease: 'power2.inOut',
-            },
-            0,
-          )
-          .fromTo(
-            introEl,
-            { opacity: 0, y: 24 },
-            {
-              opacity: 1,
-              y: 0,
-              duration: 0.3,
-              ease: 'power3.out',
-            },
-            0.25,
-          )
-          .fromTo(
-            '.brand-story__copy-char',
-            { color: subBgColor },
-            {
-              color: subFontColor,
-              duration: 0.08,
-              stagger: { amount: 0.56, from: 'start' },
-              ease: 'none',
-            },
-            0.42,
-          );
-
-        return () => {
-          ScrollTrigger.removeEventListener('refreshInit', updateValuesMargin);
-          if (valuesEl) {
-            valuesEl.style.marginTop = '';
-          }
-        };
-      },
-      kvEl,
-    );
-
-    return () => mm.revert();
-  }, []);
 
   useEffect(() => {
     const valuesEl = valuesRef.current;
@@ -366,92 +157,61 @@ export function BrandStoryPage(_props: SubMenuPageProps) {
 
   return (
     <main className="brand-story">
-      <section className="brand-kv" ref={kvRef} aria-label="BRAND STORY">
-        <div className="brand-kv__sticky" ref={stickyRef}>
-          <div className="brand-kv__stage">
-            <div className="brand-kv__frame">
-              <img
-                src="/images/Brand-story-kv.jpg"
-                alt="TEMENOS Brand Story 키비주얼"
-                className="brand-kv__img"
-              />
-              <div className="brand-kv__scrim" aria-hidden="true" />
-              <div className="brand-kv__overlay">
-                <h1
-                  className="brand-kv__title aboreto-regular"
-                  aria-label={KV_TITLE}
-                >
-                  <span className="brand-kv__title-mask" aria-hidden="true">
-                    <span className="brand-kv__title-line">
-                      {Array.from(KV_TITLE).map((char, index) => (
-                        <span
-                          key={`bs-${index}`}
-                          className="brand-kv__title-char"
-                        >
-                          {char === ' ' ? '\u00A0' : char}
-                        </span>
-                      ))}
-                    </span>
-                  </span>
-                </h1>
-              </div>
-            </div>
+      <AboutKvSection
+        title="BRAND STORY"
+        imageSrc="/images/Brand-story-kv.jpg"
+        imageAlt="TEMENOS Brand Story 키비주얼"
+        nextSectionRef={valuesRef}
+      >
+        <h2 className="brand-story__subtitle aboreto-regular">
+          - Brand story -
+        </h2>
 
-            <div className="brand-story__intro" ref={introRef}>
-              <h2 className="brand-story__subtitle aboreto-regular">
-                - Brand story -
-              </h2>
-
-              <div className="brand-story__copy">
-                <p aria-label="테메노스(TEMENOS)는 고대 그리스어로 일상과 구별된 ‘온전한 쉼의 성역’을 뜻합니다.">
-                  <span aria-hidden="true">
-                    {renderRevealChars(
-                      '테메노스(TEMENOS)는 고대 그리스어로 일상과 구별된 ',
-                      'p1a',
-                    )}
-                    <br className="brand-story__copy-br-responsive" />
-                    <strong>
-                      {renderRevealChars('‘온전한 쉼의 성역’', 'p1b')}
-                    </strong>
-                    {renderRevealChars('을 뜻합니다.', 'p1c')}
-                  </span>
-                </p>
-                <p aria-label="도심의 피로와 복잡한 생각으로부터 선명한 경계를 긋고 들어서, 오직 나 자신에게만 집중할 수 있는 숲속의 안식처를 선사합니다.">
-                  <span aria-hidden="true">
-                    {renderRevealChars(
-                      '도심의 피로와 복잡한 생각으로부터 선명한 경계를 긋고 들어서, 오직 나 자신에게만 집중할 수 있는 숲속의 안식처를 선사합니다.',
-                      'p2',
-                    )}
-                  </span>
-                </p>
-                <p aria-label="고요가 머무는 스테이(Lodge), 숲과 함께 호흡하는 요가(Shala), 대지의 생명력을 담은 미식(Cellar)이 어우러져 비로소 본연의 숨을 되찾아줍니다.">
-                  <span aria-hidden="true">
-                    {renderRevealChars('고요가 머무는 ', 'p3a')}
-                    <strong>{renderRevealChars('스테이(Lodge)', 'p3b')}</strong>
-                    {renderRevealChars(', 숲과 함께 호흡하는 ', 'p3c')}
-                    <strong>{renderRevealChars('요가(Shala)', 'p3d')}</strong>
-                    {renderRevealChars(', 대지의 생명력을 담은 ', 'p3e')}
-                    <strong>{renderRevealChars('미식(Cellar)', 'p3f')}</strong>
-                    {renderRevealChars('이 어우러져', 'p3g')}
-                    <br />
-                    {renderRevealChars('비로소 본연의 숨을 되찾아줍니다.', 'p3h')}
-                  </span>
-                </p>
-                <p aria-label="문턱을 넘어서는 순간, 깊은 녹음이 품은 영원한 평온이 시작됩니다.">
-                  <span aria-hidden="true">
-                    {renderRevealChars(
-                      '문턱을 넘어서는 순간, 깊은 녹음이 품은 ',
-                      'p4a',
-                    )}
-                    <br className="brand-story__copy-br-responsive" />
-                    {renderRevealChars('영원한 평온이 시작됩니다.', 'p4b')}
-                  </span>
-                </p>
-              </div>
-            </div>
-          </div>
+        <div className="brand-story__copy">
+          <p aria-label="테메노스(TEMENOS)는 고대 그리스어로 일상과 구별된 ‘온전한 쉼의 성역’을 뜻합니다.">
+            <span aria-hidden="true">
+              {renderRevealChars(
+                '테메노스(TEMENOS)는 고대 그리스어로 일상과 구별된 ',
+                'p1a',
+              )}
+              <br className="brand-story__copy-br-responsive" />
+              <strong>{renderRevealChars('‘온전한 쉼의 성역’', 'p1b')}</strong>
+              {renderRevealChars('을 뜻합니다.', 'p1c')}
+            </span>
+          </p>
+          <p aria-label="도심의 피로와 복잡한 생각으로부터 선명한 경계를 긋고 들어서, 오직 나 자신에게만 집중할 수 있는 숲속의 안식처를 선사합니다.">
+            <span aria-hidden="true">
+              {renderRevealChars(
+                '도심의 피로와 복잡한 생각으로부터 선명한 경계를 긋고 들어서, 오직 나 자신에게만 집중할 수 있는 숲속의 안식처를 선사합니다.',
+                'p2',
+              )}
+            </span>
+          </p>
+          <p aria-label="고요가 머무는 스테이(Lodge), 숲과 함께 호흡하는 요가(Shala), 대지의 생명력을 담은 미식(Cellar)이 어우러져 비로소 본연의 숨을 되찾아줍니다.">
+            <span aria-hidden="true">
+              {renderRevealChars('고요가 머무는 ', 'p3a')}
+              <strong>{renderRevealChars('스테이(Lodge)', 'p3b')}</strong>
+              {renderRevealChars(', 숲과 함께 호흡하는 ', 'p3c')}
+              <strong>{renderRevealChars('요가(Shala)', 'p3d')}</strong>
+              {renderRevealChars(', 대지의 생명력을 담은 ', 'p3e')}
+              <strong>{renderRevealChars('미식(Cellar)', 'p3f')}</strong>
+              {renderRevealChars('이 어우러져', 'p3g')}
+              <br />
+              {renderRevealChars('비로소 본연의 숨을 되찾아줍니다.', 'p3h')}
+            </span>
+          </p>
+          <p aria-label="문턱을 넘어서는 순간, 깊은 녹음이 품은 영원한 평온이 시작됩니다.">
+            <span aria-hidden="true">
+              {renderRevealChars(
+                '문턱을 넘어서는 순간, 깊은 녹음이 품은 ',
+                'p4a',
+              )}
+              <br className="brand-story__copy-br-responsive" />
+              {renderRevealChars('영원한 평온이 시작됩니다.', 'p4b')}
+            </span>
+          </p>
         </div>
-      </section>
+      </AboutKvSection>
 
       <section
         className="brand-values"
