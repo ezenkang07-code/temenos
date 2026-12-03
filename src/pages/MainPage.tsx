@@ -654,8 +654,8 @@ export function MainPage({ onNavigate }: MainPageProps) {
                     alt=""
                     aria-hidden="true"
                     className={`main-reserve__dropdown-icon ${openPopover === 'room'
-                        ? 'main-reserve__dropdown-icon--open'
-                        : ''
+                      ? 'main-reserve__dropdown-icon--open'
+                      : ''
                       }`}
                   />
                 </button>
@@ -744,8 +744,8 @@ export function MainPage({ onNavigate }: MainPageProps) {
                     alt=""
                     aria-hidden="true"
                     className={`main-reserve__dropdown-icon ${openPopover === 'schedule'
-                        ? 'main-reserve__dropdown-icon--open'
-                        : ''
+                      ? 'main-reserve__dropdown-icon--open'
+                      : ''
                       }`}
                   />
                 </button>
@@ -807,8 +807,8 @@ export function MainPage({ onNavigate }: MainPageProps) {
                     alt=""
                     aria-hidden="true"
                     className={`main-reserve__dropdown-icon ${openPopover === 'guests'
-                        ? 'main-reserve__dropdown-icon--open'
-                        : ''
+                      ? 'main-reserve__dropdown-icon--open'
+                      : ''
                       }`}
                   />
                 </button>
@@ -946,8 +946,8 @@ export function MainPage({ onNavigate }: MainPageProps) {
                     alt={item.alt}
                     aria-hidden={activeSlide !== index}
                     className={`main-intro__gallery-img ${activeSlide === index
-                        ? 'main-intro__gallery-img--active'
-                        : ''
+                      ? 'main-intro__gallery-img--active'
+                      : ''
                       }`}
                   />
                 ))}
@@ -1034,9 +1034,8 @@ export function MainPage({ onNavigate }: MainPageProps) {
             return (
               <article
                 key={card.id}
-                className={`main-experience__card ${
-                  isCardActive ? 'main-experience__card--active' : ''
-                }`}
+                className={`main-experience__card ${isCardActive ? 'main-experience__card--active' : ''
+                  }`}
                 onClick={() =>
                   setActiveExperienceCard((prev) =>
                     prev === card.id ? null : card.id,
