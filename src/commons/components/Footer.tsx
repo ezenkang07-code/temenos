@@ -55,8 +55,8 @@ const DEFAULT_FOOTER_COLUMNS: FooterNavColumn[] = [
     title: 'INFO',
     items: [
       { label: 'Overview', href: '/info/overview' },
-      { label: 'FAQ', href: '/info/faq' },
-      { label: 'Event', href: '/info/event' },
+      { label: 'Notice', href: '/info/notice' },
+      { label: 'Promotion', href: '/info/promotion' },
       { label: 'Inquiry', href: '/info/inquiry' },
     ],
   },

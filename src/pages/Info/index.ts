@@ -1,4 +1,4 @@
 export { OverviewPage } from './OverviewPage';
-export { FaqPage } from './FaqPage';
-export { EventPage } from './EventPage';
+export { NoticePage } from './NoticePage';
+export { PromotionPage } from './PromotionPage';
 export { InquiryPage } from './InquiryPage';

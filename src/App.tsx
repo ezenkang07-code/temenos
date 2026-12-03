@@ -10,8 +10,8 @@ import {
 } from './pages/Lodge';
 import {
   OverviewPage,
-  FaqPage,
-  EventPage,
+  NoticePage,
+  PromotionPage,
   InquiryPage,
 } from './pages/Info';
 import { SubPage, type SubPageKey } from './pages/SubPage';
@@ -26,8 +26,8 @@ const SUB_MENU_ROUTES: Record<string, ComponentType<SubMenuPageProps>> = {
   '/lodge/stone-villa': StoneVillaPage,
   '/lodge/valley-suite': ValleySuitePage,
   '/info/overview': OverviewPage,
-  '/info/faq': FaqPage,
-  '/info/event': EventPage,
+  '/info/notice': NoticePage,
+  '/info/promotion': PromotionPage,
   '/info/inquiry': InquiryPage,
 };
 
