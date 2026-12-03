@@ -372,6 +372,14 @@
   color: var(--bg-color);
 }
 
+.brand-values__card-detail-desktop {
+  display: contents;
+}
+
+.brand-values__card-detail-mobile {
+  display: none;
+}
+
 .brand-values__card-num {
   align-self: flex-end;
   text-align: right;
@@ -605,6 +613,14 @@
     word-break: keep-all;
   }
 
+  .brand-values__card-detail-desktop--has-mobile {
+    display: none;
+  }
+
+  .brand-values__card-detail-mobile {
+    display: contents;
+  }
+
   .brand-values__card-num {
     font-size: 48px;
     line-height: 0.85;
@@ -623,14 +639,14 @@
   .brand-values__card-detail {
     left: 20px;
     bottom: 20px;
-    max-width: calc(100% - 106px);
+    max-width: calc(100% - 98px);
   }
 
   .brand-values__card-detail p {
-    font-size: 12.5px;
+    font-size: clamp(11px, 3.1vw, 13px);
   }
 
   .brand-values__card-num {
-    font-size: 42px;
+    font-size: 40px;
   }
 }
