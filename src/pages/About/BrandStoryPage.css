@@ -556,8 +556,14 @@
   .brand-values__card,
   .brand-values__card--expanded,
   .brand-values__card--shrunk {
-    min-height: 360px;
-    max-height: 460px;
+    aspect-ratio: auto;
+    height: 300px;
+    min-height: 300px;
+    max-height: 300px;
+  }
+
+  .brand-values__card-hover-gradient {
+    height: 75%;
   }
 
   .brand-values__card-overlay {
@@ -568,23 +574,44 @@
     font-size: 20px;
   }
 
+  .brand-values__card-detail {
+    position: absolute;
+    left: 24px;
+    bottom: 24px;
+    margin: 0;
+    max-width: calc(100% - 128px);
+    max-height: none;
+    overflow: visible;
+    gap: 10px;
+    opacity: 0;
+    transform: translateY(12px);
+    transition:
+      opacity 220ms ease,
+      transform 300ms ease;
+  }
+
+  .brand-values__card--expanded .brand-values__card-detail {
+    max-height: none;
+    opacity: 1;
+    transform: translateY(0);
+    transition:
+      opacity 420ms ease 100ms,
+      transform 480ms cubic-bezier(0.25, 1, 0.35, 1) 80ms;
+  }
+
   .brand-values__card-detail p {
-    font-size: 14px;
+    font-size: 13px;
+    line-height: 1.45;
+    word-break: keep-all;
   }
 
   .brand-values__card-num {
-    font-size: 52px;
+    font-size: 48px;
+    line-height: 0.85;
   }
 }
 
 @media (max-width: 480px) {
-  .brand-values__card,
-  .brand-values__card--expanded,
-  .brand-values__card--shrunk {
-    min-height: 350px;
-    max-height: 420px;
-  }
-
   .brand-values__card-overlay {
     padding: 20px;
   }
@@ -593,11 +620,17 @@
     font-size: 18px;
   }
 
+  .brand-values__card-detail {
+    left: 20px;
+    bottom: 20px;
+    max-width: calc(100% - 106px);
+  }
+
   .brand-values__card-detail p {
-    font-size: 13.5px;
+    font-size: 12.5px;
   }
 
   .brand-values__card-num {
-    font-size: 48px;
+    font-size: 42px;
   }
 }
