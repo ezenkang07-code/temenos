@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type MouseEvent } from 'react';
 import { ChevronDown, Menu, X } from 'lucide-react';
 import './Header.css';
 
@@ -20,43 +20,44 @@ export interface HeaderProps {
   reserveLabel?: string;
   onReserveClick?: () => void;
   onLogoClick?: () => void;
+  onNavigate?: (path: string) => void;
 }
 
 const DEFAULT_NAV_ITEMS: NavItem[] = [
   {
     label: 'ABOUT',
-    href: '#about',
+    href: '/about/brand-story',
     subItems: [
-      { label: 'Brand Story', href: '#brand-story' },
-      { label: 'ESG', href: '#esg' },
+      { label: 'Brand Story', href: '/about/brand-story' },
+      { label: 'ESG', href: '/about/esg' },
     ],
   },
   {
     label: 'SERVICE',
-    href: '#service',
+    href: '/service/house',
     subItems: [
-      { label: 'House', href: '#house' },
-      { label: 'Shala', href: '#shala' },
-      { label: 'Cellar', href: '#cellar' },
+      { label: 'House', href: '/service/house' },
+      { label: 'Shala', href: '/service/shala' },
+      { label: 'Cellar', href: '/service/cellar' },
     ],
   },
   {
     label: 'LODGE',
-    href: '#lodge',
+    href: '/lodge/forest-villa',
     subItems: [
-      { label: 'Forest Villa', href: '#forest-villa' },
-      { label: 'Stone Villa', href: '#stone-villa' },
-      { label: 'Valley Suite', href: '#valley-suite' },
+      { label: 'Forest Villa', href: '/lodge/forest-villa' },
+      { label: 'Stone Villa', href: '/lodge/stone-villa' },
+      { label: 'Valley Suite', href: '/lodge/valley-suite' },
     ],
   },
   {
     label: 'INFO',
-    href: '#info',
+    href: '/info/overview',
     subItems: [
-      { label: 'Overview', href: '#overview' },
-      { label: 'FAQ', href: '#faq' },
-      { label: 'Event', href: '#event' },
-      { label: 'Inquiry', href: '#inquiry' },
+      { label: 'Overview', href: '/info/overview' },
+      { label: 'FAQ', href: '/info/faq' },
+      { label: 'Event', href: '/info/event' },
+      { label: 'Inquiry', href: '/info/inquiry' },
     ],
   },
 ];
@@ -68,6 +69,7 @@ export function Header({
   reserveLabel = '예약하기',
   onReserveClick,
   onLogoClick,
+  onNavigate,
 }: HeaderProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [openMobileGroup, setOpenMobileGroup] = useState<string | null>(
@@ -152,6 +154,18 @@ export function Header({
     };
   }, [mobileOpen, variant]);
 
+  const handleLinkClick = (
+    event: MouseEvent<HTMLAnchorElement>,
+    href: string,
+  ) => {
+    setDropdownOpen(false);
+    setMobileOpen(false);
+    if (onNavigate && href.startsWith('/')) {
+      event.preventDefault();
+      onNavigate(href);
+    }
+  };
+
   return (
     <>
       {variant !== 'kv' && (
@@ -195,6 +209,7 @@ export function Header({
                     <a
                       href={item.href}
                       className="commons-header__link aboreto-regular"
+                      onClick={(e) => handleLinkClick(e, item.href)}
                     >
                       {item.label}
                     </a>
@@ -206,6 +221,7 @@ export function Header({
                             <a
                               href={subItem.href}
                               className="commons-header__sublink"
+                              onClick={(e) => handleLinkClick(e, subItem.href)}
                             >
                               {subItem.label}
                             </a>
@@ -253,7 +269,7 @@ export function Header({
                       <a
                         href={item.href}
                         className="commons-header__link aboreto-regular"
-                        onClick={() => setMobileOpen(false)}
+                        onClick={(e) => handleLinkClick(e, item.href)}
                       >
                         {item.label}
                       </a>
@@ -285,7 +301,7 @@ export function Header({
                             <a
                               href={subItem.href}
                               className="commons-header__sublink"
-                              onClick={() => setMobileOpen(false)}
+                              onClick={(e) => handleLinkClick(e, subItem.href)}
                             >
                               {subItem.label}
                             </a>

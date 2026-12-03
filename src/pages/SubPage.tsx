@@ -8,6 +8,34 @@ interface SubPageConfig {
   description: string;
 }
 
+export interface SubPageShellProps extends SubPageConfig {
+  onBackHome: () => void;
+}
+
+export function SubPageShell({
+  eyebrow,
+  title,
+  description,
+  onBackHome,
+}: SubPageShellProps) {
+  return (
+    <main>
+      <section className="sub-page" aria-label={title}>
+        <span className="sub-page__eyebrow">{eyebrow}</span>
+        <h1 className="sub-page__title">{title}</h1>
+        <p className="sub-page__desc">{description}</p>
+        <button
+          type="button"
+          className="sub-page__back-btn"
+          onClick={onBackHome}
+        >
+          메인으로 돌아가기
+        </button>
+      </section>
+    </main>
+  );
+}
+
 const SUB_PAGE_CONTENT: Record<SubPageKey, SubPageConfig> = {
   lodge: {
     eyebrow: 'TEMENOS · PRIVATE RESIDENCE',
@@ -38,19 +66,11 @@ export function SubPage({ page, onBackHome }: SubPageProps) {
   const content = SUB_PAGE_CONTENT[page];
 
   return (
-    <main>
-      <section className="sub-page" aria-label={content.title}>
-        <span className="sub-page__eyebrow">{content.eyebrow}</span>
-        <h1 className="sub-page__title">{content.title}</h1>
-        <p className="sub-page__desc">{content.description}</p>
-        <button
-          type="button"
-          className="sub-page__back-btn"
-          onClick={onBackHome}
-        >
-          메인으로 돌아가기
-        </button>
-      </section>
-    </main>
+    <SubPageShell
+      eyebrow={content.eyebrow}
+      title={content.title}
+      description={content.description}
+      onBackHome={onBackHome}
+    />
   );
 }

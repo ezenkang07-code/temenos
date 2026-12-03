@@ -1,19 +1,47 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type ComponentType } from 'react';
 import { Footer, Header } from './commons';
 import { MainPage } from './pages/MainPage';
+import { BrandStoryPage, EsgPage, type SubMenuPageProps } from './pages/About';
+import { HousePage, ShalaPage, CellarPage } from './pages/Service';
+import {
+  ForestVillaPage,
+  StoneVillaPage,
+  ValleySuitePage,
+} from './pages/Lodge';
+import {
+  OverviewPage,
+  FaqPage,
+  EventPage,
+  InquiryPage,
+} from './pages/Info';
 import { SubPage, type SubPageKey } from './pages/SubPage';
 
-type AppRoute = '/' | '/lodge' | '/shala' | '/cellar';
+const SUB_MENU_ROUTES: Record<string, ComponentType<SubMenuPageProps>> = {
+  '/about/brand-story': BrandStoryPage,
+  '/about/esg': EsgPage,
+  '/service/house': HousePage,
+  '/service/shala': ShalaPage,
+  '/service/cellar': CellarPage,
+  '/lodge/forest-villa': ForestVillaPage,
+  '/lodge/stone-villa': StoneVillaPage,
+  '/lodge/valley-suite': ValleySuitePage,
+  '/info/overview': OverviewPage,
+  '/info/faq': FaqPage,
+  '/info/event': EventPage,
+  '/info/inquiry': InquiryPage,
+};
 
-function normalizeRoute(pathname: string): AppRoute {
-  if (pathname === '/lodge' || pathname === '/shala' || pathname === '/cellar') {
+const LEGACY_SUB_ROUTES = new Set(['/lodge', '/shala', '/cellar']);
+
+function normalizeRoute(pathname: string): string {
+  if (pathname in SUB_MENU_ROUTES || LEGACY_SUB_ROUTES.has(pathname)) {
     return pathname;
   }
   return '/';
 }
 
 export function App() {
-  const [route, setRoute] = useState<AppRoute>(() =>
+  const [route, setRoute] = useState<string>(() =>
     normalizeRoute(window.location.pathname),
   );
 
@@ -36,21 +64,26 @@ export function App() {
     window.scrollTo({ top: 0, behavior: 'auto' });
   };
 
-  const subPageKey: SubPageKey | null =
-    route === '/' ? null : (route.slice(1) as SubPageKey);
+  const SubMenuComponent = SUB_MENU_ROUTES[route];
+  const legacySubKey: SubPageKey | null = LEGACY_SUB_ROUTES.has(route)
+    ? (route.slice(1) as SubPageKey)
+    : null;
 
   return (
     <div id="top">
       <Header
         variant={route === '/' ? 'kv' : 'default'}
         onLogoClick={() => navigate('/')}
+        onNavigate={navigate}
       />
-      {subPageKey ? (
-        <SubPage page={subPageKey} onBackHome={() => navigate('/')} />
+      {SubMenuComponent ? (
+        <SubMenuComponent onBackHome={() => navigate('/')} />
+      ) : legacySubKey ? (
+        <SubPage page={legacySubKey} onBackHome={() => navigate('/')} />
       ) : (
         <MainPage onNavigate={navigate} />
       )}
-      <Footer onLogoClick={() => navigate('/')} />
+      <Footer onLogoClick={() => navigate('/')} onNavigate={navigate} />
     </div>
   );
 }

@@ -3,20 +3,36 @@ import { ChevronLeft, ChevronRight } from 'lucide-react';
 import './ScheduleDatePicker.css';
 
 interface ScheduleDatePickerProps {
+  mode?: 'range' | 'single';
   checkInDate: string;
   checkOutDate: string;
-  onChangeRange: (nextCheckIn: string, nextCheckOut: string) => void;
+  selectedTime?: string;
+  timeOptions?: readonly string[];
+  onChangeRange?: (nextCheckIn: string, nextCheckOut: string) => void;
+  onChangeSingle?: (nextDate: string, nextTime: string) => void;
   onClose: () => void;
 }
 
 const WEEKDAYS_KO = ['일', '월', '화', '수', '목', '금', '토'] as const;
+const DEFAULT_TIME_OPTIONS = [
+  '12:00',
+  '13:30',
+  '15:00',
+  '16:30',
+  '18:00',
+  '19:30',
+  '21:00',
+  '22:00',
+] as const;
 
 interface YearMonth {
   year: number;
   month: number; // 0-indexed (0..11)
 }
 
-function parseIsoParts(iso: string): { year: number; month: number; day: number } | null {
+function parseIsoParts(
+  iso: string,
+): { year: number; month: number; day: number } | null {
   const parts = iso.split('-');
   if (parts.length !== 3) return null;
   const year = Number(parts[0]);
@@ -57,7 +73,9 @@ function addMonths(ym: YearMonth, delta: number): YearMonth {
   return { year, month };
 }
 
-function buildMonthCells(ym: YearMonth): Array<{ iso: string; day: number } | null> {
+function buildMonthCells(
+  ym: YearMonth,
+): Array<{ iso: string; day: number } | null> {
   const firstWeekday = new Date(Date.UTC(ym.year, ym.month, 1)).getUTCDay();
   const daysInMonth = new Date(Date.UTC(ym.year, ym.month + 1, 0)).getUTCDate();
   const cells: Array<{ iso: string; day: number } | null> = [];
@@ -78,11 +96,17 @@ function buildMonthCells(ym: YearMonth): Array<{ iso: string; day: number } | nu
 }
 
 export function ScheduleDatePicker({
+  mode = 'range',
   checkInDate,
   checkOutDate,
+  selectedTime = '18:00',
+  timeOptions = DEFAULT_TIME_OPTIONS,
   onChangeRange,
+  onChangeSingle,
   onClose,
 }: ScheduleDatePickerProps) {
+  const isSingle = mode === 'single';
+
   const initialMonth = useMemo<YearMonth>(() => {
     const parsed = parseIsoParts(checkInDate);
     if (parsed) return { year: parsed.year, month: parsed.month };
@@ -93,28 +117,34 @@ export function ScheduleDatePicker({
   const [viewMonth, setViewMonth] = useState<YearMonth>(initialMonth);
   const [hoverDate, setHoverDate] = useState<string | null>(null);
 
-  const isSelectingCheckOut = Boolean(checkInDate && !checkOutDate);
+  const isSelectingCheckOut =
+    !isSingle && Boolean(checkInDate && !checkOutDate);
   const secondMonth = useMemo(() => addMonths(viewMonth, 1), [viewMonth]);
 
   const previewEndDate =
     isSelectingCheckOut && hoverDate && hoverDate > checkInDate
       ? hoverDate
       : '';
-  const effectiveEndDate = checkOutDate || previewEndDate;
+  const effectiveEndDate = isSingle ? '' : checkOutDate || previewEndDate;
 
   const handleDayClick = (iso: string) => {
+    if (isSingle) {
+      onChangeSingle?.(iso, selectedTime);
+      return;
+    }
+
     if (!checkInDate || checkOutDate || iso <= checkInDate) {
-      onChangeRange(iso, '');
+      onChangeRange?.(iso, '');
       setHoverDate(null);
       return;
     }
-    onChangeRange(checkInDate, iso);
+    onChangeRange?.(checkInDate, iso);
     setHoverDate(null);
   };
 
   const handleComplete = () => {
-    if (checkInDate && !checkOutDate) {
-      onChangeRange(checkInDate, addDaysToIso(checkInDate, 1));
+    if (!isSingle && checkInDate && !checkOutDate) {
+      onChangeRange?.(checkInDate, addDaysToIso(checkInDate, 1));
     }
     onClose();
   };
@@ -156,11 +186,14 @@ export function ScheduleDatePicker({
             }
 
             const isStart = cell.iso === checkInDate;
-            const isEnd = cell.iso === checkOutDate;
-            const isPreviewEnd = !isEnd && cell.iso === previewEndDate;
-            const hasRange = Boolean(
-              checkInDate && effectiveEndDate && effectiveEndDate > checkInDate,
-            );
+            const isEnd = !isSingle && cell.iso === checkOutDate;
+            const isPreviewEnd =
+              !isSingle && !isEnd && cell.iso === previewEndDate;
+            const hasRange =
+              !isSingle &&
+              Boolean(
+                checkInDate && effectiveEndDate && effectiveEndDate > checkInDate,
+              );
             const isInRange =
               hasRange && cell.iso > checkInDate && cell.iso < effectiveEndDate;
             const isPreviewOnly = isInRange && !checkOutDate;
@@ -212,44 +245,87 @@ export function ScheduleDatePicker({
 
   return (
     <div
-      className="main-reserve__popover temenos-datepicker"
+      className={`main-reserve__popover temenos-datepicker ${
+        isSingle ? 'temenos-datepicker--single' : ''
+      }`}
       role="dialog"
-      aria-label="일정 선택 달력"
+      aria-label={isSingle ? '방문 날짜 및 시간 선택' : '일정 선택 달력'}
     >
       <div
-        className="temenos-datepicker__calendars"
-        onMouseLeave={() => setHoverDate(null)}
+        className={`temenos-datepicker__body ${
+          isSingle ? 'temenos-datepicker__body--with-time' : ''
+        }`}
       >
-        <div className="temenos-datepicker__nav">
-          <button
-            type="button"
-            className="temenos-datepicker__nav-btn"
-            aria-label="이전 달"
-            onClick={() => setViewMonth((prev) => addMonths(prev, -1))}
+        <div
+          className="temenos-datepicker__calendars"
+          onMouseLeave={() => setHoverDate(null)}
+        >
+          <div className="temenos-datepicker__nav">
+            <button
+              type="button"
+              className="temenos-datepicker__nav-btn"
+              aria-label="이전 달"
+              onClick={() => setViewMonth((prev) => addMonths(prev, -1))}
+            >
+              <ChevronLeft size={16} strokeWidth={1.6} aria-hidden="true" />
+            </button>
+            <button
+              type="button"
+              className="temenos-datepicker__nav-btn"
+              aria-label="다음 달"
+              onClick={() => setViewMonth((prev) => addMonths(prev, 1))}
+            >
+              <ChevronRight size={16} strokeWidth={1.6} aria-hidden="true" />
+            </button>
+          </div>
+
+          <div
+            className={`temenos-datepicker__months ${
+              isSingle ? 'temenos-datepicker__months--single' : ''
+            }`}
           >
-            <ChevronLeft size={16} strokeWidth={1.6} aria-hidden="true" />
-          </button>
-          <button
-            type="button"
-            className="temenos-datepicker__nav-btn"
-            aria-label="다음 달"
-            onClick={() => setViewMonth((prev) => addMonths(prev, 1))}
-          >
-            <ChevronRight size={16} strokeWidth={1.6} aria-hidden="true" />
-          </button>
+            {renderMonth(viewMonth, false)}
+            {!isSingle && renderMonth(secondMonth, true)}
+          </div>
         </div>
 
-        <div className="temenos-datepicker__months">
-          {renderMonth(viewMonth, false)}
-          {renderMonth(secondMonth, true)}
-        </div>
+        {isSingle && (
+          <div className="temenos-datepicker__time-panel">
+            <span className="temenos-datepicker__time-label">방문 시간</span>
+            <div
+              className="temenos-datepicker__time-grid"
+              role="listbox"
+              aria-label="방문 시간 선택"
+            >
+              {timeOptions.map((time) => {
+                const isSelected = selectedTime === time;
+                return (
+                  <button
+                    key={time}
+                    type="button"
+                    role="option"
+                    aria-selected={isSelected}
+                    className={`temenos-datepicker__time-slot ${
+                      isSelected ? 'temenos-datepicker__time-slot--active' : ''
+                    }`}
+                    onClick={() => onChangeSingle?.(checkInDate, time)}
+                  >
+                    {time}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        )}
       </div>
 
       <div className="temenos-datepicker__footer">
         <span className="temenos-datepicker__hint">
-          {isSelectingCheckOut
-            ? '체크아웃 날짜를 선택해 주세요'
-            : '체크인과 체크아웃 날짜를 선택해 주세요'}
+          {isSingle
+            ? '방문 날짜와 시간을 선택해 주세요'
+            : isSelectingCheckOut
+              ? '체크아웃 날짜를 선택해 주세요'
+              : '체크인과 체크아웃 날짜를 선택해 주세요'}
         </span>
         <button
           type="button"

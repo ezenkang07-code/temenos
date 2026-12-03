@@ -160,7 +160,7 @@ const EXPERIENCE_CARDS = [
   {
     id: 'spa',
     category: '스파',
-    title: 'Private Spa',
+    title: 'Premium Spa',
     descriptionLines: [
       '프라이빗 테라피와 섬세한 케어로',
       '지친 몸과 마음에 온전한 평온과',
@@ -222,6 +222,8 @@ export function MainPage({ onNavigate }: MainPageProps) {
   const [activeTab, setActiveTab] = useState<ReserveTab>('lodge');
   const [checkInDate, setCheckInDate] = useState<string>('2026-11-13');
   const [checkOutDate, setCheckOutDate] = useState<string>('2026-11-15');
+  const [cellarDate, setCellarDate] = useState<string>('2026-11-13');
+  const [cellarTime, setCellarTime] = useState<string>('18:00');
   const [adults, setAdults] = useState<number>(2);
   const [children, setChildren] = useState<number>(1);
   const [selectedTypes, setSelectedTypes] = useState<Record<ReserveTab, string>>({
@@ -506,7 +508,7 @@ export function MainPage({ onNavigate }: MainPageProps) {
 
   const closePopover = () => {
     setOpenPopover(null);
-    if (checkInDate && !checkOutDate) {
+    if (activeTab === 'lodge' && checkInDate && !checkOutDate) {
       setCheckOutDate(addDaysToIso(checkInDate, 1));
     }
   };
@@ -538,7 +540,7 @@ export function MainPage({ onNavigate }: MainPageProps) {
       document.removeEventListener('mousedown', handleClickOutside);
       window.removeEventListener('keydown', handleKeyDown);
     };
-  }, [openPopover, checkInDate, checkOutDate]);
+  }, [openPopover, activeTab, checkInDate, checkOutDate]);
 
   return (
     <main>
@@ -630,6 +632,73 @@ export function MainPage({ onNavigate }: MainPageProps) {
 
           <div className="main-reserve__panel" role="tabpanel">
             <div className="main-reserve__options">
+              <div className="main-reserve__field" ref={roomRef}>
+                <span className="main-reserve__field-label">
+                  {currentTypeConfig.label}
+                </span>
+
+                <button
+                  type="button"
+                  className="main-reserve__trigger main-reserve__room-trigger"
+                  aria-expanded={openPopover === 'room'}
+                  aria-haspopup="listbox"
+                  onClick={() =>
+                    setOpenPopover((prev) => (prev === 'room' ? null : 'room'))
+                  }
+                >
+                  <span className="main-reserve__room-value">
+                    {currentSelectedType}
+                  </span>
+                  <img
+                    src="/icons/drop-down-icon.svg"
+                    alt=""
+                    aria-hidden="true"
+                    className={`main-reserve__dropdown-icon ${openPopover === 'room'
+                        ? 'main-reserve__dropdown-icon--open'
+                        : ''
+                      }`}
+                  />
+                </button>
+
+                {openPopover === 'room' && (
+                  <div
+                    className="main-reserve__popover main-reserve__popover--room"
+                    role="listbox"
+                    aria-label={currentTypeConfig.label}
+                  >
+                    {currentTypeConfig.options.map((type) => {
+                      const isSelected = currentSelectedType === type;
+                      return (
+                        <button
+                          key={type}
+                          type="button"
+                          role="option"
+                          aria-selected={isSelected}
+                          className={`main-reserve__room-option ${isSelected ? 'main-reserve__room-option--active' : ''
+                            }`}
+                          onClick={() => {
+                            setSelectedTypes((prev) => ({
+                              ...prev,
+                              [activeTab]: type,
+                            }));
+                            setOpenPopover(null);
+                          }}
+                        >
+                          {type}
+                        </button>
+                      );
+                    })}
+                  </div>
+                )}
+              </div>
+
+              <img
+                src="/icons/tab-line-icon.svg"
+                alt=""
+                aria-hidden="true"
+                className="main-reserve__divider main-reserve__divider--after-room"
+              />
+
               <div className="main-reserve__field" ref={scheduleRef}>
                 <span className="main-reserve__field-label">일정</span>
 
@@ -651,13 +720,23 @@ export function MainPage({ onNavigate }: MainPageProps) {
                       className="main-reserve__schedule-icon"
                     />
                     <span className="main-reserve__dates">
-                      <span>{formatKoreanMonthDay(checkInDate)}</span>
-                      <span aria-hidden="true">-</span>
-                      <span>
-                        {formatKoreanMonthDay(
-                          checkOutDate || addDaysToIso(checkInDate, 1),
-                        )}
-                      </span>
+                      {activeTab === 'lodge' ? (
+                        <>
+                          <span>{formatKoreanMonthDay(checkInDate)}</span>
+                          <span aria-hidden="true">-</span>
+                          <span>
+                            {formatKoreanMonthDay(
+                              checkOutDate || addDaysToIso(checkInDate, 1),
+                            )}
+                          </span>
+                        </>
+                      ) : (
+                        <>
+                          <span>{formatKoreanMonthDay(cellarDate)}</span>
+                          <span aria-hidden="true">/</span>
+                          <span>{cellarTime}</span>
+                        </>
+                      )}
                     </span>
                   </span>
                   <img
@@ -673,11 +752,17 @@ export function MainPage({ onNavigate }: MainPageProps) {
 
                 {openPopover === 'schedule' && (
                   <ScheduleDatePicker
-                    checkInDate={checkInDate}
-                    checkOutDate={checkOutDate}
+                    mode={activeTab === 'cellar' ? 'single' : 'range'}
+                    checkInDate={activeTab === 'cellar' ? cellarDate : checkInDate}
+                    checkOutDate={activeTab === 'cellar' ? '' : checkOutDate}
+                    selectedTime={cellarTime}
                     onChangeRange={(nextCheckIn, nextCheckOut) => {
                       setCheckInDate(nextCheckIn);
                       setCheckOutDate(nextCheckOut);
+                    }}
+                    onChangeSingle={(nextDate, nextTime) => {
+                      setCellarDate(nextDate);
+                      setCellarTime(nextTime);
                     }}
                     onClose={closePopover}
                   />
@@ -795,73 +880,6 @@ export function MainPage({ onNavigate }: MainPageProps) {
                     >
                       선택 완료
                     </button>
-                  </div>
-                )}
-              </div>
-
-              <img
-                src="/icons/tab-line-icon.svg"
-                alt=""
-                aria-hidden="true"
-                className="main-reserve__divider main-reserve__divider--after-guests"
-              />
-
-              <div className="main-reserve__field" ref={roomRef}>
-                <span className="main-reserve__field-label">
-                  {currentTypeConfig.label}
-                </span>
-
-                <button
-                  type="button"
-                  className="main-reserve__trigger main-reserve__room-trigger"
-                  aria-expanded={openPopover === 'room'}
-                  aria-haspopup="listbox"
-                  onClick={() =>
-                    setOpenPopover((prev) => (prev === 'room' ? null : 'room'))
-                  }
-                >
-                  <span className="main-reserve__room-value">
-                    {currentSelectedType}
-                  </span>
-                  <img
-                    src="/icons/drop-down-icon.svg"
-                    alt=""
-                    aria-hidden="true"
-                    className={`main-reserve__dropdown-icon ${openPopover === 'room'
-                        ? 'main-reserve__dropdown-icon--open'
-                        : ''
-                      }`}
-                  />
-                </button>
-
-                {openPopover === 'room' && (
-                  <div
-                    className="main-reserve__popover main-reserve__popover--room"
-                    role="listbox"
-                    aria-label={currentTypeConfig.label}
-                  >
-                    {currentTypeConfig.options.map((type) => {
-                      const isSelected = currentSelectedType === type;
-                      return (
-                        <button
-                          key={type}
-                          type="button"
-                          role="option"
-                          aria-selected={isSelected}
-                          className={`main-reserve__room-option ${isSelected ? 'main-reserve__room-option--active' : ''
-                            }`}
-                          onClick={() => {
-                            setSelectedTypes((prev) => ({
-                              ...prev,
-                              [activeTab]: type,
-                            }));
-                            setOpenPopover(null);
-                          }}
-                        >
-                          {type}
-                        </button>
-                      );
-                    })}
                   </div>
                 )}
               </div>

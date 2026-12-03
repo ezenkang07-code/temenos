@@ -9,6 +9,21 @@
   animation: temenosDatepickerIn 180ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
+.main-reserve__popover.temenos-datepicker--single {
+  min-width: 520px;
+}
+
+.temenos-datepicker__body {
+  display: block;
+}
+
+.temenos-datepicker__body--with-time {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 190px;
+  gap: 24px;
+  align-items: start;
+}
+
 @keyframes temenosDatepickerIn {
   from {
     opacity: 0;
@@ -65,6 +80,62 @@
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 28px;
+}
+
+.temenos-datepicker__months--single {
+  grid-template-columns: 1fr;
+}
+
+.temenos-datepicker__time-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-left: 24px;
+  border-left: 1px solid rgba(193, 188, 158, 0.16);
+}
+
+.temenos-datepicker__time-label {
+  font-family: var(--font-pretendard);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 24px;
+  color: var(--sub-bg-color);
+}
+
+.temenos-datepicker__time-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.temenos-datepicker__time-slot {
+  padding: 10px 8px;
+  border: 1px solid rgba(193, 188, 158, 0.26);
+  border-radius: 8px;
+  background-color: rgba(244, 244, 244, 0.03);
+  color: var(--bg-color);
+  font-family: var(--font-pretendard);
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  transition:
+    background-color 150ms ease,
+    border-color 150ms ease,
+    color 150ms ease;
+}
+
+.temenos-datepicker__time-slot:hover:not(.temenos-datepicker__time-slot--active) {
+  border-color: rgba(193, 188, 158, 0.65);
+  background-color: rgba(193, 188, 158, 0.14);
+}
+
+.temenos-datepicker__time-slot--active {
+  background-color: var(--sub-bg-color);
+  border-color: var(--sub-bg-color);
+  color: var(--main-font-color);
+  font-weight: 600;
 }
 
 .temenos-datepicker__month {
@@ -223,11 +294,34 @@
 }
 
 @media (max-width: 767px) {
-  .main-reserve__popover.temenos-datepicker {
+  .main-reserve__popover.temenos-datepicker,
+  .main-reserve__popover.temenos-datepicker--single {
     min-width: 0;
     width: min(336px, calc(100vw - 48px));
     max-width: 100%;
     padding: 20px;
+  }
+
+  .temenos-datepicker__body--with-time {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .temenos-datepicker__time-panel {
+    padding-left: 0;
+    padding-top: 16px;
+    border-left: none;
+    border-top: 1px solid rgba(193, 188, 158, 0.16);
+  }
+
+  .temenos-datepicker__time-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 6px;
+  }
+
+  .temenos-datepicker__time-slot {
+    padding: 9px 4px;
+    font-size: 12px;
   }
 
   .temenos-datepicker__months {

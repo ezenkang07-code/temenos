@@ -1,3 +1,4 @@
+import type { MouseEvent } from 'react';
 import './Footer.css';
 
 export interface FooterSubItem {
@@ -23,39 +24,40 @@ export interface FooterProps {
   instagramHref?: string;
   kakaoHref?: string;
   onLogoClick?: () => void;
+  onNavigate?: (path: string) => void;
 }
 
 const DEFAULT_FOOTER_COLUMNS: FooterNavColumn[] = [
   {
     title: 'ABOUT',
     items: [
-      { label: 'Brand Story', href: '#brand-story' },
-      { label: 'ESG', href: '#esg' },
+      { label: 'Brand Story', href: '/about/brand-story' },
+      { label: 'ESG', href: '/about/esg' },
     ],
   },
   {
     title: 'SERVICE',
     items: [
-      { label: 'House', href: '#house' },
-      { label: 'Shala', href: '#shala' },
-      { label: 'Cellar', href: '#cellar' },
+      { label: 'House', href: '/service/house' },
+      { label: 'Shala', href: '/service/shala' },
+      { label: 'Cellar', href: '/service/cellar' },
     ],
   },
   {
     title: 'LODGE',
     items: [
-      { label: 'Forest Villa', href: '#forest-villa' },
-      { label: 'Stone Villa', href: '#stone-villa' },
-      { label: 'Valley Suite', href: '#valley-suite' },
+      { label: 'Forest Villa', href: '/lodge/forest-villa' },
+      { label: 'Stone Villa', href: '/lodge/stone-villa' },
+      { label: 'Valley Suite', href: '/lodge/valley-suite' },
     ],
   },
   {
     title: 'INFO',
     items: [
-      { label: 'Overview', href: '#overview' },
-      { label: 'FAQ', href: '#faq' },
-      { label: 'Event', href: '#event' },
-      { label: 'Inquiry', href: '#inquiry' },
+      { label: 'Overview', href: '/info/overview' },
+      { label: 'FAQ', href: '/info/faq' },
+      { label: 'Event', href: '/info/event' },
+      { label: 'Inquiry', href: '/info/inquiry' },
     ],
   },
 ];
@@ -73,7 +75,17 @@ export function Footer({
   instagramHref = 'https://www.instagram.com',
   kakaoHref = 'https://pf.kakao.com',
   onLogoClick,
+  onNavigate,
 }: FooterProps) {
+  const handleLinkClick = (
+    event: MouseEvent<HTMLAnchorElement>,
+    href: string,
+  ) => {
+    if (onNavigate && href.startsWith('/')) {
+      event.preventDefault();
+      onNavigate(href);
+    }
+  };
   return (
     <footer className="commons-footer">
       <div className="commons-footer__inner">
@@ -148,7 +160,11 @@ export function Footer({
                 <ul className="commons-footer__nav-list">
                   {column.items.map((item) => (
                     <li key={item.href}>
-                      <a href={item.href} className="commons-footer__nav-link">
+                      <a
+                        href={item.href}
+                        className="commons-footer__nav-link"
+                        onClick={(e) => handleLinkClick(e, item.href)}
+                      >
                         {item.label}
                       </a>
                     </li>
@@ -173,7 +189,11 @@ export function Footer({
 
             <div className="commons-footer__meta-bottom">
               <div className="commons-footer__policies">
-                <a href="#inquiry" className="commons-footer__policy-link">
+                <a
+                  href="/info/inquiry"
+                  className="commons-footer__policy-link"
+                  onClick={(e) => handleLinkClick(e, '/info/inquiry')}
+                >
                   문의하기
                 </a>
                 <span aria-hidden="true">|</span>
