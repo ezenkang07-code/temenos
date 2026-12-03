@@ -276,14 +276,12 @@ export function Header({
                       {hasSubItems && (
                         <button
                           type="button"
-                          className={`commons-header__mobile-toggle ${
-                            isGroupOpen
+                          className={`commons-header__mobile-toggle ${isGroupOpen
                               ? 'commons-header__mobile-toggle--open'
                               : ''
-                          }`}
-                          aria-label={`${item.label} 하위 메뉴 ${
-                            isGroupOpen ? '접기' : '펼치기'
-                          }`}
+                            }`}
+                          aria-label={`${item.label} 하위 메뉴 ${isGroupOpen ? '접기' : '펼치기'
+                            }`}
                           aria-expanded={isGroupOpen}
                           onClick={() =>
                             setOpenMobileGroup(isGroupOpen ? null : item.label)
