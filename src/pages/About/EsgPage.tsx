@@ -7,6 +7,44 @@ import './EsgPage.css';
 
 gsap.registerPlugin(ScrollTrigger);
 
+interface EsgSideItem {
+  id: string;
+  title: string;
+  subtitle: string;
+  descriptionLines: readonly string[];
+}
+
+const ESG_SIDE_ITEMS: readonly EsgSideItem[] = [
+  {
+    id: 'geothermal',
+    title: 'Geothermal & Clean Energy Cycle',
+    subtitle: '지열 및 청정 에너지 순환',
+    descriptionLines: [
+      '사계절 온수 스파와 히노끼 바스는 땅속의 온기를 활용하는 친환경 지열',
+      '히트펌프 시스템으로 가동되어 탄소 배출을 획기적으로 줄입니다.',
+    ],
+  },
+  {
+    id: 'zero-plastic',
+    title: 'Zero-Plastic & Circular Amenities',
+    subtitle: '제로 플라스틱 & 순환형 어메니티',
+    descriptionLines: [
+      '욕실에는 도자기 장인이 빚은 리필형 세라믹 용기와 생분해 대나무 칫솔,',
+      '유기농 고체 샴푸바, 천연 린넨 로브만을 비치합니다.',
+    ],
+  },
+  {
+    id: 'low-impact',
+    title: 'Low-Impact Timber & Stone Architecture',
+    subtitle: '저영향 목조·자연석 건축',
+    descriptionLines: [
+      '주변 나무를 베어내지 않고 지형의 능선을 따라 필로티/지형 순응형 설계를',
+      '채택했습니다. 화학 마감재를 배제한 친환경 FSC 인증 원목과 인근 지역의',
+      '자연석을 사용하여 세월이 흐를수록 자연으로 환원되는 공간을 짓습니다.',
+    ],
+  },
+];
+
 export function EsgPage(_props: SubMenuPageProps) {
   const sustainabilityRef = useRef<HTMLElement | null>(null);
 
@@ -56,6 +94,30 @@ export function EsgPage(_props: SubMenuPageProps) {
               clearProps: 'transform,opacity',
             },
             0.42,
+          )
+          .from(
+            '.esg-pillar__eyebrow, .esg-pillar__title, .esg-pillar__desc',
+            {
+              y: 18,
+              opacity: 0,
+              duration: 0.8,
+              stagger: 0.1,
+              ease: 'power3.out',
+              clearProps: 'transform,opacity',
+            },
+            0.6,
+          )
+          .from(
+            '.esg-pillar__side-item',
+            {
+              y: 16,
+              opacity: 0,
+              duration: 0.75,
+              stagger: 0.1,
+              ease: 'power3.out',
+              clearProps: 'transform,opacity',
+            },
+            0.7,
           );
       },
       sectionEl,
@@ -92,9 +154,42 @@ export function EsgPage(_props: SubMenuPageProps) {
         <div className="esg-sustainability__visual">
           <img
             src="/images/ESG-01.jpg"
-            alt="TEMENOS Sustainability"
+            alt="TEMENOS Sustainability - Environment"
             className="esg-sustainability__visual-img"
           />
+          <div className="esg-pillar__overlay">
+            <div className="esg-pillar__eyebrow">
+              <span>01</span>
+              <span>Environment</span>
+            </div>
+            <h3 className="esg-pillar__title">
+              대지를 거스르지 않는
+              <br />
+              건축과 순환
+            </h3>
+            <p className="esg-pillar__desc">
+              자연 훼손을 최소화하고,
+              <br />
+              깊은 숲의 생태계를 그대로 지키는 실천입니다.
+            </p>
+          </div>
+
+          <div className="esg-pillar__side">
+            {ESG_SIDE_ITEMS.map((item) => (
+              <div key={item.id} className="esg-pillar__side-item">
+                <h4 className="esg-pillar__side-title">{item.title}</h4>
+                <p className="esg-pillar__side-subtitle">{item.subtitle}</p>
+                <p className="esg-pillar__side-desc">
+                  {item.descriptionLines.map((line, idx) => (
+                    <span key={line}>
+                      {line}
+                      {idx < item.descriptionLines.length - 1 && <br />}
+                    </span>
+                  ))}
+                </p>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
     </main>

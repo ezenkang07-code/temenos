@@ -39,17 +39,218 @@
   width: 100%;
   margin-top: 80px;
   aspect-ratio: 1760 / 693;
+  min-height: 600px;
   border-radius: 30px;
   overflow: hidden;
   background-color: var(--sub-bg-color);
 }
 
 .esg-sustainability__visual-img {
+  position: absolute;
+  inset: 0;
   display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
   object-position: center;
+}
+
+.esg-pillar__overlay {
+  position: absolute;
+  inset: 0;
+  padding: 80px calc(33.9205% + 40px) 48px 149px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  text-shadow: 0 2px 16px rgba(32, 32, 29, 0.35);
+}
+
+.esg-pillar__eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  font-family: var(--font-pretendard);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1;
+  color: var(--sub-bg-color);
+}
+
+.esg-pillar__title {
+  margin: 20px 0 0;
+  font-family: var(--font-pretendard);
+  font-size: 48px;
+  font-weight: 600;
+  line-height: 1.1;
+  color: var(--bg-color);
+  word-break: keep-all;
+}
+
+.esg-pillar__desc {
+  margin: 30px 0 0;
+  font-family: var(--font-pretendard);
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--third-bg-color);
+  word-break: keep-all;
+}
+
+.esg-pillar__side {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 33.9205%;
+  max-width: 597px;
+  border-radius: 0 30px 30px 0;
+  overflow: hidden;
+  background-color: rgba(137, 161, 100, 0.4);
+  display: grid;
+  grid-template-rows: repeat(3, 1fr);
+}
+
+.esg-pillar__side-item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 20px 24px 20px 70px;
+  text-align: left;
+  background-color: transparent;
+  transition: background-color 350ms ease;
+}
+
+.esg-pillar__side-item:hover {
+  background-color: rgba(137, 161, 100, 0.5);
+}
+
+.esg-pillar__side-item:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background-color: color-mix(in srgb, var(--third-bg-color) 50%, transparent);
+}
+
+.esg-pillar__side-title {
+  margin: 0;
+  font-family: var(--font-pretendard);
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 1.2;
+  color: var(--bg-color);
+  word-break: keep-all;
+}
+
+.esg-pillar__side-subtitle {
+  margin: 10px 0 0;
+  font-family: var(--font-pretendard);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--third-bg-color);
+}
+
+.esg-pillar__side-desc {
+  margin: 30px 0 0;
+  font-family: var(--font-pretendard);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--third-bg-color);
+  word-break: keep-all;
+}
+
+@media (max-width: 1439px) {
+  .esg-pillar__overlay {
+    padding: clamp(40px, 4.5vw, 80px) calc(33.9205% + 32px) 40px
+      clamp(48px, 8.5vw, 149px);
+  }
+
+  .esg-pillar__title {
+    font-size: clamp(32px, 3.2vw, 48px);
+  }
+
+  .esg-pillar__desc {
+    margin-top: 24px;
+    font-size: clamp(16px, 1.4vw, 20px);
+  }
+
+  .esg-pillar__side-item {
+    padding: 16px 20px 16px clamp(28px, 3.6vw, 70px);
+  }
+
+  .esg-pillar__side-title {
+    font-size: clamp(17px, 1.35vw, 24px);
+  }
+
+  .esg-pillar__side-subtitle {
+    margin-top: 10px;
+    font-size: clamp(13px, 1vw, 16px);
+  }
+
+  .esg-pillar__side-desc {
+    margin-top: clamp(14px, 1.5vw, 30px);
+    font-size: clamp(12.5px, 0.95vw, 16px);
+    line-height: 1.45;
+  }
+}
+
+@media (max-width: 1024px) {
+  .esg-sustainability__visual {
+    aspect-ratio: auto;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .esg-pillar__overlay {
+    position: relative;
+    padding: 44px 36px 40px 48px;
+  }
+
+  .esg-pillar__title {
+    margin-top: 16px;
+    font-size: 32px;
+  }
+
+  .esg-pillar__desc {
+    margin-top: 20px;
+    font-size: 16px;
+  }
+
+  .esg-pillar__side {
+    position: relative;
+    width: 100%;
+    max-width: none;
+    border-radius: 0;
+    grid-template-rows: none;
+    grid-auto-rows: auto;
+  }
+
+  .esg-pillar__side-item {
+    padding: 28px 36px 28px 48px;
+  }
+
+  .esg-pillar__side-title {
+    font-size: 22px;
+  }
+
+  .esg-pillar__side-subtitle {
+    margin-top: 10px;
+    font-size: 15px;
+  }
+
+  .esg-pillar__side-desc {
+    margin-top: 20px;
+    font-size: 15px;
+    line-height: 1.5;
+  }
 }
 
 @media (max-width: 768px) {
@@ -60,6 +261,37 @@
   .esg-sustainability__visual {
     margin-top: 56px;
     border-radius: 24px;
+  }
+
+  .esg-pillar__overlay {
+    padding: 36px 28px;
+  }
+
+  .esg-pillar__title {
+    font-size: 28px;
+  }
+
+  .esg-pillar__desc {
+    margin-top: 16px;
+    font-size: 15px;
+  }
+
+  .esg-pillar__side-item {
+    padding: 24px 28px;
+  }
+
+  .esg-pillar__side-title {
+    font-size: 20px;
+  }
+
+  .esg-pillar__side-subtitle {
+    margin-top: 10px;
+    font-size: 14px;
+  }
+
+  .esg-pillar__side-desc {
+    margin-top: 16px;
+    font-size: 14px;
   }
 }
 
@@ -75,13 +307,84 @@
 
   .esg-sustainability__visual {
     margin-top: 40px;
-    min-height: 220px;
     border-radius: 20px;
+  }
+
+  .esg-pillar__overlay {
+    padding: 28px 24px;
+  }
+
+  .esg-pillar__eyebrow {
+    gap: 10px;
+    font-size: 14px;
+  }
+
+  .esg-pillar__title {
+    margin-top: 14px;
+    font-size: 24px;
+  }
+
+  .esg-pillar__desc {
+    margin-top: 14px;
+    font-size: 14px;
+  }
+
+  .esg-pillar__side-item {
+    padding: 22px 24px;
+  }
+
+  .esg-pillar__side-title {
+    font-size: 18px;
+  }
+
+  .esg-pillar__side-subtitle {
+    margin-top: 10px;
+    font-size: 14px;
+  }
+
+  .esg-pillar__side-desc {
+    margin-top: 14px;
+    font-size: 13.5px;
   }
 }
 
 @media (max-width: 480px) {
   .esg-sustainability__desc {
     font-size: 14px;
+  }
+
+  .esg-pillar__overlay {
+    padding: 24px 20px;
+  }
+
+  .esg-pillar__eyebrow {
+    gap: 8px;
+    font-size: 13px;
+  }
+
+  .esg-pillar__title {
+    margin-top: 12px;
+    font-size: 22px;
+  }
+
+  .esg-pillar__desc {
+    margin-top: 12px;
+    font-size: 13.5px;
+  }
+
+  .esg-pillar__side-item {
+    padding: 20px;
+  }
+
+  .esg-pillar__side-title {
+    font-size: 17px;
+  }
+
+  .esg-pillar__side-subtitle {
+    font-size: 13px;
+  }
+
+  .esg-pillar__side-desc {
+    font-size: 13px;
   }
 }
