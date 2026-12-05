@@ -8,6 +8,7 @@ gsap.registerPlugin(ScrollTrigger);
 
 export interface SubMenuPageProps {
   onBackHome: () => void;
+  onNavigate?: (path: string) => void;
 }
 
 interface ValueCardItem {

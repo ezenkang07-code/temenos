@@ -1,0 +1,467 @@
+.lodge-page {
+  overflow-x: clip;
+}
+
+.lodge-reserve {
+  width: 100%;
+  max-width: var(--layout-max-width);
+  margin: 0 auto;
+  padding: 80px var(--layout-side-margin) 0;
+}
+
+.lodge-reserve__box {
+  width: 100%;
+  max-width: 1014px;
+  min-height: 128px;
+  margin: 0;
+  padding: 40px;
+  background-color: var(--bg-color);
+  border: 1px solid var(--sub-bg-color);
+  border-radius: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+}
+
+.lodge-reserve__options {
+  display: flex;
+  align-items: center;
+}
+
+.lodge-reserve__field {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 20px;
+}
+
+.lodge-reserve__label {
+  font-family: var(--font-pretendard);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1;
+  color: var(--sub-font2-color);
+}
+
+.lodge-reserve__trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 40px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  text-align: left;
+}
+
+.lodge-reserve__value-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.lodge-reserve__value-list {
+  display: inline-flex;
+  align-items: center;
+  gap: 20px;
+  font-family: var(--font-pretendard);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--main-font-color);
+  white-space: nowrap;
+}
+
+.lodge-reserve__icon {
+  display: inline-block;
+  flex-shrink: 0;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+}
+
+.lodge-reserve__icon--schedule {
+  width: 18px;
+  height: 19px;
+  background-color: var(--sub-font2-color);
+  -webkit-mask-image: url('/icons/schedule-icon.svg');
+  mask-image: url('/icons/schedule-icon.svg');
+}
+
+.lodge-reserve__icon--person {
+  width: 15px;
+  height: 17px;
+  background-color: var(--sub-font2-color);
+  -webkit-mask-image: url('/icons/person-icon.svg');
+  mask-image: url('/icons/person-icon.svg');
+}
+
+.lodge-reserve__icon--dropdown {
+  width: 11px;
+  height: 5px;
+  background-color: var(--main-font-color);
+  -webkit-mask-image: url('/icons/drop-down-icon.svg');
+  mask-image: url('/icons/drop-down-icon.svg');
+}
+
+.lodge-reserve__icon--dropdown-open {
+  transform: rotate(180deg);
+}
+
+.lodge-reserve__divider {
+  display: block;
+  flex: 0 0 1px;
+  width: 1px;
+  height: 26px;
+  margin: 0 80px;
+  align-self: flex-end;
+  background-color: var(--main-font-color);
+}
+
+.lodge-reserve__submit-btn {
+  flex-shrink: 0;
+  padding: 15px 30px;
+  border: 0;
+  border-radius: 10px;
+  background-color: var(--main-font-color);
+  color: var(--bg-color);
+  font-family: var(--font-pretendard);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.lodge-reserve__submit-btn:hover {
+  background-color: var(--sub-font-color);
+}
+
+.lodge-reserve__popover {
+  position: absolute;
+  top: calc(100% + 14px);
+  left: 0;
+  z-index: 20;
+  min-width: 260px;
+  padding: 20px;
+  background-color: var(--main-font-color);
+  border: 1px solid rgba(193, 188, 158, 0.25);
+  border-radius: 12px;
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.25);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.lodge-reserve__stepper-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.lodge-reserve__stepper-title {
+  font-family: var(--font-pretendard);
+  font-size: 14px;
+  color: var(--bg-color);
+}
+
+.lodge-reserve__stepper-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.lodge-reserve__stepper-btn {
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 1px solid rgba(193, 188, 158, 0.45);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--bg-color);
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.lodge-reserve__stepper-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.lodge-reserve__stepper-count {
+  min-width: 18px;
+  text-align: center;
+  font-family: var(--font-pretendard);
+  font-size: 14px;
+  color: var(--bg-color);
+}
+
+.lodge-reserve__popover-done {
+  align-self: flex-end;
+  padding: 8px 16px;
+  border: 0;
+  border-radius: 8px;
+  background-color: var(--sub-bg-color);
+  color: var(--main-font-color);
+  font-family: var(--font-pretendard);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.lodge-rooms {
+  width: 100%;
+  max-width: var(--layout-max-width);
+  margin: 0 auto;
+  padding: 80px var(--layout-side-margin);
+  display: flex;
+  flex-direction: column;
+  gap: 80px;
+}
+
+.lodge-room {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 40px;
+}
+
+.lodge-room__divider {
+  width: 100%;
+  height: 1px;
+  background-color: var(--sub-bg-color);
+}
+
+.lodge-room--spacious-head .lodge-room__divider {
+  margin-bottom: 40px;
+}
+
+.lodge-room__title {
+  margin: 0;
+  font-family: var(--font-aboreto);
+  font-size: clamp(24px, 1.875vw, 36px);
+  font-weight: 400;
+  line-height: 1.15;
+  color: var(--main-font-color);
+}
+
+.lodge-room__row {
+  width: 100%;
+  display: flex;
+  align-items: flex-start;
+  gap: 30px;
+}
+
+.lodge-room__media {
+  flex: 0 1 1014px;
+  width: 100%;
+  max-width: 1014px;
+  min-width: 0;
+  aspect-ratio: 1014 / 300;
+  border-radius: 10px;
+  overflow: hidden;
+  background-color: var(--sub-bg-color);
+}
+
+.lodge-room__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.lodge-room__info {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.lodge-room__type {
+  margin: 0;
+  font-family: var(--font-aboreto);
+  font-size: clamp(22px, 1.6667vw, 32px);
+  font-weight: 400;
+  line-height: 1.1;
+  color: var(--main-font-color);
+}
+
+.lodge-room__meta {
+  margin-top: 20px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 20px;
+  font-family: var(--font-pretendard);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1;
+  color: var(--sub-font2-color);
+}
+
+.lodge-room__price {
+  margin: 40px 0 0;
+  font-family: var(--font-pretendard);
+  font-size: clamp(20px, 1.25vw, 24px);
+  font-weight: 400;
+  line-height: 1.1;
+  color: var(--main-font-color);
+}
+
+.lodge-room__price-unit {
+  margin: 10px 0 0;
+  font-family: var(--font-pretendard);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1;
+  color: var(--sub-font-color);
+}
+
+.lodge-room__view-more {
+  margin-top: 60px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font-family: var(--font-pretendard);
+  font-size: clamp(16px, 1.0417vw, 20px);
+  font-weight: 400;
+  line-height: 1;
+  color: var(--sub-font-color);
+  cursor: pointer;
+}
+
+.lodge-room__arrow {
+  display: inline-block;
+}
+
+.lodge-room__view-more:hover {
+  opacity: 0.72;
+}
+
+@media (max-width: 1180px) {
+  .lodge-reserve__box {
+    padding: 32px;
+  }
+
+  .lodge-reserve__divider {
+    margin: 0 40px;
+  }
+
+  .lodge-reserve__trigger {
+    gap: 24px;
+  }
+}
+
+@media (max-width: 960px) {
+  .lodge-room__row {
+    flex-direction: column;
+    gap: 28px;
+  }
+
+  .lodge-room__media {
+    flex: none;
+    max-width: 100%;
+  }
+
+  .lodge-room__info {
+    flex: none;
+    width: 100%;
+  }
+
+  .lodge-reserve__box {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 28px;
+  }
+
+  .lodge-reserve__options {
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 24px;
+  }
+
+  .lodge-reserve__divider {
+    display: none;
+  }
+
+  .lodge-reserve__submit-btn {
+    width: 100%;
+    text-align: center;
+  }
+}
+
+@media (max-width: 640px) {
+  .lodge-reserve {
+    padding-top: 48px;
+    padding-bottom: 0;
+  }
+
+  .lodge-rooms {
+    padding-top: 48px;
+    padding-bottom: 48px;
+    gap: 56px;
+  }
+
+  .lodge-room {
+    gap: 28px;
+  }
+
+  .lodge-room--spacious-head .lodge-room__divider {
+    margin-bottom: 12px;
+  }
+
+  .lodge-room__meta {
+    gap: 14px;
+    font-size: 15px;
+  }
+
+  .lodge-room__price {
+    margin-top: 28px;
+  }
+
+  .lodge-room__view-more {
+    margin-top: 36px;
+  }
+
+  .lodge-reserve__box {
+    padding: 24px 20px;
+    min-height: 0;
+  }
+
+  .lodge-reserve__options {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .lodge-reserve__field {
+    gap: 14px;
+  }
+
+  .lodge-reserve__trigger {
+    width: 100%;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .lodge-reserve__value-list {
+    gap: 12px;
+    font-size: 15px;
+  }
+
+  .lodge-reserve__popover {
+    width: 100%;
+  }
+}

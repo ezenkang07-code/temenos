@@ -4,6 +4,7 @@ import { MainPage } from './pages/MainPage';
 import { BrandStoryPage, EsgPage, type SubMenuPageProps } from './pages/About';
 import { HousePage, ShalaPage, CellarPage } from './pages/Service';
 import {
+  LodgePage,
   ForestVillaPage,
   StoneVillaPage,
   ValleySuitePage,
@@ -22,6 +23,7 @@ const SUB_MENU_ROUTES: Record<string, ComponentType<SubMenuPageProps>> = {
   '/service/house': HousePage,
   '/service/shala': ShalaPage,
   '/service/cellar': CellarPage,
+  '/lodge': LodgePage,
   '/lodge/forest-villa': ForestVillaPage,
   '/lodge/stone-villa': StoneVillaPage,
   '/lodge/valley-suite': ValleySuitePage,
@@ -31,7 +33,8 @@ const SUB_MENU_ROUTES: Record<string, ComponentType<SubMenuPageProps>> = {
   '/info/inquiry': InquiryPage,
 };
 
-const LEGACY_SUB_ROUTES = new Set(['/lodge', '/shala', '/cellar']);
+const LEGACY_SUB_ROUTES = new Set(['/shala', '/cellar']);
+const FIXED_HEADER_ROUTES = new Set(['/lodge/forest-villa']);
 
 function normalizeRoute(pathname: string): string {
   if (pathname in SUB_MENU_ROUTES || LEGACY_SUB_ROUTES.has(pathname)) {
@@ -73,11 +76,15 @@ export function App() {
     <div id="top">
       <Header
         variant={route === '/' ? 'kv' : 'default'}
+        hideOnScroll={!FIXED_HEADER_ROUTES.has(route)}
         onLogoClick={() => navigate('/')}
         onNavigate={navigate}
       />
       {SubMenuComponent ? (
-        <SubMenuComponent onBackHome={() => navigate('/')} />
+        <SubMenuComponent
+          onBackHome={() => navigate('/')}
+          onNavigate={navigate}
+        />
       ) : legacySubKey ? (
         <SubPage page={legacySubKey} onBackHome={() => navigate('/')} />
       ) : (

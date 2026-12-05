@@ -22,6 +22,7 @@ export interface AboutKvSectionProps {
   imageSrc: string;
   imageAlt: string;
   scrollShrink?: boolean;
+  animateIntro?: boolean;
   nextSectionRef?: RefObject<HTMLElement | null>;
   children?: ReactNode;
 }
@@ -31,6 +32,7 @@ export function AboutKvSection({
   imageSrc,
   imageAlt,
   scrollShrink = true,
+  animateIntro = true,
   nextSectionRef,
   children,
 }: AboutKvSectionProps) {
@@ -44,7 +46,7 @@ export function AboutKvSection({
     const stickyEl = stickyRef.current;
     const introEl = introRef.current;
     const nextSectionEl = nextSectionRef?.current ?? null;
-    if (!kvEl || !stickyEl) return;
+    if (!kvEl || !stickyEl || (!animateIntro && !scrollShrink)) return;
 
     const mm = gsap.matchMedia();
 
@@ -57,38 +59,40 @@ export function AboutKvSection({
         const subFontColor =
           rootStyles.getPropertyValue('--sub-font-color').trim() || '#3a2c1f';
 
-        const introTl = gsap.timeline({ defaults: { ease: 'power3.out' } });
+        if (animateIntro) {
+          const introTl = gsap.timeline({ defaults: { ease: 'power3.out' } });
 
-        introTl
-          .from('.about-kv__img', {
-            scale: 1.07,
-            duration: 1.6,
-            ease: 'power2.out',
-            clearProps: 'transform',
-          })
-          .from(
-            '.about-kv__title-line',
-            {
-              letterSpacing: '0.1em',
-              duration: 1.25,
-              ease: 'expo.out',
-              clearProps: 'letterSpacing',
-            },
-            0.05,
-          )
-          .from(
-            '.about-kv__title-char',
-            {
-              yPercent: 100,
-              opacity: 0,
-              filter: 'blur(8px)',
-              duration: 1.05,
-              stagger: { each: 0.03, from: 'center' },
-              ease: 'expo.out',
-              clearProps: 'transform,opacity,filter',
-            },
-            0.05,
-          );
+          introTl
+            .from('.about-kv__img', {
+              scale: 1.07,
+              duration: 1.6,
+              ease: 'power2.out',
+              clearProps: 'transform',
+            })
+            .from(
+              '.about-kv__title-line',
+              {
+                letterSpacing: '0.1em',
+                duration: 1.25,
+                ease: 'expo.out',
+                clearProps: 'letterSpacing',
+              },
+              0.05,
+            )
+            .from(
+              '.about-kv__title-char',
+              {
+                yPercent: 100,
+                opacity: 0,
+                filter: 'blur(8px)',
+                duration: 1.05,
+                stagger: { each: 0.03, from: 'center' },
+                ease: 'expo.out',
+                clearProps: 'transform,opacity,filter',
+              },
+              0.05,
+            );
+        }
 
         const getHeaderHeight = () => {
           const val = parseFloat(rootStyles.getPropertyValue('--header-height'));
@@ -238,7 +242,7 @@ export function AboutKvSection({
     );
 
     return () => mm.revert();
-  }, [hasIntro, nextSectionRef, scrollShrink]);
+  }, [animateIntro, hasIntro, nextSectionRef, scrollShrink]);
 
   return (
     <section

@@ -15,6 +15,7 @@ export interface NavItem {
 
 export interface HeaderProps {
   variant?: 'default' | 'kv';
+  hideOnScroll?: boolean;
   logoText?: string;
   navItems?: NavItem[];
   reserveLabel?: string;
@@ -43,8 +44,9 @@ const DEFAULT_NAV_ITEMS: NavItem[] = [
   },
   {
     label: 'LODGE',
-    href: '/lodge/forest-villa',
+    href: '/lodge',
     subItems: [
+      { label: 'Our Villas', href: '/lodge' },
       { label: 'Forest Villa', href: '/lodge/forest-villa' },
       { label: 'Stone Villa', href: '/lodge/stone-villa' },
       { label: 'Valley Suite', href: '/lodge/valley-suite' },
@@ -64,6 +66,7 @@ const DEFAULT_NAV_ITEMS: NavItem[] = [
 
 export function Header({
   variant = 'default',
+  hideOnScroll = true,
   logoText = 'TEMENOS',
   navItems = DEFAULT_NAV_ITEMS,
   reserveLabel = '예약하기',
@@ -115,10 +118,18 @@ export function Header({
     };
 
     updateKvState();
+    if (!hideOnScroll) {
+      setIsHidden(false);
+    }
     lastScrollY.current = window.scrollY;
 
     const handleScroll = () => {
       updateKvState();
+
+      if (!hideOnScroll) {
+        setIsHidden(false);
+        return;
+      }
 
       const headerHeight = getHeaderHeight();
       const currentScrollY = window.scrollY;
@@ -152,7 +163,7 @@ export function Header({
       window.removeEventListener('resize', handleResize);
       window.removeEventListener('keydown', handleKeyDown);
     };
-  }, [mobileOpen, variant]);
+  }, [hideOnScroll, mobileOpen, variant]);
 
   const handleLinkClick = (
     event: MouseEvent<HTMLAnchorElement>,

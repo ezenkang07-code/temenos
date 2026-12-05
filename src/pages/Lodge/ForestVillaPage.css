@@ -1,0 +1,1083 @@
+.forest-villa-page {
+  overflow-x: clip;
+}
+
+.forest-villa-slider {
+  position: relative;
+  width: 100%;
+  max-width: var(--layout-max-width);
+  margin: 0 auto;
+  aspect-ratio: 1920 / 500;
+  max-height: 500px;
+  overflow: hidden;
+  background-color: var(--sub-bg-color);
+}
+
+.forest-villa-slider__viewport {
+  width: 100%;
+  height: 100%;
+}
+
+.forest-villa-slider__slide {
+  width: 100%;
+  height: 100%;
+  background-color: var(--sub-bg-color);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.forest-villa-slider__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.forest-villa-slider__nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  transition: opacity 180ms ease;
+}
+
+.forest-villa-slider__nav:hover {
+  opacity: 0.7;
+}
+
+.forest-villa-slider__nav--prev {
+  left: 32px;
+}
+
+.forest-villa-slider__nav--next {
+  right: 32px;
+}
+
+.forest-villa-slider__nav-icon {
+  display: block;
+  width: 12px;
+  height: 18px;
+}
+
+.forest-villa-slider__nav-icon--next {
+  transform: rotate(180deg);
+}
+
+.forest-villa-slider__counter {
+  position: absolute;
+  right: 80px;
+  bottom: 24px;
+  z-index: 2;
+  padding: 7px 12px;
+  border-radius: 20px;
+  background-color: var(--main-font-color);
+  color: var(--bg-color);
+  font-family: var(--font-pretendard);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.forest-villa-detail {
+  width: 100%;
+  max-width: var(--layout-max-width);
+  margin: 0 auto;
+  padding: 40px var(--layout-side-margin) 80px;
+  display: flex;
+  align-items: flex-start;
+  gap: 30px;
+}
+
+.forest-villa-detail__main {
+  flex: 1 1 0;
+  min-width: 0;
+  max-width: 1312px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.forest-villa-detail__title {
+  margin: 0;
+  font-family: var(--font-pretendard);
+  font-size: clamp(24px, 1.6667vw, 32px);
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--main-font-color);
+}
+
+.forest-villa-detail__keywords {
+  margin: 40px 0 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 20px;
+}
+
+.forest-villa-detail__keyword {
+  padding: 8px 16px;
+  border-radius: 50px;
+  background-color: var(--third-bg-color);
+  font-family: var(--font-pretendard);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1;
+  color: var(--main-font-color);
+  white-space: nowrap;
+}
+
+.forest-villa-detail__divider {
+  width: 100%;
+  height: 1px;
+  margin-top: 20px;
+  background-color: var(--sub-bg-color);
+}
+
+.forest-villa-detail__divider--bottom {
+  margin-top: 0;
+}
+
+.forest-villa-tabs {
+  position: sticky;
+  top: var(--header-height);
+  z-index: 15;
+  width: 100%;
+  padding-top: 20px;
+  background-color: var(--bg-color);
+  border-bottom: 2px solid var(--bg-color);
+  display: flex;
+  align-items: center;
+  gap: 40px;
+}
+
+.forest-villa-tabs__btn {
+  position: relative;
+  padding: 0 0 20px;
+  border: 0;
+  background: transparent;
+  font-family: var(--font-pretendard);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1;
+  color: var(--sub-font2-color);
+  cursor: pointer;
+}
+
+.forest-villa-tabs__label {
+  display: inline-block;
+}
+
+.forest-villa-tabs__btn--active {
+  font-weight: 600;
+  color: var(--main-font-color);
+}
+
+.forest-villa-tabs__btn--active::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 2;
+  height: 1px;
+  background-color: var(--main-font-color);
+}
+
+.forest-villa-intro {
+  width: 100%;
+  margin-top: 80px;
+  scroll-margin-top: calc(var(--header-height) + 80px);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 40px;
+}
+
+.forest-villa-intro__title {
+  margin: 0;
+  font-family: var(--font-pretendard);
+  font-size: clamp(18px, 1.0417vw, 20px);
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--main-font-color);
+  word-break: keep-all;
+}
+
+.forest-villa-intro__media {
+  width: 100%;
+  max-width: 1163px;
+  border-radius: 10px;
+  overflow: hidden;
+  background-color: var(--sub-bg-color);
+}
+
+.forest-villa-intro__media--1163-444 {
+  aspect-ratio: 1163 / 444;
+}
+
+.forest-villa-intro__media--1163-620 {
+  aspect-ratio: 1163 / 620;
+}
+
+.forest-villa-intro__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.forest-villa-intro__desc {
+  margin: 0;
+  font-family: var(--font-pretendard);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 150%;
+  color: var(--main-font-color);
+  word-break: keep-all;
+}
+
+.forest-villa-rooms {
+  width: 100%;
+  margin-top: 80px;
+  scroll-margin-top: calc(var(--header-height) + 80px);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 40px;
+}
+
+.forest-villa-rooms__title {
+  margin: 0;
+  font-family: var(--font-pretendard);
+  font-size: clamp(18px, 1.0417vw, 20px);
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--main-font-color);
+}
+
+.forest-villa-rooms__list {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+.forest-villa-room-card {
+  width: 100%;
+  max-width: 1162px;
+  min-height: 300px;
+  border-radius: 10px;
+  display: grid;
+  grid-template-columns: minmax(0, 715fr) minmax(300px, 447fr);
+  gap: 0;
+}
+
+.forest-villa-room-card__media {
+  width: 100%;
+  min-height: 300px;
+  border-radius: 10px 0 0 10px;
+  overflow: hidden;
+  background-color: var(--sub-bg-color);
+}
+
+.forest-villa-room-card__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.forest-villa-room-card__body {
+  width: 100%;
+  min-height: 300px;
+  padding: 30px;
+  background-color: var(--bg-color);
+  border: 1px solid var(--sub-bg-color);
+  border-left: 0;
+  border-radius: 0 10px 10px 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.forest-villa-room-card__top {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.forest-villa-room-card__name {
+  margin: 0;
+  font-family: var(--font-pretendard);
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--main-font-color);
+  word-break: keep-all;
+}
+
+.forest-villa-room-card__specs {
+  margin-top: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.forest-villa-room-card__spec-line {
+  margin: 0;
+  font-family: var(--font-pretendard);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.4;
+  color: var(--sub-font2-color);
+}
+
+.forest-villa-room-card__spec-line--inline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.forest-villa-room-card__bottom {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.forest-villa-room-card__price-group {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.forest-villa-room-card__price-row {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+}
+
+.forest-villa-room-card__price {
+  font-family: var(--font-pretendard);
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--main-font-color);
+  font-variant-numeric: tabular-nums;
+}
+
+.forest-villa-room-card__unit {
+  font-family: var(--font-pretendard);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1;
+  color: var(--sub-font2-color);
+}
+
+.forest-villa-room-card__tax-note {
+  margin: 10px 0 0;
+  font-family: var(--font-pretendard);
+  font-size: 12px;
+  font-weight: 300;
+  line-height: 1;
+  color: var(--sub-bg-color);
+}
+
+.forest-villa-room-card__select-btn {
+  flex-shrink: 0;
+  padding: 5px 15px;
+  border: 0;
+  border-radius: 10px;
+  background-color: var(--main-font-color);
+  color: var(--bg-color);
+  font-family: var(--font-pretendard);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.4;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 200ms ease;
+}
+
+.forest-villa-room-card__select-btn:hover {
+  background-color: var(--sub-font-color);
+}
+
+.forest-villa-guide {
+  width: 100%;
+  max-width: 1163px;
+  margin-top: 80px;
+  scroll-margin-top: calc(var(--header-height) + 80px);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.forest-villa-guide__title {
+  margin: 0;
+  font-family: var(--font-pretendard);
+  font-size: clamp(18px, 1.0417vw, 20px);
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--main-font-color);
+}
+
+.forest-villa-guide__list {
+  width: 100%;
+  margin-top: 80px;
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+.forest-villa-guide__item {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.forest-villa-guide__trigger {
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.forest-villa-guide__label {
+  font-family: var(--font-pretendard);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1;
+  color: var(--main-font-color);
+}
+
+.forest-villa-guide__chevron {
+  flex-shrink: 0;
+  width: 12px;
+  height: 6px;
+  background-color: var(--main-font-color);
+  -webkit-mask: url('/icons/drop-down-icon.svg') no-repeat center / contain;
+  mask: url('/icons/drop-down-icon.svg') no-repeat center / contain;
+  transition: transform 200ms ease;
+}
+
+.forest-villa-guide__chevron--open {
+  transform: rotate(180deg);
+}
+
+.forest-villa-guide__panel {
+  margin-top: 30px;
+  padding-left: 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+.forest-villa-guide__group {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.forest-villa-guide__group-title {
+  margin: 0;
+  font-family: var(--font-pretendard);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--main-font-color);
+}
+
+.forest-villa-guide__bullets {
+  margin: 12px 0 0;
+  padding-left: 18px;
+  list-style: disc;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-family: var(--font-pretendard);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 150%;
+  color: var(--sub-font-color);
+  word-break: keep-all;
+}
+
+.forest-villa-guide__divider {
+  width: 100%;
+  height: 1px;
+  margin-top: 30px;
+  background-color: var(--sub-bg-color);
+}
+
+.forest-villa-sidebar {
+  flex: 0 0 418px;
+  width: 418px;
+  position: sticky;
+  top: calc(var(--header-height) + 20px);
+}
+
+.forest-villa-booking-card {
+  width: 100%;
+  padding: 20px;
+  background-color: var(--bg-color);
+  border: 1px solid var(--sub-bg-color);
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+}
+
+.forest-villa-booking-card__bar-wrap {
+  position: relative;
+  width: 100%;
+}
+
+.forest-villa-booking-card__bar {
+  width: 100%;
+  min-height: 49px;
+  padding: 15px 77px 15px 76px;
+  background-color: var(--bg-color);
+  border: 1px solid var(--sub-bg-color);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 60px;
+}
+
+.forest-villa-booking-card__bar-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font-family: var(--font-pretendard);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1;
+  color: var(--main-font-color);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.forest-villa-booking-card__bar-sep {
+  font-family: var(--font-pretendard);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1;
+  color: var(--sub-bg-color);
+  user-select: none;
+}
+
+.forest-villa-booking-card__icon {
+  display: inline-block;
+  flex-shrink: 0;
+  width: 12px;
+  height: 13px;
+  background-color: var(--main-font-color);
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+}
+
+.forest-villa-booking-card__icon--schedule {
+  -webkit-mask-image: url('/icons/schedule-icon.svg');
+  mask-image: url('/icons/schedule-icon.svg');
+}
+
+.forest-villa-booking-card__icon--person {
+  -webkit-mask-image: url('/icons/person-icon.svg');
+  mask-image: url('/icons/person-icon.svg');
+}
+
+.forest-villa-booking-card__bar-wrap .temenos-datepicker {
+  left: auto;
+  right: 0;
+  z-index: 25;
+}
+
+.forest-villa-booking-card__popover {
+  position: absolute;
+  top: calc(100% + 12px);
+  right: 0;
+  z-index: 25;
+  min-width: 260px;
+  padding: 20px;
+  background-color: var(--main-font-color);
+  border: 1px solid rgba(193, 188, 158, 0.25);
+  border-radius: 12px;
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.25);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.forest-villa-booking-card__stepper-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.forest-villa-booking-card__stepper-title {
+  font-family: var(--font-pretendard);
+  font-size: 14px;
+  color: var(--bg-color);
+}
+
+.forest-villa-booking-card__stepper-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.forest-villa-booking-card__stepper-btn {
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 1px solid rgba(193, 188, 158, 0.45);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--bg-color);
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.forest-villa-booking-card__stepper-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.forest-villa-booking-card__stepper-count {
+  min-width: 18px;
+  text-align: center;
+  font-family: var(--font-pretendard);
+  font-size: 14px;
+  color: var(--bg-color);
+}
+
+.forest-villa-booking-card__popover-done {
+  align-self: flex-end;
+  padding: 8px 16px;
+  border: 0;
+  border-radius: 8px;
+  background-color: var(--sub-bg-color);
+  color: var(--main-font-color);
+  font-family: var(--font-pretendard);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.forest-villa-room-picker {
+  width: 100%;
+  margin-top: 20px;
+}
+
+.forest-villa-room-picker__trigger {
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.forest-villa-room-picker__main {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.forest-villa-room-picker__thumb {
+  flex: 0 0 90px;
+  width: 90px;
+  height: 75px;
+  border-radius: 10px;
+  overflow: hidden;
+  background-color: var(--sub-bg-color);
+}
+
+.forest-villa-room-picker__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.forest-villa-room-picker__texts {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.forest-villa-room-picker__name {
+  font-family: var(--font-pretendard);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.2;
+  color: var(--main-font-color);
+  word-break: keep-all;
+}
+
+.forest-villa-room-picker__meta {
+  font-family: var(--font-pretendard);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1;
+  color: var(--sub-font2-color);
+}
+
+.forest-villa-room-picker__chevron {
+  flex-shrink: 0;
+  width: 12px;
+  height: 6px;
+  background-color: var(--sub-font-color);
+  -webkit-mask: url('/icons/drop-down-icon.svg') no-repeat center / contain;
+  mask: url('/icons/drop-down-icon.svg') no-repeat center / contain;
+  transition: transform 200ms ease;
+}
+
+.forest-villa-room-picker__chevron--open {
+  transform: rotate(180deg);
+}
+
+.forest-villa-room-picker__dropdown {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(193, 188, 158, 0.55);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.forest-villa-room-picker__option {
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  display: flex;
+  align-items: center;
+  text-align: left;
+  cursor: pointer;
+  transition: opacity 160ms ease;
+}
+
+.forest-villa-room-picker__option:hover {
+  opacity: 0.72;
+}
+
+.forest-villa-booking-card__rate {
+  margin-top: 20px;
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+}
+
+.forest-villa-booking-card__rate-price {
+  font-family: var(--font-pretendard);
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 1;
+  color: var(--main-font-color);
+  font-variant-numeric: tabular-nums;
+}
+
+.forest-villa-booking-card__rate-unit {
+  font-family: var(--font-pretendard);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1;
+  color: var(--sub-font2-color);
+}
+
+.forest-villa-summary {
+  width: 100%;
+  margin-top: 20px;
+  padding: 20px;
+  background-color: var(--third-bg-color);
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+}
+
+.forest-villa-summary__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.forest-villa-summary__fee-label,
+.forest-villa-summary__fee-value {
+  font-family: var(--font-pretendard);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1;
+  color: var(--sub-font2-color);
+  font-variant-numeric: tabular-nums;
+}
+
+.forest-villa-summary__divider {
+  width: 100%;
+  height: 1px;
+  margin-top: 10px;
+  background-color: var(--sub-bg-color);
+}
+
+.forest-villa-summary__row--total {
+  margin-top: 10px;
+}
+
+.forest-villa-summary__total-label,
+.forest-villa-summary__total-value {
+  font-family: var(--font-pretendard);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1;
+  color: var(--main-font-color);
+  font-variant-numeric: tabular-nums;
+}
+
+.forest-villa-summary__reserve-btn {
+  width: 100%;
+  margin-top: 20px;
+  padding: 10px 16px;
+  border: 0;
+  border-radius: 10px;
+  background-color: var(--main-font-color);
+  color: var(--bg-color);
+  font-family: var(--font-pretendard);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1;
+  text-align: center;
+  cursor: pointer;
+  transition: background-color 200ms ease;
+}
+
+.forest-villa-summary__reserve-btn:hover {
+  background-color: var(--sub-font-color);
+}
+
+@media (max-width: 1600px) {
+  .forest-villa-intro__desc br {
+    display: none;
+  }
+}
+
+@media (max-width: 1279px) {
+  .forest-villa-slider__counter {
+    right: var(--layout-side-margin);
+  }
+
+  .forest-villa-room-card {
+    grid-template-columns: 1fr;
+    min-height: 0;
+  }
+
+  .forest-villa-room-card__media {
+    min-height: 0;
+    aspect-ratio: 715 / 300;
+    border-radius: 10px 10px 0 0;
+  }
+
+  .forest-villa-room-card__body {
+    min-height: 0;
+    border-left: 1px solid var(--sub-bg-color);
+    border-top: 0;
+    border-radius: 0 0 10px 10px;
+  }
+}
+
+@media (max-width: 1024px) {
+  .forest-villa-detail {
+    flex-direction: column;
+    gap: 40px;
+  }
+
+  .forest-villa-detail__main {
+    flex: none;
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .forest-villa-sidebar {
+    flex: none;
+    position: static;
+    width: 100%;
+    max-width: 418px;
+  }
+}
+
+@media (max-width: 768px) {
+  .forest-villa-slider {
+    aspect-ratio: auto;
+    height: 300px;
+    max-height: none;
+  }
+
+  .forest-villa-slider__nav--prev {
+    left: 12px;
+  }
+
+  .forest-villa-slider__nav--next {
+    right: 12px;
+  }
+
+  .forest-villa-slider__counter {
+    bottom: 16px;
+  }
+
+  .forest-villa-intro {
+    margin-top: 56px;
+    gap: 28px;
+  }
+
+  .forest-villa-rooms {
+    margin-top: 56px;
+    gap: 28px;
+  }
+
+  .forest-villa-rooms__list {
+    gap: 28px;
+  }
+
+  .forest-villa-guide {
+    margin-top: 56px;
+  }
+
+  .forest-villa-guide__list {
+    margin-top: 48px;
+  }
+}
+
+@media (max-width: 480px) {
+  .forest-villa-slider {
+    height: 240px;
+  }
+
+  .forest-villa-detail {
+    padding-top: 28px;
+    padding-bottom: 48px;
+  }
+
+  .forest-villa-detail__keywords {
+    margin-top: 28px;
+    gap: 10px;
+  }
+
+  .forest-villa-detail__keyword {
+    font-size: 14px;
+    padding: 7px 14px;
+  }
+
+  .forest-villa-tabs {
+    gap: 24px;
+  }
+
+  .forest-villa-intro {
+    margin-top: 40px;
+    gap: 24px;
+  }
+
+  .forest-villa-rooms {
+    margin-top: 48px;
+    gap: 24px;
+  }
+
+  .forest-villa-rooms__list {
+    gap: 24px;
+  }
+
+  .forest-villa-room-card__body {
+    padding: 24px 20px;
+  }
+
+  .forest-villa-room-card__bottom {
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .forest-villa-guide {
+    margin-top: 48px;
+  }
+
+  .forest-villa-guide__list {
+    margin-top: 36px;
+    gap: 24px;
+  }
+
+  .forest-villa-guide__divider {
+    margin-top: 24px;
+  }
+
+  .forest-villa-guide__panel {
+    margin-top: 24px;
+    padding-left: 16px;
+    gap: 28px;
+  }
+
+  .forest-villa-guide__bullets {
+    font-size: 14px;
+  }
+
+  .forest-villa-sidebar {
+    max-width: 100%;
+  }
+
+  .forest-villa-booking-card__bar {
+    padding: 15px 24px;
+    justify-content: space-around;
+    gap: 24px;
+  }
+
+  .forest-villa-booking-card__bar-wrap .temenos-datepicker {
+    left: 0;
+    right: auto;
+  }
+
+  .forest-villa-booking-card__popover {
+    left: 0;
+    right: auto;
+    width: 100%;
+  }
+}
