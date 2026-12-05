@@ -1,7 +1,11 @@
-import { useRef, useState, type PointerEvent } from 'react';
+import { Fragment, useEffect, useRef, useState, type PointerEvent } from 'react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { AboutKvSection } from '../About/AboutKvSection';
 import type { SubMenuPageProps } from '../About';
 import './HousePage.css';
+
+gsap.registerPlugin(ScrollTrigger);
 
 interface HouseStoryBlock {
   id: string;
@@ -70,12 +74,28 @@ const HOUSE_BLOCKS: readonly HouseStoryBlock[] = [
   },
 ];
 
-function renderLines(lines: readonly string[]) {
+function renderTitleLines(lines: readonly string[]) {
   return lines.map((line, index) => (
-    <span key={line}>
-      {line}
+    <Fragment key={line}>
+      <span className="house-intro__title-line">
+        <span className="house-intro__title-line-inner">{line}</span>
+      </span>
       {index < lines.length - 1 && <br />}
-    </span>
+    </Fragment>
+  ));
+}
+
+function renderParagraphLines(lines: readonly string[]) {
+  return lines.map((line, index) => (
+    <Fragment key={line}>
+      <span className="house-intro__desc-line">{line}</span>
+      {index < lines.length - 1 && (
+        <>
+          {' '}
+          <br />
+        </>
+      )}
+    </Fragment>
   ));
 }
 
@@ -87,9 +107,239 @@ export function HousePage(_props: SubMenuPageProps) {
   const [mapOffset, setMapOffset] = useState({ x: 0, y: 0 });
   const [isDragging, setIsDragging] = useState(false);
   const [isExpanded, setIsExpanded] = useState(false);
+  const pageRef = useRef<HTMLElement | null>(null);
+  const locationRef = useRef<HTMLElement | null>(null);
   const dragStartRef = useRef({ x: 0, y: 0 });
   const offsetStartRef = useRef({ x: 0, y: 0 });
   const mapStageRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    const pageEl = pageRef.current;
+    const locationEl = locationRef.current;
+    if (!pageEl) return;
+
+    const mm = gsap.matchMedia();
+
+    mm.add(
+      {
+        isDesktop: '(min-width: 1025px)',
+        canAnimate: '(prefers-reduced-motion: no-preference)',
+      },
+      (context) => {
+        const { isDesktop, canAnimate } = context.conditions ?? {};
+        if (!canAnimate) return;
+
+        // 1. Alternating directional curtain wipe + title/line unmask + image parallax
+        const storyBlocks = gsap.utils.toArray<HTMLElement>(
+          '.house-intro__inner',
+          pageEl,
+        );
+
+        storyBlocks.forEach((blockEl, idx) => {
+          const isReverse = blockEl.classList.contains('house-intro__inner--reverse');
+          const titleLines = blockEl.querySelectorAll('.house-intro__title-line-inner');
+          const descLines = blockEl.querySelectorAll('.house-intro__desc-line');
+          const mediaEl = blockEl.querySelector<HTMLElement>('.house-intro__media');
+          const imgEl = blockEl.querySelector<HTMLElement>('.house-intro__img');
+          const textCol = blockEl.querySelector<HTMLElement>('.house-intro__text');
+
+          const revealTl = gsap.timeline({
+            scrollTrigger: {
+              trigger: blockEl,
+              start: idx === 0 ? 'top 88%' : 'top 80%',
+              once: true,
+            },
+          });
+
+          if (titleLines.length > 0) {
+            revealTl.from(titleLines, {
+              yPercent: 112,
+              rotateX: -24,
+              letterSpacing: '0.08em',
+              opacity: 0,
+              duration: 1.0,
+              stagger: 0.12,
+              ease: 'expo.out',
+              clearProps: 'transform,opacity,letterSpacing',
+            });
+          }
+
+          if (descLines.length > 0) {
+            revealTl.from(
+              descLines,
+              {
+                y: 16,
+                clipPath: 'inset(0% 0% 100% 0%)',
+                opacity: 0,
+                duration: 0.85,
+                stagger: 0.08,
+                ease: 'power3.out',
+                clearProps: 'transform,opacity,clipPath',
+              },
+              0.16,
+            );
+          }
+
+          if (mediaEl) {
+            revealTl.from(
+              mediaEl,
+              {
+                x: isReverse ? -28 : 28,
+                clipPath: isReverse
+                  ? 'inset(0% 100% 0% 0%)'
+                  : 'inset(0% 0% 0% 100%)',
+                duration: 1.2,
+                ease: 'power3.out',
+                clearProps: 'transform,clipPath',
+              },
+              0.1,
+            );
+          }
+
+          if (imgEl && mediaEl) {
+            gsap.fromTo(
+              imgEl,
+              { yPercent: -6, scale: 1.12 },
+              {
+                yPercent: 6,
+                scale: 1.12,
+                ease: 'none',
+                scrollTrigger: {
+                  trigger: mediaEl,
+                  start: 'top bottom',
+                  end: 'bottom top',
+                  scrub: 1.2,
+                  invalidateOnRefresh: true,
+                },
+              },
+            );
+          }
+
+          if (isDesktop && textCol) {
+            gsap.fromTo(
+              textCol,
+              { y: idx === 0 ? 0 : 24 },
+              {
+                y: -24,
+                ease: 'none',
+                scrollTrigger: {
+                  trigger: blockEl,
+                  start: idx === 0 ? 'top 30%' : 'top bottom',
+                  end: 'bottom top',
+                  scrub: 1.3,
+                  invalidateOnRefresh: true,
+                },
+              },
+            );
+          }
+        });
+
+        // 2. Location divider draw + map unmask + floating architectural card
+        if (locationEl) {
+          const dividerEl = locationEl.querySelector('.house-location__divider');
+          const mapWrapEl = locationEl.querySelector('.house-location__map-wrap');
+          const cardEl = locationEl.querySelector('.house-location__card');
+          const cardDividerEl = locationEl.querySelector(
+            '.house-location__card-divider',
+          );
+          const cardGroups = locationEl.querySelectorAll('.house-location__info-group');
+          const ctrlBtns = locationEl.querySelectorAll('.house-location__ctrl-btn');
+
+          const locTl = gsap.timeline({
+            scrollTrigger: {
+              trigger: locationEl,
+              start: 'top 82%',
+              once: true,
+            },
+          });
+
+          if (dividerEl) {
+            locTl.from(dividerEl, {
+              scaleX: 0,
+              duration: 1.05,
+              ease: 'expo.out',
+              clearProps: 'transform',
+            });
+          }
+
+          if (mapWrapEl) {
+            locTl.from(
+              mapWrapEl,
+              {
+                clipPath: 'inset(8% 4% 0% 4%)',
+                y: 28,
+                duration: 1.15,
+                ease: 'power3.out',
+                clearProps: 'transform,clipPath',
+              },
+              0.12,
+            );
+          }
+
+          if (cardEl) {
+            locTl.from(
+              cardEl,
+              {
+                y: 30,
+                clipPath: 'inset(0% 0% 100% 0%)',
+                duration: 0.95,
+                ease: 'power3.out',
+                clearProps: 'transform,clipPath',
+              },
+              0.32,
+            );
+          }
+
+          if (cardDividerEl) {
+            locTl.from(
+              cardDividerEl,
+              {
+                scaleX: 0,
+                duration: 0.75,
+                ease: 'expo.out',
+                clearProps: 'transform',
+              },
+              0.52,
+            );
+          }
+
+          if (cardGroups.length > 0) {
+            locTl.from(
+              cardGroups,
+              {
+                x: -14,
+                opacity: 0,
+                duration: 0.7,
+                stagger: 0.12,
+                ease: 'power2.out',
+                clearProps: 'transform,opacity',
+              },
+              0.56,
+            );
+          }
+
+          if (ctrlBtns.length > 0) {
+            locTl.from(
+              ctrlBtns,
+              {
+                y: 14,
+                scale: 0.85,
+                opacity: 0,
+                duration: 0.55,
+                stagger: 0.08,
+                ease: 'back.out(1.4)',
+                clearProps: 'transform,opacity',
+              },
+              0.68,
+            );
+          }
+        }
+      },
+      pageEl,
+    );
+
+    return () => mm.revert();
+  }, []);
 
   const clampMapOffset = (x: number, y: number, zoom: number) => {
     const stage = mapStageRef.current;
@@ -144,7 +394,7 @@ export function HousePage(_props: SubMenuPageProps) {
   };
 
   return (
-    <main className="house-page">
+    <main ref={pageRef} className="house-page">
       <AboutKvSection
         title="HOUSE"
         imageSrc="/images/house-kv.jpg"
@@ -164,7 +414,7 @@ export function HousePage(_props: SubMenuPageProps) {
           >
             <div className="house-intro__text">
               <h2 className="house-intro__title">
-                {renderLines(block.titleLines)}
+                {renderTitleLines(block.titleLines)}
               </h2>
               {block.paragraphs.map((lines, pIdx) => (
                 <p
@@ -173,7 +423,7 @@ export function HousePage(_props: SubMenuPageProps) {
                     pIdx > 0 ? 'house-intro__desc--second' : ''
                   }`}
                 >
-                  {renderLines(lines)}
+                  {renderParagraphLines(lines)}
                 </p>
               ))}
             </div>
@@ -189,7 +439,7 @@ export function HousePage(_props: SubMenuPageProps) {
         ))}
       </div>
 
-      <section className="house-location" aria-label="오시는 길">
+      <section ref={locationRef} className="house-location" aria-label="오시는 길">
         <div className="house-location__divider" aria-hidden="true" />
         <div
           className={`house-location__map-wrap ${

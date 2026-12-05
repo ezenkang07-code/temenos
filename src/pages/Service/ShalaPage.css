@@ -1,0 +1,234 @@
+.shala-page {
+  overflow-x: clip;
+}
+
+.shala-intro {
+  width: 100%;
+  max-width: var(--layout-max-width);
+  margin: 0 auto;
+  padding: 80px var(--layout-side-margin) 0;
+}
+
+.shala-wellness {
+  width: 100%;
+  max-width: var(--layout-max-width);
+  margin: 0 auto;
+  padding: 40px var(--layout-side-margin) 80px;
+}
+
+.shala-intro__grid,
+.shala-wellness__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: start;
+  gap: 30px;
+}
+
+.shala-intro__text {
+  grid-column: 1;
+  grid-row: 1;
+  padding-top: 36px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 40px;
+}
+
+.shala-intro__title {
+  margin: 0;
+  font-family: var(--font-aboreto);
+  font-size: var(--h2-font-size);
+  font-weight: 400;
+  line-height: 1;
+  color: var(--main-font-color);
+  perspective: 600px;
+}
+
+.shala-intro__title-line {
+  display: inline-block;
+  overflow: hidden;
+  padding-bottom: 0.06em;
+  margin-bottom: -0.06em;
+}
+
+.shala-intro__title-char {
+  display: inline-block;
+  will-change: transform, opacity, filter;
+}
+
+.shala-intro__desc,
+.shala-wellness__desc {
+  margin: 0;
+  font-family: var(--font-pretendard);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 150%;
+  color: var(--sub-font-color);
+  word-break: keep-all;
+}
+
+.shala-intro__item {
+  grid-row: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 20px;
+}
+
+.shala-intro__item--col2 {
+  grid-column: 2;
+}
+
+.shala-intro__item--col3 {
+  grid-column: 3;
+}
+
+.shala-intro__number,
+.shala-wellness__caption {
+  margin: 0;
+  font-family: var(--font-pretendard);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1;
+  color: var(--sub-font2-color);
+}
+
+.shala-intro__media {
+  width: 100%;
+  overflow: hidden;
+  background-color: var(--sub-bg-color);
+}
+
+.shala-intro__media--566-700 {
+  aspect-ratio: 566 / 700;
+}
+
+.shala-intro__media--567-450 {
+  aspect-ratio: 567 / 450;
+}
+
+.shala-intro__media--567-700 {
+  aspect-ratio: 567 / 700;
+}
+
+.shala-wellness__media-col {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 20px;
+}
+
+.shala-wellness__media-col--left {
+  grid-column: 1;
+}
+
+.shala-wellness__media-col--right {
+  grid-column: 3;
+}
+
+.shala-wellness__text {
+  grid-column: 2;
+  padding-top: 36px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
+}
+
+.shala-intro__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  will-change: transform;
+}
+
+@media (max-width: 1680px) {
+  .shala-intro__desc br,
+  .shala-wellness__desc br {
+    display: none;
+  }
+}
+
+@media (max-width: 1024px) {
+  .shala-intro__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 40px 20px;
+  }
+
+  .shala-wellness__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 32px 20px;
+  }
+
+  .shala-intro__text {
+    grid-column: 1 / -1;
+    grid-row: auto;
+    padding-top: 0;
+    gap: 28px;
+  }
+
+  .shala-intro__item--col2,
+  .shala-intro__item--col3 {
+    grid-column: auto;
+    grid-row: auto;
+  }
+
+  .shala-wellness__text {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    padding-top: 0;
+  }
+
+  .shala-wellness__media-col--left,
+  .shala-wellness__media-col--right {
+    grid-column: auto;
+    grid-row: 2;
+  }
+}
+
+@media (max-width: 768px) {
+  .shala-intro {
+    padding-top: 64px;
+    padding-bottom: 0;
+  }
+
+  .shala-wellness {
+    padding-top: 40px;
+    padding-bottom: 64px;
+  }
+
+  .shala-intro__grid,
+  .shala-wellness__grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .shala-wellness__media-col--left,
+  .shala-wellness__media-col--right,
+  .shala-wellness__text {
+    grid-column: auto;
+    grid-row: auto;
+  }
+
+  .shala-wellness__text {
+    padding-top: 0;
+  }
+}
+
+@media (max-width: 640px) {
+  .shala-intro {
+    padding-top: 48px;
+    padding-bottom: 0;
+  }
+
+  .shala-wellness {
+    padding-top: 32px;
+    padding-bottom: 48px;
+  }
+
+  .shala-intro__text {
+    gap: 24px;
+  }
+}

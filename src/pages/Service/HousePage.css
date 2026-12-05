@@ -1,3 +1,7 @@
+.house-page {
+  overflow-x: clip;
+}
+
 .house-sections {
   width: 100%;
   max-width: var(--layout-max-width);
@@ -33,6 +37,22 @@
   font-weight: 400;
   line-height: 1.2;
   color: var(--main-font-color);
+  perspective: 600px;
+}
+
+.house-intro__title-line {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+}
+
+.house-intro__title-line-inner {
+  display: inline-block;
+  will-change: transform, opacity;
+}
+
+.house-intro__desc-line {
+  display: inline-block;
 }
 
 .house-intro__desc {
@@ -62,6 +82,7 @@
   height: 100%;
   object-fit: cover;
   object-position: center;
+  will-change: transform;
 }
 
 /* Location Divider & Map Section */
@@ -76,6 +97,7 @@
   width: 100%;
   height: 1px;
   background-color: var(--sub-bg-color);
+  transform-origin: left center;
 }
 
 .house-location__map-wrap {
@@ -166,6 +188,7 @@
   height: 1px;
   margin-top: 40px;
   background-color: var(--main-font-color);
+  transform-origin: left center;
 }
 
 .house-location__info-group {
