@@ -1,3 +1,4 @@
+import { useRef, useState, type PointerEvent } from 'react';
 import { AboutKvSection } from '../About/AboutKvSection';
 import type { SubMenuPageProps } from '../About';
 import './HousePage.css';
@@ -78,7 +79,70 @@ function renderLines(lines: readonly string[]) {
   ));
 }
 
+const MIN_MAP_ZOOM = 1;
+const MAX_MAP_ZOOM = 2.2;
+
 export function HousePage(_props: SubMenuPageProps) {
+  const [mapZoom, setMapZoom] = useState(1);
+  const [mapOffset, setMapOffset] = useState({ x: 0, y: 0 });
+  const [isDragging, setIsDragging] = useState(false);
+  const [isExpanded, setIsExpanded] = useState(false);
+  const dragStartRef = useRef({ x: 0, y: 0 });
+  const offsetStartRef = useRef({ x: 0, y: 0 });
+  const mapStageRef = useRef<HTMLDivElement | null>(null);
+
+  const clampMapOffset = (x: number, y: number, zoom: number) => {
+    const stage = mapStageRef.current;
+    if (!stage || zoom <= 1) return { x: 0, y: 0 };
+    const maxX = ((stage.clientWidth * (zoom - 1)) / 2);
+    const maxY = ((stage.clientHeight * (zoom - 1)) / 2);
+    return {
+      x: Math.max(-maxX, Math.min(maxX, x)),
+      y: Math.max(-maxY, Math.min(maxY, y)),
+    };
+  };
+
+  const handleZoomIn = () => {
+    setMapZoom((prev) => Math.min(MAX_MAP_ZOOM, Number((prev + 0.25).toFixed(2))));
+  };
+
+  const handleZoomOut = () => {
+    setMapZoom((prev) => {
+      const next = Math.max(MIN_MAP_ZOOM, Number((prev - 0.25).toFixed(2)));
+      setMapOffset((cur) => clampMapOffset(cur.x, cur.y, next));
+      return next;
+    });
+  };
+
+  const handleToggleExpand = () => {
+    setIsExpanded((prev) => !prev);
+  };
+
+  const handlePointerDown = (event: PointerEvent<HTMLDivElement>) => {
+    if (mapZoom <= 1) return;
+    event.currentTarget.setPointerCapture(event.pointerId);
+    setIsDragging(true);
+    dragStartRef.current = { x: event.clientX, y: event.clientY };
+    offsetStartRef.current = mapOffset;
+  };
+
+  const handlePointerMove = (event: PointerEvent<HTMLDivElement>) => {
+    if (!isDragging) return;
+    const dx = event.clientX - dragStartRef.current.x;
+    const dy = event.clientY - dragStartRef.current.y;
+    setMapOffset(
+      clampMapOffset(
+        offsetStartRef.current.x + dx,
+        offsetStartRef.current.y + dy,
+        mapZoom,
+      ),
+    );
+  };
+
+  const handlePointerUp = () => {
+    setIsDragging(false);
+  };
+
   return (
     <main className="house-page">
       <AboutKvSection
@@ -127,12 +191,107 @@ export function HousePage(_props: SubMenuPageProps) {
 
       <section className="house-location" aria-label="오시는 길">
         <div className="house-location__divider" aria-hidden="true" />
-        <div className="house-location__map-wrap">
-          <img
-            src="/images/map.jpg"
-            alt="TEMENOS HOUSE 오시는 길 지도"
-            className="house-location__map-img"
-          />
+        <div
+          className={`house-location__map-wrap ${
+            isExpanded ? 'house-location__map-wrap--expanded' : ''
+          }`}
+        >
+          <div
+            ref={mapStageRef}
+            className={`house-location__map-stage ${
+              mapZoom > 1 ? 'house-location__map-stage--pannable' : ''
+            } ${isDragging ? 'house-location__map-stage--dragging' : ''}`}
+            onPointerDown={handlePointerDown}
+            onPointerMove={handlePointerMove}
+            onPointerUp={handlePointerUp}
+            onPointerCancel={handlePointerUp}
+          >
+            <img
+              src="/images/map.jpg"
+              alt="TEMENOS HOUSE 오시는 길 지도"
+              className="house-location__map-img"
+              draggable={false}
+              style={{
+                transform: `translate3d(${mapOffset.x}px, ${mapOffset.y}px, 0) scale(${mapZoom})`,
+              }}
+            />
+          </div>
+
+          <div className="house-location__overlay">
+            <div className="house-location__card">
+              <h3 className="house-location__card-title">
+                TEMENOS
+                <br />
+                HOUSE
+              </h3>
+
+              <div
+                className="house-location__card-divider"
+                aria-hidden="true"
+              />
+
+              <div className="house-location__info-group">
+                <span className="house-location__info-label">주소</span>
+                <p className="house-location__info-text">
+                  경기도 양평군 서종면 문호숲길 45
+                  <br />
+                  45, Munhosup-gil, Seojong-myeon,
+                  <br />
+                  Yangpyeong-gun, Gyeonggi-do
+                </p>
+              </div>
+
+              <div className="house-location__info-group house-location__info-group--phone">
+                <span className="house-location__info-label">대표 번호</span>
+                <a
+                  href="tel:0212345678"
+                  className="house-location__info-text house-location__info-link"
+                >
+                  02 - 1234 - 5678
+                </a>
+              </div>
+            </div>
+
+            <div className="house-location__controls">
+              <div className="house-location__zoom-group">
+                <button
+                  type="button"
+                  className="house-location__ctrl-btn"
+                  aria-label="지도 확대"
+                  disabled={mapZoom >= MAX_MAP_ZOOM}
+                  onClick={handleZoomIn}
+                >
+                  +
+                </button>
+                <button
+                  type="button"
+                  className="house-location__ctrl-btn house-location__ctrl-btn--minus"
+                  aria-label="지도 축소"
+                  disabled={mapZoom <= MIN_MAP_ZOOM}
+                  onClick={handleZoomOut}
+                >
+                  -
+                </button>
+              </div>
+
+              <button
+                type="button"
+                className="house-location__ctrl-btn house-location__ctrl-btn--expand"
+                aria-label={isExpanded ? '지도 원래 크기로 보기' : '지도 크게 보기'}
+                aria-pressed={isExpanded}
+                onClick={handleToggleExpand}
+              >
+                <img
+                  src="/icons/map-icon.svg"
+                  alt=""
+                  aria-hidden="true"
+                  width={12}
+                  height={12}
+                  className="house-location__ctrl-icon"
+                />
+              </button>
+            </div>
+          </div>
         </div>
       </section>
     </main>
