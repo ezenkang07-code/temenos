@@ -149,6 +149,7 @@ export function LodgePage({ onNavigate }: SubMenuPageProps) {
     setDates,
     setAdults,
     setChildren,
+    setSelectedRoomId,
   } = useLodgeReservation();
   const [openPopover, setOpenPopover] = useState<'schedule' | 'guests' | null>(
     null,
@@ -411,7 +412,10 @@ export function LodgePage({ onNavigate }: SubMenuPageProps) {
                   <button
                     type="button"
                     className="lodge-room__view-more"
-                    onClick={() => onNavigate?.(room.href)}
+                    onClick={() => {
+                      setSelectedRoomId(room.id);
+                      onNavigate?.(room.href);
+                    }}
                   >
                     <span>View more</span>
                     <span className="lodge-room__arrow" aria-hidden="true">

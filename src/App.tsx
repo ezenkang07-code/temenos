@@ -15,6 +15,7 @@ import {
   PromotionPage,
   InquiryPage,
 } from './pages/Info';
+import { ReservationPage } from './pages/Reserve';
 import { SubPage, type SubPageKey } from './pages/SubPage';
 
 const SUB_MENU_ROUTES: Record<string, ComponentType<SubMenuPageProps>> = {
@@ -31,10 +32,15 @@ const SUB_MENU_ROUTES: Record<string, ComponentType<SubMenuPageProps>> = {
   '/info/notice': NoticePage,
   '/info/promotion': PromotionPage,
   '/info/inquiry': InquiryPage,
+  '/reserve': ReservationPage,
 };
 
 const LEGACY_SUB_ROUTES = new Set(['/shala', '/cellar']);
-const FIXED_HEADER_ROUTES = new Set(['/lodge/forest-villa']);
+const FIXED_HEADER_ROUTES = new Set([
+  '/lodge/forest-villa',
+  '/lodge/stone-villa',
+  '/lodge/valley-suite',
+]);
 
 function normalizeRoute(pathname: string): string {
   if (pathname in SUB_MENU_ROUTES || LEGACY_SUB_ROUTES.has(pathname)) {
@@ -77,6 +83,7 @@ export function App() {
       <Header
         variant={route === '/' ? 'kv' : 'default'}
         hideOnScroll={!FIXED_HEADER_ROUTES.has(route)}
+        onReserveClick={() => navigate('/reserve')}
         onLogoClick={() => navigate('/')}
         onNavigate={navigate}
       />

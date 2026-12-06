@@ -165,6 +165,13 @@ export function Header({
     };
   }, [hideOnScroll, mobileOpen, variant]);
 
+  useEffect(() => {
+    document.body.classList.toggle('commons-header-is-hidden', isHidden);
+    return () => {
+      document.body.classList.remove('commons-header-is-hidden');
+    };
+  }, [isHidden]);
+
   const handleLinkClick = (
     event: MouseEvent<HTMLAnchorElement>,
     href: string,

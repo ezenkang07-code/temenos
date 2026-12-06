@@ -1,11 +1,143 @@
 import { useSyncExternalStore } from 'react';
 import { addDaysToIso } from '../../components/ScheduleDatePicker';
 
+export interface LodgeRoomSummary {
+  id: string;
+  villaName: string;
+  name: string;
+  meta: string;
+  details: readonly string[];
+  benefit: string;
+  nightlyPrice: number;
+  imageSrc: string;
+  imageAlt: string;
+  href: string;
+}
+
+export const LODGE_RESERVATION_ROOMS: readonly LodgeRoomSummary[] = [
+  {
+    id: 'forest-villa-suite-terrace',
+    villaName: 'forest villa',
+    name: 'Suite, Terrace',
+    meta: '기본형 / 최대 3명',
+    details: ['침실 1', '|', '침구 1', '|', '욕실 1'],
+    benefit: '조식포함',
+    nightlyPrice: 550000,
+    imageSrc: '/images/lodge-forest-01.jpg',
+    imageAlt: 'TEMENOS Forest Villa - Suite, Terrace',
+    href: '/lodge/forest-villa',
+  },
+  {
+    id: 'forest-villa-2-bedrooms',
+    villaName: 'forest villa',
+    name: 'Villa, 2 Bedrooms (Garden Pool)',
+    meta: '기본형 / 최대 5명',
+    details: ['침실 2', '|', '침구 2', '|', '욕실 2'],
+    benefit: '조식포함',
+    nightlyPrice: 680000,
+    imageSrc: '/images/lodge-forest-02.jpg',
+    imageAlt: 'TEMENOS Forest Villa - 2 Bedrooms (Garden Pool)',
+    href: '/lodge/forest-villa',
+  },
+  {
+    id: 'forest-villa-3-bedrooms',
+    villaName: 'forest villa',
+    name: 'Villa, 3 Bedrooms (Pool Villa)',
+    meta: '기본형 / 최대 8명',
+    details: ['침실 3', '|', '침구 4', '|', '욕실 3'],
+    benefit: '조식포함',
+    nightlyPrice: 890000,
+    imageSrc: '/images/lodge-forest-03.jpg',
+    imageAlt: 'TEMENOS Forest Villa - 3 Bedrooms (Pool Villa)',
+    href: '/lodge/forest-villa',
+  },
+  {
+    id: 'stone-villa-suite-estate',
+    villaName: 'stone villa',
+    name: 'Suite (estate)',
+    meta: '기본형 / 최대 3명',
+    details: ['침실 1', '|', '침구 1', '|', '욕실 1'],
+    benefit: '조식포함',
+    nightlyPrice: 550000,
+    imageSrc: '/images/lodge-stone-01.jpg',
+    imageAlt: 'TEMENOS Stone Villa - Suite (estate)',
+    href: '/lodge/stone-villa',
+  },
+  {
+    id: 'stone-villa-2-bedrooms',
+    villaName: 'stone villa',
+    name: 'Villa, 2 Bedrooms (pool villa)',
+    meta: '기본형 / 최대 5명',
+    details: ['침실 2', '|', '침구 2', '|', '욕실 2'],
+    benefit: '조식포함',
+    nightlyPrice: 680000,
+    imageSrc: '/images/lodge-stone-02.jpg',
+    imageAlt: 'TEMENOS Stone Villa - 2 Bedrooms (pool villa)',
+    href: '/lodge/stone-villa',
+  },
+  {
+    id: 'stone-villa-3-bedrooms',
+    villaName: 'stone villa',
+    name: 'Villa, 3 Bedrooms (Pool Villa)',
+    meta: '기본형 / 최대 8명',
+    details: ['침실 3', '|', '침구 4', '|', '욕실 3'],
+    benefit: '조식포함',
+    nightlyPrice: 890000,
+    imageSrc: '/images/lodge-stone-03.jpg',
+    imageAlt: 'TEMENOS Stone Villa - 3 Bedrooms (Pool Villa)',
+    href: '/lodge/stone-villa',
+  },
+  {
+    id: 'valley-suite-temenos',
+    villaName: 'valley suite',
+    name: 'Suite (temenos Suite)',
+    meta: '기본형 / 최대 3명',
+    details: ['침실 1', '|', '침구 1', '|', '욕실 1'],
+    benefit: '조식포함',
+    nightlyPrice: 550000,
+    imageSrc: '/images/lodge-valley-01.jpg',
+    imageAlt: 'TEMENOS Valley Suite - Suite (temenos Suite)',
+    href: '/lodge/valley-suite',
+  },
+  {
+    id: 'valley-suite-estate',
+    villaName: 'valley suite',
+    name: 'suite (estate)',
+    meta: '기본형 / 최대 5명',
+    details: ['침실 2', '|', '침구 2', '|', '욕실 2'],
+    benefit: '조식포함',
+    nightlyPrice: 680000,
+    imageSrc: '/images/lodge-valley-02.jpg',
+    imageAlt: 'TEMENOS Valley Suite - suite (estate)',
+    href: '/lodge/valley-suite',
+  },
+  {
+    id: 'valley-suite-3-bedrooms',
+    villaName: 'valley suite',
+    name: 'Villa, 3 Bedrooms (Pool Villa)',
+    meta: '기본형 / 최대 8명',
+    details: ['침실 3', '|', '침구 4', '|', '욕실 3'],
+    benefit: '조식포함',
+    nightlyPrice: 890000,
+    imageSrc: '/images/lodge-valley-03.jpg',
+    imageAlt: 'TEMENOS Valley Suite - 3 Bedrooms (Pool Villa)',
+    href: '/lodge/valley-suite',
+  },
+];
+
+export function getLodgeRoomById(roomId: string): LodgeRoomSummary {
+  return (
+    LODGE_RESERVATION_ROOMS.find((room) => room.id === roomId) ??
+    LODGE_RESERVATION_ROOMS[0]
+  );
+}
+
 export interface LodgeReservationState {
   checkInDate: string;
   checkOutDate: string;
   adults: number;
   children: number;
+  selectedRoomId: string;
 }
 
 const STORAGE_KEY = 'temenos-lodge-reservation';
@@ -16,6 +148,7 @@ const DEFAULT_RESERVATION: LodgeReservationState = {
   checkOutDate: '2026-11-15',
   adults: 2,
   children: 1,
+  selectedRoomId: 'forest-villa-suite-terrace',
 };
 
 function readInitialReservation(): LodgeReservationState {
@@ -41,6 +174,11 @@ function readInitialReservation(): LodgeReservationState {
         typeof parsed.children === 'number' && parsed.children >= 0
           ? Math.min(4, parsed.children)
           : DEFAULT_RESERVATION.children,
+      selectedRoomId:
+        typeof parsed.selectedRoomId === 'string' &&
+        LODGE_RESERVATION_ROOMS.some((room) => room.id === parsed.selectedRoomId)
+          ? parsed.selectedRoomId
+          : DEFAULT_RESERVATION.selectedRoomId,
     };
   } catch {
     return DEFAULT_RESERVATION;
@@ -109,6 +247,27 @@ export function formatKoreanDateWithDay(isoDate: string): string {
   return `${month}월 ${day}일(${weekday})`;
 }
 
+export function formatDotDateWithDay(isoDate: string): string {
+  if (!isoDate) return '';
+  const parts = isoDate.split('-');
+  if (parts.length !== 3) return isoDate;
+  const year = Number(parts[0]);
+  const month = Number(parts[1]);
+  const day = Number(parts[2]);
+  if (
+    !Number.isInteger(year) ||
+    !Number.isInteger(month) ||
+    !Number.isInteger(day)
+  ) {
+    return isoDate;
+  }
+  const utcDay = new Date(Date.UTC(year, month - 1, day)).getUTCDay();
+  const weekday = WEEKDAYS_KO[utcDay] ?? '';
+  const mm = String(month).padStart(2, '0');
+  const dd = String(day).padStart(2, '0');
+  return `${mm}.${dd}(${weekday})`;
+}
+
 export function useLodgeReservation() {
   const reservation = useSyncExternalStore(subscribe, getSnapshot, getSnapshot);
 
@@ -134,14 +293,25 @@ export function useLodgeReservation() {
     });
   };
 
+  const setSelectedRoomId = (selectedRoomId: string) => {
+    const validRoom = getLodgeRoomById(selectedRoomId);
+    updateReservation((prev) => ({
+      ...prev,
+      selectedRoomId: validRoom.id,
+    }));
+  };
+
   const displayCheckOut =
     reservation.checkOutDate || addDaysToIso(reservation.checkInDate, 1);
+  const selectedRoom = getLodgeRoomById(reservation.selectedRoomId);
 
   return {
     ...reservation,
+    selectedRoom,
     displayCheckOut,
     setDates,
     setAdults,
     setChildren,
+    setSelectedRoomId,
   };
 }
