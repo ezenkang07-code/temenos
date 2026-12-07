@@ -1,0 +1,5 @@
+.promotion-page {
+  width: 100%;
+  min-height: calc(100vh - var(--header-height) - 379px);
+  background-color: var(--bg-color);
+}

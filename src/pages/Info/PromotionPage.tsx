@@ -1,13 +1,16 @@
-import { SubPageShell } from '../SubPage';
+import { AboutKvSection } from '../About/AboutKvSection';
 import type { SubMenuPageProps } from '../About/BrandStoryPage';
+import './PromotionPage.css';
 
-export function PromotionPage({ onBackHome }: SubMenuPageProps) {
+export function PromotionPage(_props: SubMenuPageProps) {
   return (
-    <SubPageShell
-      eyebrow="INFO · PROMOTION"
-      title="PROMOTION"
-      description="계절마다 준비되는 테메노스의 특별한 웰니스 프로그램과 프로모션을 안내합니다."
-      onBackHome={onBackHome}
-    />
+    <main className="promotion-page">
+      <AboutKvSection
+        title="PROMOTION"
+        imageSrc="/images/info-kv.jpg"
+        imageAlt="TEMENOS Promotion 키비주얼"
+        scrollShrink={false}
+      />
+    </main>
   );
 }
