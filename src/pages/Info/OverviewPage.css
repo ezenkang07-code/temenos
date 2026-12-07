@@ -1,0 +1,237 @@
+.overview-page {
+  width: 100%;
+  min-height: calc(100vh - var(--header-height) - 379px);
+  background-color: var(--bg-color);
+}
+
+.overview-experience {
+  width: 100%;
+  max-width: var(--layout-max-width);
+  margin: 80px auto 0;
+  padding: 0 var(--layout-side-margin) 120px;
+}
+
+.overview-experience__header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.overview-experience__title {
+  margin: 0;
+  font-family: var(--font-aboreto);
+  font-size: var(--h2-font-size);
+  font-weight: 400;
+  line-height: 1;
+  color: var(--main-font-color);
+}
+
+.overview-experience__desc {
+  margin: 20px 0 0;
+  font-family: var(--font-pretendard);
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--sub-font-color);
+  word-break: keep-all;
+}
+
+.overview-facilities__grid {
+  margin-top: 80px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 80px 30px;
+}
+
+.overview-facility {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  min-width: 0;
+}
+
+.overview-facility__media {
+  width: 100%;
+  aspect-ratio: 865 / 400;
+  background-color: #555555;
+  overflow: hidden;
+}
+
+.overview-facility__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.overview-facility__body {
+  margin-top: 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 24px;
+}
+
+.overview-facility__intro {
+  min-width: 0;
+  text-align: left;
+}
+
+.overview-facility__title {
+  margin: 0;
+  font-family: var(--font-aboreto);
+  font-size: 32px;
+  font-weight: 400;
+  line-height: 1;
+  color: var(--main-font-color);
+  text-align: left;
+}
+
+.overview-facility__desc {
+  margin: 20px 0 0;
+  font-family: var(--font-pretendard);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--sub-font2-color);
+  text-align: left;
+  word-break: keep-all;
+}
+
+.overview-facility__meta {
+  width: 268px;
+  flex-shrink: 0;
+  margin: 0;
+  padding: 15px 0;
+  border-top: 1px solid var(--sub-bg-color);
+  border-bottom: 1px solid var(--sub-bg-color);
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+.overview-facility__meta-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  font-family: var(--font-pretendard);
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.overview-facility__meta-label {
+  font-weight: 500;
+  color: var(--main-font-color);
+  white-space: nowrap;
+}
+
+.overview-facility__meta-value {
+  margin: 0;
+  font-weight: 400;
+  color: var(--main-font-color);
+  text-align: right;
+}
+
+@media (max-width: 1279px) {
+  .overview-facilities__grid {
+    gap: 64px 24px;
+  }
+
+  .overview-facility__body {
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .overview-facility__meta {
+    width: 100%;
+  }
+}
+
+@media (max-width: 1024px) {
+  .overview-experience {
+    margin-top: 64px;
+    padding-bottom: 96px;
+  }
+
+  .overview-experience__desc {
+    font-size: 18px;
+  }
+
+  .overview-facilities__grid {
+    margin-top: 64px;
+  }
+
+  .overview-facility__body {
+    margin-top: 32px;
+  }
+
+  .overview-facility__title {
+    font-size: 28px;
+  }
+}
+
+@media (max-width: 768px) {
+  .overview-experience {
+    margin-top: 56px;
+    padding-bottom: 80px;
+  }
+
+  .overview-facilities__grid {
+    margin-top: 48px;
+    grid-template-columns: 1fr;
+    gap: 56px;
+  }
+
+  .overview-facility__body {
+    margin-top: 28px;
+  }
+
+  .overview-facility__title {
+    font-size: 26px;
+  }
+
+  .overview-facility__meta {
+    gap: 22px;
+  }
+}
+
+@media (max-width: 640px) {
+  .overview-experience {
+    margin-top: 48px;
+    padding-bottom: 64px;
+  }
+
+  .overview-experience__desc {
+    font-size: 15px;
+  }
+
+  .overview-facilities__grid {
+    margin-top: 40px;
+  }
+
+  .overview-facility__body {
+    margin-top: 24px;
+  }
+
+  .overview-facility__title {
+    font-size: 24px;
+  }
+
+  .overview-facility__desc,
+  .overview-facility__meta-row {
+    font-size: 14px;
+  }
+
+  .overview-facility__meta {
+    gap: 18px;
+  }
+}
+
+@media (max-width: 480px) {
+  .overview-experience__desc {
+    font-size: 14px;
+  }
+}

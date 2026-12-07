@@ -122,18 +122,6 @@
   object-position: center;
 }
 
-.brand-values__card-img--hover {
-  position: absolute;
-  inset: 0;
-  opacity: 0;
-  transition: opacity 850ms ease-in-out;
-  will-change: opacity;
-}
-
-.brand-values__card--expanded .brand-values__card-img--hover {
-  opacity: 1;
-}
-
 .brand-values__card-scrim {
   position: absolute;
   inset: 0;
