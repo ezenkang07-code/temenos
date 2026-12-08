@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type MouseEvent } from 'react';
 import { ViewMoreButton } from '../commons';
 import './ServiceScrollShowcase.css';
 
@@ -13,6 +13,7 @@ export interface ServiceSectionItem {
 
 interface ServiceScrollShowcaseProps {
   items: readonly ServiceSectionItem[];
+  onNavigate?: (path: string) => void;
 }
 
 const SMALL_IMAGE_SCALE = 865 / 1163;
@@ -39,12 +40,25 @@ function easeSectionProgress(rawRatio: number, maxIndex: number): number {
   return base + smoother;
 }
 
-export function ServiceScrollShowcase({ items }: ServiceScrollShowcaseProps) {
+export function ServiceScrollShowcase({
+  items,
+  onNavigate,
+}: ServiceScrollShowcaseProps) {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const stickyRef = useRef<HTMLDivElement | null>(null);
   const textRefs = useRef<Array<HTMLDivElement | null>>([]);
   const cardRefs = useRef<Array<HTMLDivElement | null>>([]);
   const [activeIndex, setActiveIndex] = useState<number>(0);
+
+  const handleMoreClick = (
+    event: MouseEvent<HTMLAnchorElement | HTMLButtonElement>,
+    href: string,
+  ) => {
+    if (onNavigate && href.startsWith('/')) {
+      event.preventDefault();
+      onNavigate(href);
+    }
+  };
 
   useEffect(() => {
     const maxIndex = Math.max(0, items.length - 1);
@@ -184,6 +198,7 @@ export function ServiceScrollShowcase({ items }: ServiceScrollShowcaseProps) {
                   <ViewMoreButton
                     href={item.href}
                     className="service-showcase__more-btn"
+                    onClick={(e) => handleMoreClick(e, item.href)}
                   />
                 </div>
               ))}
@@ -234,6 +249,7 @@ export function ServiceScrollShowcase({ items }: ServiceScrollShowcaseProps) {
               <ViewMoreButton
                 href={item.href}
                 className="service-showcase__more-btn"
+                onClick={(e) => handleMoreClick(e, item.href)}
               />
             </div>
 
