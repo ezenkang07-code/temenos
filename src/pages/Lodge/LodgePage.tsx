@@ -200,7 +200,6 @@ export function LodgePage({ onNavigate }: SubMenuPageProps) {
         imageSrc="/images/lodge-kv.jpg"
         imageAlt="TEMENOS LODGE 키비주얼"
         scrollShrink={false}
-        animateIntro={false}
       />
 
       <section className="lodge-reserve" aria-label="객실 예약 검색">
