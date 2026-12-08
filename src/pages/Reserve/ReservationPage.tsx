@@ -825,7 +825,7 @@ export function ReservationPage({ onBackHome, onNavigate }: SubMenuPageProps) {
                                     width="13"
                                     height="13"
                                     rx="1"
-                                    fill="#20201D"
+                                    fill="var(--sub-font2-color)"
                                   />
                                   <path
                                     d="M3.2 6.6L5.5 8.9L9.8 4.2"

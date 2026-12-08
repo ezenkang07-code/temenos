@@ -160,6 +160,10 @@ export function PromotionPage(_props: SubMenuPageProps) {
       />
 
       <section className="promotion-section" aria-label="프로모션">
+        <p className="promotion-section__heading">
+          시즌별 다채롭게 준비한 테메노스의 프로모션을 만나보세요.
+        </p>
+
         <div
           className="promotion-tabs"
           role="tablist"

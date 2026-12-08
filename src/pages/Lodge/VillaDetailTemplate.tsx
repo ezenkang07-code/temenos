@@ -914,8 +914,10 @@ export function VillaDetailTemplate({
               <p className="forest-villa-options__heading">Option</p>
 
               <div className="forest-villa-options__categories">
-                {RESERVE_OPTION_CATEGORIES.map((category) => {
+                {RESERVE_OPTION_CATEGORIES.map((category, categoryIdx) => {
                   const isOpen = openOptionId === category.id;
+                  const hasNextCategory =
+                    categoryIdx < RESERVE_OPTION_CATEGORIES.length - 1;
                   return (
                     <div
                       key={category.id}
@@ -935,18 +937,26 @@ export function VillaDetailTemplate({
                           {category.heading}
                         </span>
                         <span
-                          className="forest-villa-options__toggle-icon"
+                          className={`forest-villa-options__toggle-icon ${
+                            isOpen
+                              ? 'forest-villa-options__toggle-icon--open'
+                              : ''
+                          }`}
                           aria-hidden="true"
                         >
                           <img
-                            src={
-                              isOpen
-                                ? '/icons/minus-btn.svg'
-                                : '/icons/plus-btn.svg'
-                            }
+                            src="/icons/plus-btn.svg"
                             alt=""
                             width={9}
-                            height={isOpen ? 1 : 9}
+                            height={9}
+                            className="forest-villa-options__icon-plus"
+                          />
+                          <img
+                            src="/icons/minus-btn.svg"
+                            alt=""
+                            width={9}
+                            height={1}
+                            className="forest-villa-options__icon-minus"
                           />
                         </span>
                       </button>
@@ -1027,6 +1037,12 @@ export function VillaDetailTemplate({
                               </div>
                             </div>
                           ))}
+                          {hasNextCategory && (
+                            <div
+                              className="forest-villa-options__divider"
+                              aria-hidden="true"
+                            />
+                          )}
                         </div>
                       )}
                     </div>

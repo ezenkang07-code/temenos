@@ -14,7 +14,19 @@
   align-items: center;
 }
 
+.promotion-section__heading {
+  margin: 0;
+  font-family: var(--font-pretendard);
+  font-size: 32px;
+  font-weight: 300;
+  line-height: 1.4;
+  color: var(--main-font-color);
+  text-align: center;
+  word-break: keep-all;
+}
+
 .promotion-tabs {
+  margin-top: 80px;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -248,7 +260,12 @@
     padding: 0 var(--layout-side-margin) 96px;
   }
 
+  .promotion-section__heading {
+    font-size: 28px;
+  }
+
   .promotion-tabs {
+    margin-top: 56px;
     gap: 20px;
   }
 
@@ -268,7 +285,12 @@
     padding-bottom: 80px;
   }
 
+  .promotion-section__heading {
+    font-size: 24px;
+  }
+
   .promotion-tabs {
+    margin-top: 44px;
     gap: 16px;
   }
 
@@ -292,7 +314,12 @@
     padding-bottom: 64px;
   }
 
+  .promotion-section__heading {
+    font-size: 20px;
+  }
+
   .promotion-tabs {
+    margin-top: 32px;
     gap: 12px;
   }
 

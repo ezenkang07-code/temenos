@@ -18,8 +18,7 @@
 }
 
 .commons-header--kv,
-.commons-header--kv .commons-header__dropdown-bg,
-.commons-header--kv .commons-header__mobile-drawer {
+.commons-header--kv .commons-header__dropdown-bg {
   background-color: var(--bg-color-50);
 }
 
@@ -182,6 +181,7 @@
   cursor: pointer;
 }
 
+.commons-header__mobile-backdrop,
 .commons-header__mobile-drawer {
   display: none;
 }
@@ -210,22 +210,80 @@
     display: inline-flex;
   }
 
+  .commons-header__mobile-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 49;
+    display: block;
+    background-color: rgba(32, 32, 29, 0.45);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition:
+      opacity 280ms ease,
+      visibility 280ms ease;
+  }
+
+  .commons-header__mobile-backdrop--open {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+  }
+
   .commons-header__mobile-drawer {
-    position: relative;
-    z-index: 30;
+    position: fixed;
+    top: 0;
+    right: 0;
+    z-index: 50;
+    width: min(360px, 84vw);
+    height: 100dvh;
+    overflow-y: auto;
+    overscroll-behavior: contain;
     display: flex;
     flex-direction: column;
     gap: 20px;
-    max-height: calc(100dvh - var(--header-height));
-    overflow-y: auto;
-    padding: 20px var(--layout-side-margin) 28px;
+    padding: 0 var(--layout-side-margin) 32px;
     background-color: var(--sub-bg-color);
-    border-top: 1px solid rgba(32, 32, 29, 0.14);
-    backdrop-filter: blur(8px);
+    box-shadow: -12px 0 32px rgba(32, 32, 29, 0.16);
+    transform: translateX(100%);
+    visibility: hidden;
+    pointer-events: none;
+    transition:
+      transform 320ms cubic-bezier(0.22, 1, 0.36, 1),
+      visibility 320ms ease;
   }
 
-  .commons-header--kv .commons-header__mobile-drawer {
-    background-color: rgba(244, 244, 244, 0.85);
+  .commons-header__mobile-drawer--kv {
+    background-color: rgba(244, 244, 244, 0.94);
+    backdrop-filter: blur(12px);
+  }
+
+  .commons-header__mobile-drawer--open {
+    transform: translateX(0);
+    visibility: visible;
+    pointer-events: auto;
+  }
+
+  .commons-header__mobile-head {
+    height: var(--header-height);
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    border-bottom: 1px solid rgba(32, 32, 29, 0.12);
+  }
+
+  .commons-header__mobile-close {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border: none;
+    background: transparent;
+    color: var(--main-font-color);
+    cursor: pointer;
   }
 
   .commons-header__mobile-nav {

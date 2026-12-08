@@ -23,9 +23,9 @@ const INTRO_MAIN_IMAGE = '/images/main-center-img.jpg';
 const KV_EYEBROW_ITEMS = [
   { label: 'LODGE', href: '/lodge' },
   { label: '|', href: null },
-  { label: 'SHALA', href: '/shala' },
+  { label: 'SHALA', href: '/service/shala' },
   { label: '|', href: null },
-  { label: 'CELLAR', href: '/cellar' },
+  { label: 'CELLAR', href: '/service/cellar' },
 ] as const;
 const KV_TITLE_LINES = ['TEMENOS', 'HOUSE'] as const;
 
