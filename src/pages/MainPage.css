@@ -948,7 +948,7 @@
 .main-experience__card-more {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
   margin-top: 20px;
   font-family: var(--font-pretendard);
   font-size: 14px;
@@ -958,8 +958,23 @@
   transition: opacity 180ms ease;
 }
 
+.main-experience__card-more-icon {
+  display: inline-block;
+  width: 12px;
+  height: 10px;
+  flex-shrink: 0;
+  background-color: currentColor;
+  -webkit-mask: url('/icons/btn-arrow.svg') center / contain no-repeat;
+  mask: url('/icons/btn-arrow.svg') center / contain no-repeat;
+  transition: transform 180ms ease;
+}
+
 .main-experience__card-more:hover {
   opacity: 0.78;
+}
+
+.main-experience__card-more:hover .main-experience__card-more-icon {
+  transform: translateX(3px);
 }
 
 .main-experience__card:focus-within .main-experience__card-hover-gradient,

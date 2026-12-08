@@ -943,7 +943,11 @@ export function MainPage({ onNavigate }: MainPageProps) {
                         }
                       }}
                     >
-                      view more →
+                      <span>view more</span>
+                      <span
+                        className="main-experience__card-more-icon"
+                        aria-hidden="true"
+                      />
                     </a>
                   </div>
                 </div>

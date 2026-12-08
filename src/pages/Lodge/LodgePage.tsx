@@ -418,9 +418,7 @@ export function LodgePage({ onNavigate }: SubMenuPageProps) {
                     }}
                   >
                     <span>View more</span>
-                    <span className="lodge-room__arrow" aria-hidden="true">
-                      →
-                    </span>
+                    <span className="lodge-room__arrow" aria-hidden="true" />
                   </button>
                 </div>
               </div>
