@@ -1,115 +1,14 @@
-import { Fragment, useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { PolicyModal, type PolicyModalType } from '../../commons';
 import { addDaysToIso } from '../../components/ScheduleDatePicker';
 import type { SubMenuPageProps } from '../About';
 import {
+  RESERVE_OPTION_CATEGORIES,
   formatDotDateWithDay,
   getNightCount,
   useLodgeReservation,
 } from '../Lodge/lodgeReservationStore';
 import './ReservationPage.css';
-
-interface ReserveOptionVariant {
-  id: string;
-  label?: string;
-  price: number;
-  maxQty?: number;
-}
-
-interface ReserveOptionItem {
-  id: string;
-  title: string;
-  subtitle: string;
-  variants: readonly ReserveOptionVariant[];
-}
-
-interface ReserveOptionCategory {
-  id: string;
-  heading: string;
-  items: readonly ReserveOptionItem[];
-}
-
-const RESERVE_OPTION_CATEGORIES: readonly ReserveOptionCategory[] = [
-  {
-    id: 'dining',
-    heading: 'DINING',
-    items: [
-      {
-        id: 'adult-breakfast',
-        title: '성인 조식 추가',
-        subtitle: '성인 1인 기준 / 뷔페 이용',
-        variants: [{ id: 'adult-breakfast', price: 16000 }],
-      },
-      {
-        id: 'child-breakfast',
-        title: '어린이 조식 추가',
-        subtitle: '초등생 이하',
-        variants: [{ id: 'child-breakfast', price: 6000 }],
-      },
-      {
-        id: 'room-service',
-        title: '룸서비스 세트',
-        subtitle: '객실에서 즐기는 프라이빗 다이닝',
-        variants: [{ id: 'room-service', price: 60000, maxQty: 1 }],
-      },
-    ],
-  },
-  {
-    id: 'wellness',
-    heading: 'WELLNESS',
-    items: [
-      {
-        id: 'premium-spa',
-        title: '프리미엄 스파',
-        subtitle: '60분 / 90분 시간 선택',
-        variants: [
-          { id: 'spa-60', label: '60분', price: 27000, maxQty: 1 },
-          { id: 'spa-90', label: '90분', price: 37000, maxQty: 1 },
-        ],
-      },
-      {
-        id: 'yoga-program',
-        title: '요가 프로그램',
-        subtitle: '1시간 10분 Class',
-        variants: [{ id: 'yoga-program', price: 20000, maxQty: 1 }],
-      },
-    ],
-  },
-  {
-    id: 'special',
-    heading: 'SPECIAL',
-    items: [
-      {
-        id: 'anniversary-setting',
-        title: '기념일 세팅',
-        subtitle: '케이크 및 객실 데코레이션',
-        variants: [{ id: 'anniversary-setting', price: 60000, maxQty: 1 }],
-      },
-    ],
-  },
-  {
-    id: 'service',
-    heading: 'SERVICE',
-    items: [
-      {
-        id: 'valet-parking',
-        title: '발렛 파킹',
-        subtitle: '1박 기준',
-        variants: [{ id: 'valet-parking', price: 60000, maxQty: 1 }],
-      },
-      {
-        id: 'late-checkout',
-        title: '레이트 체크아웃',
-        subtitle: '최대 14:00까지 연장 가능',
-        variants: [{ id: 'late-checkout', price: 60000, maxQty: 1 }],
-      },
-    ],
-  },
-];
-
-function formatOptionPrice(amount: number): string {
-  return `+ ${amount.toLocaleString('ko-KR')} KRW`;
-}
 
 function formatReserveWon(amount: number): string {
   return `₩${amount.toLocaleString('ko-KR')}`;
@@ -131,21 +30,28 @@ type ReservationErrorField =
 type ReservationErrors = Partial<Record<ReservationErrorField, string>>;
 
 const RESERVE_NOTICES: readonly string[] = [
+  '체크인 시 예약자 본인 확인을 위한 신분증 지참이 필요합니다.',
+  '전 객실 및 단지 내 금연이며, 실내 흡연 및 개인 화기 사용 시 특수 클리닝 비용이 부과됩니다.',
+  '원시림 생태계 보존과 온전한 정적 유지를 위해 반려동물 동반 입실은 사전 문의 후 가능합니다.',
+  '객실별 기준 인원 초과 시 쾌적한 휴식과 안전을 위해 입실이 제한될 수 있습니다.',
+  '웰니스 프로그램 및 다이닝 추가 요청은 체크인 전 사전 문의 시에만 반영 가능합니다.',
   '모든 웰니스 프로그램 및 프라이빗 다이닝 옵션은 사전 예약 및 결제 완료 후 이용 가능합니다.',
   '선택하신 독채 빌라 타입 및 투숙 일정에 따라 제공되는 시즌 프로그램과 포함 혜택이 상이할 수 있습니다.',
   '원시림 보호와 화재 예방을 위해 전 객실 및 단지 내 모든 구역에서 개인 화기 사용과 흡연을 엄격히 금합니다.',
-  '모든 투숙객의 온전한 정적과 생태계 보존을 위해 반려동물 동반 입실은 사전 문의 후 가능합니다.',
   '객실 내 원목 가구, 도자기 다기 등 비치된 기물의 파손 및 분실 시 별도의 복구 또는 배상 비용이 청구될 수 있습니다.',
   '예약 및 추가 옵션의 취소·변경은 체크인 7일 전까지 가능하며, 이후에는 위약금 또는 수수료가 발생할 수 있습니다.',
 ];
 
 export function ReservationPage({ onBackHome, onNavigate }: SubMenuPageProps) {
-  const { checkInDate, displayCheckOut, adults, children, selectedRoom } =
-    useLodgeReservation();
-  const [step, setStep] = useState<1 | 2 | 3>(1);
-  const [optionQuantities, setOptionQuantities] = useState<
-    Record<string, number>
-  >({});
+  const {
+    checkInDate,
+    displayCheckOut,
+    adults,
+    children,
+    selectedRoom,
+    optionQuantities,
+  } = useLodgeReservation();
+  const [isComplete, setIsComplete] = useState(false);
   const [specialRequest, setSpecialRequest] = useState('');
   const [lastName, setLastName] = useState('');
   const [firstName, setFirstName] = useState('');
@@ -241,7 +147,7 @@ export function ReservationPage({ onBackHome, onNavigate }: SubMenuPageProps) {
     syncHeight();
     window.addEventListener('resize', syncHeight);
     return () => window.removeEventListener('resize', syncHeight);
-  }, [specialRequest, step]);
+  }, [specialRequest, isComplete]);
 
   useEffect(() => {
     if (!isConfirmModalOpen) return;
@@ -264,14 +170,6 @@ export function ReservationPage({ onBackHome, onNavigate }: SubMenuPageProps) {
   };
 
   const handleSummaryReserveClick = () => {
-    if (step === 1) {
-      setReservationNotice(null);
-      setFormErrors({});
-      setStep(2);
-      window.scrollTo({ top: 0, behavior: 'auto' });
-      return;
-    }
-
     const nextErrors: ReservationErrors = {};
 
     if (!lastName.trim() || !firstName.trim()) {
@@ -371,32 +269,16 @@ export function ReservationPage({ onBackHome, onNavigate }: SubMenuPageProps) {
     setIsConfirmModalOpen(true);
   };
 
-  const handleAdjustOption = (
-    variantId: string,
-    delta: number,
-    maxQty?: number,
-  ) => {
-    setOptionQuantities((prev) => {
-      const current = prev[variantId] ?? 0;
-      const nextRaw = current + delta;
-      const clamped =
-        maxQty !== undefined
-          ? Math.max(0, Math.min(maxQty, nextRaw))
-          : Math.max(0, nextRaw);
-      return { ...prev, [variantId]: clamped };
-    });
-  };
-
   return (
     <main className="reserve-page">
       <div
         className={`reserve-page__inner ${
-          step === 3 ? 'reserve-page__inner--complete' : ''
+          isComplete ? 'reserve-page__inner--complete' : ''
         }`}
       >
         <h1 className="reserve-page__title">RESERVATION</h1>
 
-        {step === 3 ? (
+        {isComplete ? (
           <>
             <div className="reserve-complete__divider" aria-hidden="true" />
             <section className="reserve-complete" aria-label="예약 완료 안내">
@@ -458,150 +340,11 @@ export function ReservationPage({ onBackHome, onNavigate }: SubMenuPageProps) {
 
               <div className="reserve-card__divider" aria-hidden="true" />
 
-              {step === 1 ? (
-                <>
-                  <div className="reserve-card__section">
-                    <h2 className="reserve-card__heading">옵션 선택</h2>
-                    <p className="reserve-card__option-desc">
-                      숙박 시 제공되는 옵션을 선택해주세요.
-                    </p>
-
-                    <div className="reserve-options">
-                      {RESERVE_OPTION_CATEGORIES.map(
-                        (category, categoryIdx) => (
-                          <Fragment key={category.id}>
-                            {categoryIdx > 0 && (
-                              <div
-                                className="reserve-options__divider"
-                                aria-hidden="true"
-                              />
-                            )}
-
-                            <div className="reserve-options__category">
-                              <h3 className="reserve-options__category-title">
-                                {category.heading}
-                              </h3>
-
-                              <div className="reserve-options__list">
-                                {category.items.map((item) => (
-                                  <div
-                                    key={item.id}
-                                    className="reserve-option__row"
-                                  >
-                                    <div className="reserve-option__left">
-                                      <span className="reserve-option__title">
-                                        {item.title}
-                                      </span>
-                                      <span className="reserve-option__sub">
-                                        {item.subtitle}
-                                      </span>
-                                    </div>
-
-                                    <div className="reserve-option__variants">
-                                      {item.variants.map((variant) => {
-                                        const qty =
-                                          optionQuantities[variant.id] ?? 0;
-                                        const isMaxed =
-                                          variant.maxQty !== undefined &&
-                                          qty >= variant.maxQty;
-
-                                        return (
-                                          <div
-                                            key={variant.id}
-                                            className="reserve-option__variant"
-                                          >
-                                            {variant.label ? (
-                                              <span className="reserve-option__variant-label">
-                                                {variant.label}
-                                              </span>
-                                            ) : null}
-
-                                            <span className="reserve-option__price">
-                                              {formatOptionPrice(variant.price)}
-                                            </span>
-
-                                            <div className="reserve-option__stepper">
-                                              <button
-                                                type="button"
-                                                className="reserve-option__stepper-btn"
-                                                disabled={qty <= 0}
-                                                aria-label={`${item.title}${variant.label ? ` ${variant.label}` : ''} 수량 감소`}
-                                                onClick={() =>
-                                                  handleAdjustOption(
-                                                    variant.id,
-                                                    -1,
-                                                    variant.maxQty,
-                                                  )
-                                                }
-                                              >
-                                                -
-                                              </button>
-                                              <span className="reserve-option__stepper-qty">
-                                                {qty}
-                                              </span>
-                                              <button
-                                                type="button"
-                                                className="reserve-option__stepper-btn"
-                                                disabled={isMaxed}
-                                                aria-label={`${item.title}${variant.label ? ` ${variant.label}` : ''} 수량 증가`}
-                                                onClick={() =>
-                                                  handleAdjustOption(
-                                                    variant.id,
-                                                    1,
-                                                    variant.maxQty,
-                                                  )
-                                                }
-                                              >
-                                                +
-                                              </button>
-                                            </div>
-                                          </div>
-                                        );
-                                      })}
-                                    </div>
-                                  </div>
-                                ))}
-                              </div>
-                            </div>
-                          </Fragment>
-                        ),
-                      )}
-                    </div>
-                  </div>
-
-                  <div className="reserve-card__divider" aria-hidden="true" />
-
-                  <div className="reserve-card__section">
-                    <div className="reserve-card__request-head">
-                      <label
-                        htmlFor="reserve-request-input"
-                        className="reserve-card__heading"
-                      >
-                        요청 사항
-                      </label>
-                      <span className="reserve-card__request-note">
-                        *요청 사항은 별도 요금이 부과될 수 있습니다.
-                      </span>
-                    </div>
-
-                    <textarea
-                      ref={textareaRef}
-                      id="reserve-request-input"
-                      className="reserve-card__textarea"
-                      placeholder="요청사항을 입력해주세요."
-                      rows={1}
-                      value={specialRequest}
-                      onChange={(e) => setSpecialRequest(e.target.value)}
-                    />
-                  </div>
-                </>
-              ) : (
-                <>
-                  <div
-                    ref={bookerSectionRef}
-                    className="reserve-card__section reserve-card__section--anchor"
-                  >
-                    <h2 className="reserve-card__heading">예약자 정보</h2>
+              <div
+                ref={bookerSectionRef}
+                className="reserve-card__section reserve-card__section--anchor"
+              >
+                <h2 className="reserve-card__heading">예약자 정보</h2>
 
                     <div className="reserve-form">
                       <div className="reserve-form__row">
@@ -976,6 +719,32 @@ export function ReservationPage({ onBackHome, onNavigate }: SubMenuPageProps) {
 
                   <div className="reserve-card__divider" aria-hidden="true" />
 
+                  <div className="reserve-card__section">
+                    <div className="reserve-card__request-head">
+                      <label
+                        htmlFor="reserve-request-input"
+                        className="reserve-card__heading"
+                      >
+                        요청 사항
+                      </label>
+                      <span className="reserve-card__request-note">
+                        *요청 사항은 별도 요금이 부과될 수 있습니다.
+                      </span>
+                    </div>
+
+                    <textarea
+                      ref={textareaRef}
+                      id="reserve-request-input"
+                      className="reserve-card__textarea"
+                      placeholder="요청사항을 입력해주세요."
+                      rows={1}
+                      value={specialRequest}
+                      onChange={(e) => setSpecialRequest(e.target.value)}
+                    />
+                  </div>
+
+                  <div className="reserve-card__divider" aria-hidden="true" />
+
                   <div
                     ref={consentSectionRef}
                     className="reserve-card__section reserve-card__section--anchor"
@@ -1098,8 +867,6 @@ export function ReservationPage({ onBackHome, onNavigate }: SubMenuPageProps) {
                       </p>
                     )}
                   </div>
-                </>
-              )}
             </section>
           </div>
 
@@ -1243,7 +1010,7 @@ export function ReservationPage({ onBackHome, onNavigate }: SubMenuPageProps) {
                 onClick={() => {
                   setIsConfirmModalOpen(false);
                   setReservationNotice(null);
-                  setStep(3);
+                  setIsComplete(true);
                   window.scrollTo({ top: 0, behavior: 'auto' });
                 }}
               >
