@@ -25,6 +25,7 @@ const OVERVIEW_FACILITIES: readonly OverviewFacilityItem[] = [
   {
     id: 'swimming-pool',
     title: 'Swimming Pool',
+    imageSrc: '/images/overview-pool.jpg',
     imageAlt: 'Swimming Pool',
     descriptionLines: [
       '사계절 내내 여유롭게 즐길 수 있는',
@@ -40,6 +41,7 @@ const OVERVIEW_FACILITIES: readonly OverviewFacilityItem[] = [
   {
     id: 'fitness',
     title: 'Fitness',
+    imageSrc: '/images/overview-fitness.jpg',
     imageAlt: 'Fitness',
     descriptionLines: [
       '자연을 바라보며 건강한 에너지를',
@@ -55,6 +57,7 @@ const OVERVIEW_FACILITIES: readonly OverviewFacilityItem[] = [
   {
     id: 'premium-spa',
     title: 'Premium Spa',
+    imageSrc: '/images/overview-spa.jpg',
     imageAlt: 'Premium Spa',
     descriptionLines: [
       '지친 몸과 마음에 깊은 휴식을 선사하는',
@@ -70,6 +73,7 @@ const OVERVIEW_FACILITIES: readonly OverviewFacilityItem[] = [
   {
     id: 'forest-trail',
     title: 'Forest Trail',
+    imageSrc: '/images/overview-trail.jpg',
     imageAlt: 'Forest Trail',
     descriptionLines: [
       '울창한 숲속을 거닐며 온전한 쉼을 누리는',
