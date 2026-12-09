@@ -219,6 +219,10 @@
   word-break: keep-all;
 }
 
+.promotion-card__desc--mobile {
+  display: none;
+}
+
 .promotion-card__period {
   margin: 40px 0 0;
   font-family: var(--font-pretendard);
@@ -345,5 +349,24 @@
   .promotion-grid {
     grid-template-columns: 1fr;
     gap: 48px;
+  }
+
+  .promotion-card__title {
+    font-size: 18px;
+  }
+
+  .promotion-card__desc {
+    width: 100%;
+    align-self: stretch;
+    font-size: 14px;
+    word-break: keep-all;
+  }
+
+  .promotion-card__desc--desktop {
+    display: none;
+  }
+
+  .promotion-card__desc--mobile {
+    display: block;
   }
 }

@@ -509,18 +509,18 @@
   }
 
   .notice-list__num {
-    font-size: 14px;
+    display: none;
   }
 
   .notice-list__title {
-    flex: 1 1 calc(100% - 36px);
+    flex: 1 1 100%;
     margin-left: 0;
     font-size: 15px;
   }
 
   .notice-list__date {
     width: 100%;
-    margin-left: 30px;
+    margin-left: 0;
     font-size: 13px;
   }
 

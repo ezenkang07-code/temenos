@@ -24,6 +24,7 @@ interface PromotionItem {
   tag: string;
   title: string;
   descriptionLines: readonly string[];
+  mobileDescriptionLines?: readonly string[];
   period: string;
 }
 
@@ -39,6 +40,10 @@ const PROMOTIONS: readonly PromotionItem[] = [
       '생일이나 기념일이 포함된 달에 방문하시는 투숙객께 무료 레이트',
       '체크아웃과 수제 디저트 플레이트를 제공합니다.',
     ],
+    mobileDescriptionLines: [
+      '생일이나 기념일이 포함된 달에 방문하시는 투숙객께 무료',
+      '레이트 체크아웃과 수제 디저트 플레이트를 제공합니다.',
+    ],
     period: '2026.12.03 - 상시운영',
   },
   {
@@ -51,6 +56,10 @@ const PROMOTIONS: readonly PromotionItem[] = [
     descriptionLines: [
       '체크인 기준 30일 전 미리 휴식을 계획하시는',
       '분들을 위해 전 객실 요금 15% 할인 혜택을 제공합니다.',
+    ],
+    mobileDescriptionLines: [
+      '체크인 기준 30일 전 미리 휴식을 계획하시는 분들을',
+      '위해 전 객실 요금 15% 할인 혜택을 제공합니다.',
     ],
     period: '2026.12.03 - 2027.04.30',
   },
@@ -65,6 +74,10 @@ const PROMOTIONS: readonly PromotionItem[] = [
       '공식 홈페이지를 통해 직접 예약하신 모든 투숙객께 객실 내',
       '미니바 무료 이용 및 웰컴 와인 1병을 선물합니다.',
     ],
+    mobileDescriptionLines: [
+      '공식 홈페이지를 통해 직접 예약하신 모든 투숙객께',
+      '객실 내 미니바 무료 이용 및 웰컴 와인 1병을 선물합니다.',
+    ],
     period: '2026.01.01 - 2026.12.01',
   },
   {
@@ -77,6 +90,10 @@ const PROMOTIONS: readonly PromotionItem[] = [
     descriptionLines: [
       '테메노스 공식 카카오톡 채널을 추가하시면 객실 예약 시',
       '바로 적용 가능한 3만 원 할인 쿠폰 코드를 발급해 드립니다.',
+    ],
+    mobileDescriptionLines: [
+      '테메노스 공식 카카오톡 채널을 추가하시면 객실 예약 시',
+      '바로 적용 가능한 3만원 할인 쿠폰 코드를 발급해드립니다.',
     ],
     period: '2026.12.03 - 2026.12.31',
   },
@@ -91,6 +108,11 @@ const PROMOTIONS: readonly PromotionItem[] = [
       '크리스마스의 설렘을 담아 테메노스가 특별한 홀리데이 케이크를',
       '선보입니다. 소중한 사람과 함께 달콤한 순간을 나눠보세요.',
     ],
+    mobileDescriptionLines: [
+      '크리스마스의 설렘을 담아 테메노스가 특별한 홀리데이',
+      '케이크를 선보입니다. 소중한 사람과 함께 달콤한 순간을',
+      '나눠보세요.',
+    ],
     period: '2026.12.03 - 2026.12.26',
   },
   {
@@ -102,6 +124,10 @@ const PROMOTIONS: readonly PromotionItem[] = [
     title: '주중 재방문 프로모션',
     descriptionLines: [
       '재방문 횟수에 따라 레이트 체크아웃부터 객실 업그레이드까지,',
+      '방문할 때마다 더 풍성해지는 혜택을 누려보세요.',
+    ],
+    mobileDescriptionLines: [
+      '재방문 횟수에 따라 레이트 체크아웃부터, 객실 업그레이드까지,',
       '방문할 때마다 더 풍성해지는 혜택을 누려보세요.',
     ],
     period: '2026.12.03 - 2027.12.03',
@@ -127,6 +153,10 @@ const PROMOTIONS: readonly PromotionItem[] = [
     tag: '#EVENT',
     title: '첫 투숙 웰컴 기프트 & 10% 쿠폰',
     descriptionLines: [
+      '첫 투숙 시 사용 가능한 10% 할인 쿠폰과 자연 유래 어메니티',
+      '키트를 제공해 편안한 첫 만남을 준비합니다.',
+    ],
+    mobileDescriptionLines: [
       '첫 투숙 시 사용 가능한 10% 할인 쿠폰과 자연 유래 어메니티',
       '키트를 제공해 편안한 첫 만남을 준비합니다.',
     ],
@@ -219,6 +249,7 @@ export function PromotionPage(_props: SubMenuPageProps) {
           <div className="promotion-grid">
             {visiblePromotions.map((promo) => {
               const isEnded = promo.status === 'ended';
+              const mobileDescriptionLines = promo.mobileDescriptionLines;
               return (
                 <article
                   key={promo.id}
@@ -242,7 +273,13 @@ export function PromotionPage(_props: SubMenuPageProps) {
                   </div>
                   <p className="promotion-card__tag">{promo.tag}</p>
                   <h2 className="promotion-card__title">{promo.title}</h2>
-                  <p className="promotion-card__desc">
+                  <p
+                    className={`promotion-card__desc ${
+                      mobileDescriptionLines
+                        ? 'promotion-card__desc--desktop'
+                        : ''
+                    }`}
+                  >
                     {promo.descriptionLines.map((line, index) => (
                       <Fragment key={`${promo.id}-desc-${index}`}>
                         {line}
@@ -250,6 +287,18 @@ export function PromotionPage(_props: SubMenuPageProps) {
                       </Fragment>
                     ))}
                   </p>
+                  {mobileDescriptionLines && (
+                    <p className="promotion-card__desc promotion-card__desc--mobile">
+                      {mobileDescriptionLines.map((line, index) => (
+                        <Fragment key={`${promo.id}-mobile-desc-${index}`}>
+                          {line}
+                          {index < mobileDescriptionLines.length - 1 && (
+                            <br />
+                          )}
+                        </Fragment>
+                      ))}
+                    </p>
+                  )}
                   <p className="promotion-card__period">{promo.period}</p>
                 </article>
               );
