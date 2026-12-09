@@ -897,7 +897,12 @@ export function ReservationPage({ onBackHome, onNavigate }: SubMenuPageProps) {
                 </button>
               </div>
 
-              <p className="reserve-summary__meta">{selectedRoom.meta}</p>
+              <div className="reserve-summary__meta-row">
+                <p className="reserve-summary__meta">{selectedRoom.meta}</p>
+                <span className="reserve-summary__room-price">
+                  {formatReserveWon(roomFeeTotal)}
+                </span>
+              </div>
 
               <p className="reserve-summary__details">
                 {selectedRoom.details.map((token, idx) => (
@@ -921,16 +926,30 @@ export function ReservationPage({ onBackHome, onNavigate }: SubMenuPageProps) {
                         key={option.id}
                         className="reserve-summary__options-item"
                       >
-                        <span className="reserve-summary__options-name">
-                          {option.displayName}
+                        <span className="reserve-summary__options-left">
+                          <span className="reserve-summary__options-name">
+                            {option.displayName}
+                          </span>
+                          <span className="reserve-summary__options-qty">
+                            x{option.qty}
+                          </span>
                         </span>
-                        <span className="reserve-summary__options-qty">
-                          x {option.qty}
+                        <span className="reserve-summary__options-price">
+                          {formatReserveWon(option.price * option.qty)}
                         </span>
                       </li>
                     ))}
                   </ul>
                 )}
+              </div>
+
+              <div className="reserve-summary__divider" aria-hidden="true" />
+
+              <div className="reserve-summary__total-row">
+                <span className="reserve-summary__total-label">총액</span>
+                <span className="reserve-summary__total-price">
+                  {formatReserveWon(totalPaymentAmount)}
+                </span>
               </div>
 
               <button
