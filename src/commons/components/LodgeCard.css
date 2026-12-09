@@ -109,6 +109,18 @@
   background-color: var(--sub-font-color);
 }
 
+@media (max-width: 1024px) {
+  .commons-lodge-card {
+    min-height: 0;
+  }
+
+  .commons-lodge-card__body {
+    flex-grow: 1;
+    min-height: 0;
+    padding-bottom: 20px;
+  }
+}
+
 @media (max-width: 480px) {
   .commons-lodge-card {
     min-height: auto;

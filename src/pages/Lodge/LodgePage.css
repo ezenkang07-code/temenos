@@ -428,6 +428,12 @@
   transform: translateX(3px);
 }
 
+@media (min-width: 961px) and (max-width: 1440px) {
+  .lodge-room__media {
+    flex-basis: 60%;
+  }
+}
+
 @media (max-width: 1180px) {
   .lodge-reserve__box {
     padding: 32px;

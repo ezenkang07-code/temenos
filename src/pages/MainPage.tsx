@@ -29,7 +29,15 @@ const KV_EYEBROW_ITEMS = [
 ] as const;
 const KV_TITLE_LINES = ['TEMENOS', 'HOUSE'] as const;
 
-const INTRO_TITLE_LINES = [
+const INTRO_TITLE_LINES_DESKTOP = [
+  'NOTHING',
+  'MORE',
+  'THAN THE',
+  'WHISPERING',
+  'GREEN',
+] as const;
+
+const INTRO_TITLE_LINES_MOBILE = [
   'Nothing More',
   'Than the',
   'Whispering Green.',
@@ -797,12 +805,25 @@ export function MainPage({ onNavigate }: MainPageProps) {
               className="main-intro__title"
               aria-label="Nothing More Than the Whispering Green."
             >
-              {renderSplitLines(
-                INTRO_TITLE_LINES,
-                'main-intro__title-mask',
-                'main-intro__title-line',
-                'main-intro__title-char',
-              )}
+              <span className="main-intro__title-variant main-intro__title-variant--desktop">
+                {renderSplitLines(
+                  INTRO_TITLE_LINES_DESKTOP,
+                  'main-intro__title-mask',
+                  'main-intro__title-line',
+                  'main-intro__title-char',
+                )}
+              </span>
+              <span
+                className="main-intro__title-variant main-intro__title-variant--mobile"
+                aria-hidden="true"
+              >
+                {renderSplitLines(
+                  INTRO_TITLE_LINES_MOBILE,
+                  'main-intro__title-mask',
+                  'main-intro__title-line',
+                  'main-intro__title-char',
+                )}
+              </span>
             </h1>
           </div>
 
@@ -890,13 +911,27 @@ export function MainPage({ onNavigate }: MainPageProps) {
         <div className="main-lodges__header">
           <h2 className="main-lodges__title aboreto-regular">THE LODGES</h2>
           <p className="main-lodges__desc">
-            <span>서로 다른 자연의 풍경을 품은 세 가지 형태의 프라이빗</span>
+            <span className="main-lodges__desc-desktop">
+              서로 다른 자연의 풍경을 품은 세 가지 형태의 프라이빗 독채입니다.
+            </span>
+            <br className="main-lodges__desktop-break" />
+            <span className="main-lodges__desc-desktop">
+              계절의 변화를 온몸으로 마주하며 누구의 방해도 받지 않는 고요한
+              휴식을 누리고 싶은 공간을 선택해보세요.
+            </span>
+            <span className="main-lodges__desc-mobile">
+              서로 다른 자연의 풍경을 품은 세 가지 형태의 프라이빗
+            </span>
             {' '}
             <br className="main-lodges__mobile-break" />
-            <span>독채입니다. 계절의 변화를 온몸으로 마주하며 누구의 방해도</span>
+            <span className="main-lodges__desc-mobile">
+              독채입니다. 계절의 변화를 온몸으로 마주하며 누구의 방해도
+            </span>
             {' '}
             <br className="main-lodges__mobile-break" />
-            <span>받지 않는 고요한 휴식을 누리고 싶은 공간을 선택해보세요.</span>
+            <span className="main-lodges__desc-mobile">
+              받지 않는 고요한 휴식을 누리고 싶은 공간을 선택해보세요.
+            </span>
           </p>
         </div>
 
