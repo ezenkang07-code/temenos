@@ -567,11 +567,17 @@ export function MainPage({ onNavigate }: MainPageProps) {
   return (
     <main>
       <section id="kv" className="main-kv" ref={kvRef} aria-label="메인 키비주얼">
-        <img
-          src="/images/main-kv-img.jpg"
-          alt="TEMENOS 메인 키비주얼"
+        <video
           className="main-kv__img"
-        />
+          autoPlay
+          muted
+          loop
+          playsInline
+          poster="/images/main-kv-img.jpg"
+          aria-hidden="true"
+        >
+          <source src="/images/kv-video.mp4" type="video/mp4" />
+        </video>
 
         <div className="main-kv__overlay">
           <div className="main-kv__center">
