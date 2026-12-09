@@ -11,6 +11,7 @@ const STONE_VILLA_CONFIG: VillaDetailPageConfig = {
   sliderAriaLabel: 'Stone Villa 객실 이미지 슬라이드',
   introTitle: '스톤 빌라, 영혼을 깨우는 럭셔리 웰니스 성소',
   slides: createVillaSlides('Stone Villa'),
+  roomImageArrowColors: ['bg-color', 'bg-color', 'bg-color'],
   rooms: [
     {
       id: 'stone-villa-suite-estate',

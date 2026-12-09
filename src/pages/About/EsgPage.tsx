@@ -328,6 +328,9 @@ export function EsgPage(_props: SubMenuPageProps) {
       mm.add(
         '(prefers-reduced-motion: no-preference)',
         () => {
+          const isMobileViewport = window.matchMedia(
+            '(max-width: 640px)',
+          ).matches;
           const valueEls = Array.from(
             metricsEl.querySelectorAll<HTMLElement>('.esg-metrics__value'),
           );
@@ -342,7 +345,7 @@ export function EsgPage(_props: SubMenuPageProps) {
           const tl = gsap.timeline({
             scrollTrigger: {
               trigger: metricsEl,
-              start: 'top 85%',
+              start: isMobileViewport ? 'top 90%' : 'top 85%',
               once: true,
             },
           });
@@ -376,7 +379,7 @@ export function EsgPage(_props: SubMenuPageProps) {
               proxy,
               {
                 val: item.targetValue,
-                duration: 2.2,
+                duration: isMobileViewport ? 1.8 : 2.2,
                 ease: 'power2.out',
                 onUpdate: () => {
                   el.textContent = `${Math.round(proxy.val)}${suffix}`;
@@ -425,6 +428,7 @@ export function EsgPage(_props: SubMenuPageProps) {
         <p className="esg-sustainability__desc">
           테메노스는 자연을 소비의 대상으로 바라보지 않습니다. 원시림의 지형을
           그대로 보존한 건축부터 지역 농가와의 깊은 연대까지,
+          {' '}
           <br />
           우리가 머무는 대지가 온전한 생명력을 이어갈 수 있도록 지속 가능한 쉼의
           기준을 제안합니다.

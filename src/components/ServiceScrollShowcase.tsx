@@ -246,18 +246,20 @@ export function ServiceScrollShowcase({
                   </span>
                 ))}
               </p>
-              <ViewMoreButton
-                href={item.href}
-                className="service-showcase__more-btn"
-                onClick={(e) => handleMoreClick(e, item.href)}
-              />
             </div>
 
-            <div className="service-showcase__mobile-media">
-              <img
-                src={item.imageSrc}
-                alt={item.imageAlt}
-                className="service-showcase__img"
+            <div className="service-showcase__mobile-visual">
+              <div className="service-showcase__mobile-media">
+                <img
+                  src={item.imageSrc}
+                  alt={item.imageAlt}
+                  className="service-showcase__img"
+                />
+              </div>
+              <ViewMoreButton
+                href={item.href}
+                className="service-showcase__mobile-more-btn"
+                onClick={(e) => handleMoreClick(e, item.href)}
               />
             </div>
           </section>

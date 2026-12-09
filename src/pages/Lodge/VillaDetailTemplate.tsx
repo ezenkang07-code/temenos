@@ -36,6 +36,7 @@ export interface VillaDetailPageConfig {
   introTitle: string;
   slides: readonly VillaDetailSlide[];
   rooms: readonly VillaDetailRoomOption[];
+  roomImageArrowColors: readonly ('main-font-color' | 'bg-color')[];
 }
 
 type VillaTabId = 'intro' | 'rooms' | 'guide';
@@ -577,7 +578,7 @@ export function VillaDetailTemplate({
             <h2 className="forest-villa-rooms__title">객실 선택</h2>
 
             <div className="forest-villa-rooms__list">
-              {config.rooms.map((room) => (
+              {config.rooms.map((room, index) => (
                 <article
                   key={room.id}
                   className={`forest-villa-room-card ${
@@ -591,6 +592,14 @@ export function VillaDetailTemplate({
                       src={room.imageSrc}
                       alt={room.imageAlt}
                       className="forest-villa-room-card__img"
+                    />
+                    <span
+                      className={`forest-villa-room-card__arrow forest-villa-room-card__arrow--previous forest-villa-room-card__arrow--${config.roomImageArrowColors[index]}`}
+                      aria-hidden="true"
+                    />
+                    <span
+                      className={`forest-villa-room-card__arrow forest-villa-room-card__arrow--next forest-villa-room-card__arrow--${config.roomImageArrowColors[index]}`}
+                      aria-hidden="true"
                     />
                   </div>
 

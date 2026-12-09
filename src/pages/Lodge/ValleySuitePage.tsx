@@ -11,6 +11,7 @@ const VALLEY_SUITE_CONFIG: VillaDetailPageConfig = {
   sliderAriaLabel: 'Valley Suite 객실 이미지 슬라이드',
   introTitle: '밸리 스위트, 영혼을 깨우는 럭셔리 웰니스 성소',
   slides: createVillaSlides('Valley Suite'),
+  roomImageArrowColors: ['main-font-color', 'bg-color', 'bg-color'],
   rooms: [
     {
       id: 'valley-suite-temenos',

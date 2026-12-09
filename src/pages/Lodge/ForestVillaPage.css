@@ -307,6 +307,7 @@
 }
 
 .forest-villa-room-card__media {
+  position: relative;
   width: 100%;
   min-height: 300px;
   border-radius: 10px 0 0 10px;
@@ -320,6 +321,47 @@
   height: 100%;
   object-fit: cover;
   object-position: center;
+}
+
+.forest-villa-room-card__arrow {
+  position: absolute;
+  top: 50%;
+  width: 12px;
+  height: 24px;
+}
+
+.forest-villa-room-card__arrow::before {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 24px;
+  height: 12px;
+  background-color: var(--main-font-color);
+  -webkit-mask: url('/icons/drop-down-icon.svg') no-repeat center / contain;
+  mask: url('/icons/drop-down-icon.svg') no-repeat center / contain;
+  content: '';
+}
+
+.forest-villa-room-card__arrow--previous {
+  left: 15px;
+  transform: translateY(-50%);
+}
+
+.forest-villa-room-card__arrow--previous::before {
+  transform: translate(-50%, -50%) rotate(90deg);
+}
+
+.forest-villa-room-card__arrow--next {
+  right: 15px;
+  transform: translateY(-50%);
+}
+
+.forest-villa-room-card__arrow--next::before {
+  transform: translate(-50%, -50%) rotate(-90deg);
+}
+
+.forest-villa-room-card__arrow--bg-color::before {
+  background-color: var(--bg-color);
 }
 
 .forest-villa-room-card__body {
@@ -1190,6 +1232,64 @@
 }
 
 @media (max-width: 768px) {
+  .forest-villa-detail {
+    align-items: stretch;
+    gap: 0;
+  }
+
+  .forest-villa-detail__main {
+    display: contents;
+  }
+
+  .forest-villa-detail__title {
+    order: 1;
+  }
+
+  .forest-villa-detail__keywords {
+    order: 2;
+  }
+
+  .forest-villa-detail > .forest-villa-detail__main > .forest-villa-detail__divider:not(.forest-villa-detail__divider--bottom) {
+    order: 3;
+  }
+
+  .forest-villa-tabs {
+    order: 4;
+  }
+
+  .forest-villa-detail__divider--bottom {
+    order: 5;
+  }
+
+  .forest-villa-sidebar {
+    position: relative;
+    top: auto;
+    order: 6;
+    width: 100%;
+    max-width: 100%;
+    margin-top: 24px;
+  }
+
+  #stay-intro {
+    order: 7;
+  }
+
+  #room-select {
+    order: 8;
+  }
+
+  #stay-guide {
+    order: 9;
+  }
+
+  .forest-villa-intro__title {
+    font-size: 16px;
+  }
+
+  .forest-villa-intro__desc {
+    font-size: 14px;
+  }
+
   .forest-villa-slider {
     aspect-ratio: auto;
     height: 300px;

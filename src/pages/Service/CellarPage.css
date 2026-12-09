@@ -45,6 +45,10 @@
   word-break: keep-all;
 }
 
+.cellar-intro__desc--mobile {
+  display: none;
+}
+
 .cellar-intro__desc-line {
   display: inline-block;
 }
@@ -202,6 +206,10 @@
   word-break: keep-all;
 }
 
+.cellar-card__desc--mobile {
+  display: none;
+}
+
 .cellar-card__divider {
   width: 100%;
   max-width: 337px;
@@ -309,34 +317,76 @@
     gap: 24px;
   }
 
+  .cellar-intro__desc--desktop {
+    display: none;
+  }
+
+  .cellar-intro__desc--mobile {
+    display: block;
+    font-size: 14px;
+  }
+
+  .cellar-intro__desc--mobile br {
+    display: initial;
+  }
+
   .cellar-spaces {
     padding-top: 48px;
     padding-bottom: 48px;
   }
 
   .cellar-card {
-    padding: 48px 24px;
+    padding: 32px 20px;
     max-width: 100%;
     min-height: 0;
   }
 
   .cellar-card__header {
-    gap: 28px;
+    gap: 18px;
+  }
+
+  .cellar-card__title {
+    font-size: 20px;
+  }
+
+  .cellar-card__desc {
+    font-size: 14px;
   }
 
   .cellar-card__desc br {
     display: none;
   }
 
+  .cellar-card__desc--desktop {
+    display: none;
+  }
+
+  .cellar-card__desc--mobile {
+    display: block;
+  }
+
+  .cellar-card__desc--mobile br {
+    display: initial;
+  }
+
   .cellar-card__divider {
-    margin-top: 40px;
+    margin-top: 28px;
   }
 
   .cellar-card__list--hours {
-    margin-top: 40px;
+    margin-top: 28px;
   }
 
   .cellar-card__list--info {
-    margin-top: 32px;
+    margin-top: 24px;
+  }
+
+  .cellar-card__list {
+    gap: 10px;
+  }
+
+  .cellar-card__row {
+    gap: 10px;
+    font-size: 14px;
   }
 }

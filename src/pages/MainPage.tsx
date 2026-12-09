@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type TouchEvent } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { LodgeCard, ViewMoreButton } from '../commons';
@@ -30,11 +30,9 @@ const KV_EYEBROW_ITEMS = [
 const KV_TITLE_LINES = ['TEMENOS', 'HOUSE'] as const;
 
 const INTRO_TITLE_LINES = [
-  'Nothing',
-  'More',
+  'Nothing More',
   'Than the',
-  'Whispering',
-  'Green.',
+  'Whispering Green.',
 ] as const;
 
 const INTRO_DESC_LINES = [
@@ -211,10 +209,7 @@ export function MainPage({ onNavigate }: MainPageProps) {
     null,
   );
   const [activeSlide, setActiveSlide] = useState<number>(0);
-  const [activeExperienceCard, setActiveExperienceCard] = useState<
-    string | null
-  >(null);
-
+  const galleryTouchStartXRef = useRef<number | null>(null);
   const scheduleRef = useRef<HTMLDivElement | null>(null);
   const guestsRef = useRef<HTMLDivElement | null>(null);
   const kvRef = useRef<HTMLElement | null>(null);
@@ -436,6 +431,33 @@ export function MainPage({ onNavigate }: MainPageProps) {
   }, []);
 
   useEffect(() => {
+    const mm = gsap.matchMedia();
+
+    mm.add(
+      '(max-width: 1024px) and (prefers-reduced-motion: no-preference)',
+      () => {
+        gsap.utils
+          .toArray<HTMLElement>('.service-showcase__mobile-item')
+          .forEach((element) => {
+            gsap.from(element, {
+              y: 28,
+              opacity: 0,
+              duration: 0.8,
+              ease: 'power3.out',
+              scrollTrigger: {
+                trigger: element,
+                start: 'top 86%',
+                once: true,
+              },
+            });
+          });
+      },
+    );
+
+    return () => mm.revert();
+  }, []);
+
+  useEffect(() => {
     const bannerEl = bannerRef.current;
     if (!bannerEl) return;
 
@@ -477,7 +499,27 @@ export function MainPage({ onNavigate }: MainPageProps) {
     }, 2000);
 
     return () => window.clearInterval(timerId);
-  }, [activeSlide]);
+  }, []);
+
+  const handleGalleryTouchStart = (event: TouchEvent<HTMLDivElement>) => {
+    galleryTouchStartXRef.current = event.changedTouches[0]?.clientX ?? null;
+  };
+
+  const handleGalleryTouchEnd = (event: TouchEvent<HTMLDivElement>) => {
+    const startX = galleryTouchStartXRef.current;
+    const endX = event.changedTouches[0]?.clientX;
+    galleryTouchStartXRef.current = null;
+    if (startX === null || endX === undefined || Math.abs(endX - startX) < 40) {
+      return;
+    }
+
+    const direction = endX < startX ? 1 : -1;
+    setActiveSlide(
+      (current) =>
+        (current + direction + INTRO_GALLERY_IMAGES.length) %
+        INTRO_GALLERY_IMAGES.length,
+    );
+  };
 
   const closePopover = () => {
     setOpenPopover(null);
@@ -793,7 +835,11 @@ export function MainPage({ onNavigate }: MainPageProps) {
             />
 
             <div className="main-intro__gallery">
-              <div className="main-intro__gallery-frame">
+              <div
+                className="main-intro__gallery-frame"
+                onTouchStart={handleGalleryTouchStart}
+                onTouchEnd={handleGalleryTouchEnd}
+              >
                 {INTRO_GALLERY_IMAGES.map((item, index) => (
                   <img
                     key={item.id}
@@ -844,9 +890,13 @@ export function MainPage({ onNavigate }: MainPageProps) {
         <div className="main-lodges__header">
           <h2 className="main-lodges__title aboreto-regular">THE LODGES</h2>
           <p className="main-lodges__desc">
-            서로 다른 자연의 풍경을 품은 세 가지 형태의 프라이빗 독채입니다.
-            <br />
-            계절의 변화를 온몸으로 마주하며 누구의 방해도 받지 않는 고요한 휴식을 누리고싶은 공간을 선택해보세요.
+            <span>서로 다른 자연의 풍경을 품은 세 가지 형태의 프라이빗</span>
+            {' '}
+            <br className="main-lodges__mobile-break" />
+            <span>독채입니다. 계절의 변화를 온몸으로 마주하며 누구의 방해도</span>
+            {' '}
+            <br className="main-lodges__mobile-break" />
+            <span>받지 않는 고요한 휴식을 누리고 싶은 공간을 선택해보세요.</span>
           </p>
         </div>
 
@@ -881,23 +931,17 @@ export function MainPage({ onNavigate }: MainPageProps) {
             experience beyond stay
           </h2>
           <p className="main-experience__desc">
-            머무는 시간을 넘어 몸과 마음의 감각을 깊이 깨우는 테메노스만의 웰니스 공간입니다.
+            머무는 시간을 넘어 몸과 마음의 감각을 깊이 깨우는
+            <br />테메노스만의 웰니스 공간입니다.
           </p>
         </div>
 
         <div className="main-experience__grid">
           {EXPERIENCE_CARDS.map((card) => {
-            const isCardActive = activeExperienceCard === card.id;
             return (
               <article
                 key={card.id}
-                className={`main-experience__card ${isCardActive ? 'main-experience__card--active' : ''
-                  }`}
-                onClick={() =>
-                  setActiveExperienceCard((prev) =>
-                    prev === card.id ? null : card.id,
-                  )
-                }
+                className="main-experience__card"
               >
                 <img
                   src={card.imageSrc}
@@ -912,7 +956,6 @@ export function MainPage({ onNavigate }: MainPageProps) {
                   className="main-experience__card-hover-gradient"
                   aria-hidden="true"
                 />
-
                 <div className="main-experience__card-overlay">
                   <div className="main-experience__card-title-wrap">
                     <span className="main-experience__card-category">
@@ -969,7 +1012,8 @@ export function MainPage({ onNavigate }: MainPageProps) {
             테메노스로 당신을 초대합니다.
           </h2>
           <p className="main-banner__desc">
-            사계절의 숲이 머무는 프라이빗 빌라에서 특별한 휴식을 계획해 보세요.
+            사계절의 숲이 머무는 프라이빗 빌라에서
+            <br />특별한 휴식을 계획해보세요.
           </p>
           <div className="main-banner__actions">
             <a

@@ -525,6 +525,7 @@
   aspect-ratio: 418 / 224;
   overflow: hidden;
   background-color: var(--sub-bg-color);
+  touch-action: pan-y;
 }
 
 .main-intro__gallery-img {
@@ -628,11 +629,19 @@
   .main-intro__desc {
     font-size: 15px;
   }
+
+  .main-intro__title {
+    font-size: 24px;
+  }
 }
 
 @media (max-width: 480px) {
   .main-intro__desc {
     font-size: 14px;
+  }
+
+  .main-intro__title {
+    font-size: 22px;
   }
 
   .main-intro__desc-line {
@@ -676,6 +685,10 @@
   font-weight: 300;
   line-height: 1.5;
   color: var(--sub-font-color);
+}
+
+.main-lodges__mobile-break {
+  display: none;
 }
 
 .main-lodges__band {
@@ -738,7 +751,7 @@
   }
 
   .main-lodges__band-bg {
-    top: 180px;
+    top: 0;
   }
 
   .main-lodges__grid {
@@ -762,6 +775,10 @@
 
   .main-lodges__desc {
     font-size: 15px;
+  }
+
+  .main-lodges__mobile-break {
+    display: initial;
   }
 }
 
@@ -799,7 +816,7 @@
   margin: 20px 0 0;
   font-family: var(--font-pretendard);
   font-size: 20px;
-  font-weight: 400;
+  font-weight: 300;
   line-height: 1.5;
   color: var(--sub-font-color);
 }
@@ -825,11 +842,6 @@
   height: 100%;
   object-fit: cover;
   object-position: center;
-  transition: transform 1300ms cubic-bezier(0.25, 0.8, 0.25, 1);
-}
-
-.main-experience__card:hover .main-experience__card-img {
-  transform: scale(1.04);
 }
 
 .main-experience__card-overlay {
@@ -866,8 +878,7 @@
     rgba(32, 32, 29, 0) 0%,
     var(--main-font-color) 100%
   );
-  opacity: 0;
-  transition: opacity 1000ms ease;
+  opacity: 1;
   pointer-events: none;
 }
 
@@ -885,11 +896,6 @@
   font-weight: 300;
   line-height: 1;
   color: var(--bg-color);
-  opacity: 1;
-  transform: translateY(0);
-  transition:
-    opacity 750ms ease,
-    transform 900ms cubic-bezier(0.25, 0.8, 0.25, 1);
 }
 
 .main-experience__card-title {
@@ -903,14 +909,10 @@
 
 .main-experience__card-hover-detail {
   width: 100%;
-  max-height: 0;
-  opacity: 0;
-  overflow: hidden;
-  transform: translateY(14px);
-  transition:
-    max-height 1100ms cubic-bezier(0.25, 0.8, 0.25, 1),
-    opacity 950ms ease,
-    transform 1050ms cubic-bezier(0.25, 0.8, 0.25, 1);
+  max-height: none;
+  opacity: 1;
+  overflow: visible;
+  transform: none;
 }
 
 .main-experience__card-desc {
@@ -944,49 +946,6 @@
   -webkit-mask: url('/icons/btn-arrow.svg') center / contain no-repeat;
   mask: url('/icons/btn-arrow.svg') center / contain no-repeat;
   transition: transform 180ms ease;
-}
-
-.main-experience__card-more:hover {
-  opacity: 0.78;
-}
-
-.main-experience__card-more:hover .main-experience__card-more-icon {
-  transform: translateX(3px);
-}
-
-.main-experience__card:focus-within .main-experience__card-hover-gradient,
-.main-experience__card--active .main-experience__card-hover-gradient {
-  opacity: 1;
-}
-
-.main-experience__card:focus-within .main-experience__card-category,
-.main-experience__card--active .main-experience__card-category {
-  opacity: 0;
-  transform: translateY(-8px);
-}
-
-.main-experience__card:focus-within .main-experience__card-hover-detail,
-.main-experience__card--active .main-experience__card-hover-detail {
-  max-height: 220px;
-  opacity: 1;
-  transform: translateY(0);
-}
-
-@media (hover: hover) {
-  .main-experience__card:hover .main-experience__card-hover-gradient {
-    opacity: 1;
-  }
-
-  .main-experience__card:hover .main-experience__card-category {
-    opacity: 0;
-    transform: translateY(-8px);
-  }
-
-  .main-experience__card:hover .main-experience__card-hover-detail {
-    max-height: 220px;
-    opacity: 1;
-    transform: translateY(0);
-  }
 }
 
 @media (max-width: 1439px) {
@@ -1082,11 +1041,40 @@
     margin-top: 20px;
     font-size: 14px;
   }
+
+  .main-experience__card {
+    height: 360px;
+    aspect-ratio: auto;
+  }
+
+  .main-experience__card-hover-detail {
+    max-height: 240px;
+    opacity: 1;
+    overflow: visible;
+    transform: translateY(0);
+  }
 }
 
 @media (max-width: 480px) {
   .main-experience__desc {
     font-size: 14px;
+  }
+
+  .main-experience__card {
+    height: 320px;
+  }
+
+  .main-experience__card-overlay {
+    padding: 20px;
+  }
+
+  .main-experience__card-desc {
+    margin-top: 14px;
+    font-size: 13px;
+  }
+
+  .main-experience__card-more {
+    margin-top: 12px;
   }
 }
 

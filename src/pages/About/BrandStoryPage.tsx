@@ -221,7 +221,7 @@ export function BrandStoryPage(_props: SubMenuPageProps) {
             hoveredCardId ? 'brand-values__grid--expanded' : ''
           }`}
           onPointerLeave={(e) => {
-            if (e.pointerType === 'mouse') {
+            if (e.pointerType === 'mouse' && window.innerWidth > 1024) {
               setHoveredCardId(null);
             }
           }}
@@ -238,18 +238,8 @@ export function BrandStoryPage(_props: SubMenuPageProps) {
                   isExpanded ? 'brand-values__card--expanded' : ''
                 } ${isShrunk ? 'brand-values__card--shrunk' : ''}`}
                 onPointerEnter={(e) => {
-                  if (e.pointerType === 'mouse') {
+                  if (e.pointerType === 'mouse' && window.innerWidth > 1024) {
                     setHoveredCardId(card.id);
-                  }
-                }}
-                onClick={() => {
-                  if (
-                    !window.matchMedia('(hover: hover)').matches ||
-                    window.innerWidth <= 1024
-                  ) {
-                    setHoveredCardId((prev) =>
-                      prev === card.id ? null : card.id,
-                    );
                   }
                 }}
               >
@@ -271,7 +261,6 @@ export function BrandStoryPage(_props: SubMenuPageProps) {
                   {card.detailParagraphs && (
                     <div
                       className="brand-values__card-detail"
-                      aria-hidden={!isExpanded}
                     >
                       <div
                         className={`brand-values__card-detail-desktop ${

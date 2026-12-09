@@ -64,6 +64,10 @@
   color: var(--sub-font-color);
 }
 
+.house-intro__desc--mobile {
+  display: none;
+}
+
 .house-intro__desc--second {
   margin-top: 40px;
 }
@@ -402,6 +406,20 @@
 
   .house-intro__desc {
     margin-top: 28px;
+    font-size: 14px;
+  }
+
+  .house-intro__desc--desktop {
+    display: none;
+  }
+
+  .house-intro__desc--mobile {
+    display: block;
+    margin-top: 20px;
+  }
+
+  .house-intro__desc--mobile-first {
+    margin-top: 28px;
   }
 
   .house-intro__desc--second {
@@ -419,7 +437,7 @@
 }
 
 @media (max-width: 480px) {
-  .house-intro__desc br {
+  .house-intro__desc--desktop br {
     display: none;
   }
 }
