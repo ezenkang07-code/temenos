@@ -161,7 +161,12 @@ function renderLines(lines: readonly string[]) {
   return lines.map((line, idx) => (
     <span key={`${line}-${idx}`}>
       {line}
-      {idx < lines.length - 1 && <br />}
+      {idx < lines.length - 1 && (
+        <>
+          {' '}
+          <br />
+        </>
+      )}
     </span>
   ));
 }
