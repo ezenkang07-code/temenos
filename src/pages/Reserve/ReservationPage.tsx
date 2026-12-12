@@ -25,6 +25,7 @@ type ReservationErrorField =
   | 'cardOwner'
   | 'cardNumber'
   | 'expiry'
+  | 'specialRequest'
   | 'consent';
 
 type ReservationErrors = Partial<Record<ReservationErrorField, string>>;
@@ -50,6 +51,7 @@ export function ReservationPage({ onBackHome, onNavigate }: SubMenuPageProps) {
     children,
     selectedRoom,
     optionQuantities,
+    resetOptions,
   } = useLodgeReservation();
   const [isComplete, setIsComplete] = useState(false);
   const [specialRequest, setSpecialRequest] = useState('');
@@ -78,6 +80,7 @@ export function ReservationPage({ onBackHome, onNavigate }: SubMenuPageProps) {
   const expiryYearRef = useRef<HTMLInputElement | null>(null);
   const bookerSectionRef = useRef<HTMLDivElement | null>(null);
   const paymentSectionRef = useRef<HTMLDivElement | null>(null);
+  const requestSectionRef = useRef<HTMLDivElement | null>(null);
   const consentSectionRef = useRef<HTMLDivElement | null>(null);
   const lastNameInputRef = useRef<HTMLInputElement | null>(null);
   const firstNameInputRef = useRef<HTMLInputElement | null>(null);
@@ -86,6 +89,8 @@ export function ReservationPage({ onBackHome, onNavigate }: SubMenuPageProps) {
   const cardOwnerInputRef = useRef<HTMLInputElement | null>(null);
   const expiryMonthInputRef = useRef<HTMLInputElement | null>(null);
   const nights = getNightCount(checkInDate, displayCheckOut);
+  const hasAnniversarySetting =
+    (optionQuantities['anniversary-setting'] ?? 0) > 0;
 
   const selectedOptions = RESERVE_OPTION_CATEGORIES.flatMap((category) =>
     category.items.flatMap((item) =>
@@ -205,6 +210,11 @@ export function ReservationPage({ onBackHome, onNavigate }: SubMenuPageProps) {
       nextErrors.expiry = '유효 기간(MM / YY)을 정확히 입력해주세요.';
     }
 
+    if (hasAnniversarySetting && !specialRequest.trim()) {
+      nextErrors.specialRequest =
+        '기념일 세팅을 선택하신 경우 요청사항을 작성해주세요.';
+    }
+
     if (!allAgreed) {
       nextErrors.consent = '필수 약관에 모두 동의해주세요.';
     }
@@ -253,6 +263,16 @@ export function ReservationPage({ onBackHome, onNavigate }: SubMenuPageProps) {
         } else {
           expiryMonthInputRef.current?.focus({ preventScroll: true });
         }
+        return;
+      }
+
+      if (nextErrors.specialRequest) {
+        setReservationNotice('요청사항을 작성해주세요.');
+        requestSectionRef.current?.scrollIntoView({
+          behavior: 'smooth',
+          block: 'start',
+        });
+        textareaRef.current?.focus({ preventScroll: true });
         return;
       }
 
@@ -719,7 +739,10 @@ export function ReservationPage({ onBackHome, onNavigate }: SubMenuPageProps) {
 
                   <div className="reserve-card__divider" aria-hidden="true" />
 
-                  <div className="reserve-card__section">
+                  <div
+                    ref={requestSectionRef}
+                    className="reserve-card__section reserve-card__section--anchor"
+                  >
                     <div className="reserve-card__request-head">
                       <label
                         htmlFor="reserve-request-input"
@@ -735,12 +758,32 @@ export function ReservationPage({ onBackHome, onNavigate }: SubMenuPageProps) {
                     <textarea
                       ref={textareaRef}
                       id="reserve-request-input"
-                      className="reserve-card__textarea"
-                      placeholder="요청사항을 입력해주세요."
+                      className={`reserve-card__textarea ${
+                        formErrors.specialRequest
+                          ? 'reserve-card__textarea--error'
+                          : ''
+                      }`}
+                      placeholder={
+                        hasAnniversarySetting
+                          ? '예약자 성함, 연락처와 기념일 셋팅에 필요한 요청사항을 입력해주세요.'
+                          : '요청사항을 입력해주세요.'
+                      }
+                      aria-invalid={Boolean(formErrors.specialRequest)}
                       rows={1}
                       value={specialRequest}
-                      onChange={(e) => setSpecialRequest(e.target.value)}
+                      onChange={(e) => {
+                        setSpecialRequest(e.target.value);
+                        if (e.target.value.trim()) {
+                          clearFieldError('specialRequest');
+                        }
+                      }}
                     />
+
+                    {formErrors.specialRequest && (
+                      <p className="reserve-form__error" role="alert">
+                        {formErrors.specialRequest}
+                      </p>
+                    )}
                   </div>
 
                   <div className="reserve-card__divider" aria-hidden="true" />
@@ -1027,6 +1070,7 @@ export function ReservationPage({ onBackHome, onNavigate }: SubMenuPageProps) {
                 type="button"
                 className="reserve-confirm-modal__btn reserve-confirm-modal__btn--confirm"
                 onClick={() => {
+                  resetOptions();
                   setIsConfirmModalOpen(false);
                   setReservationNotice(null);
                   setIsComplete(true);

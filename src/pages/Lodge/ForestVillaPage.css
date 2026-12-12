@@ -954,6 +954,14 @@
   align-items: stretch;
 }
 
+.forest-villa-options__header {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
 .forest-villa-options__heading {
   margin: 0;
   font-family: var(--font-pretendard);
@@ -961,6 +969,27 @@
   font-weight: 400;
   line-height: 1;
   color: var(--sub-font2-color);
+}
+
+.forest-villa-options__reset-btn {
+  padding: 0 0 1px;
+  border: 0;
+  border-bottom: 1px solid var(--sub-font2-color);
+  background: transparent;
+  font-family: var(--font-pretendard);
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1;
+  color: var(--sub-font2-color);
+  cursor: pointer;
+  transition:
+    color 180ms ease,
+    border-color 180ms ease;
+}
+
+.forest-villa-options__reset-btn:hover {
+  color: var(--main-font-color);
+  border-bottom-color: var(--main-font-color);
 }
 
 .forest-villa-options__categories {

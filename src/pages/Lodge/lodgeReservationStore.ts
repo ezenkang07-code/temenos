@@ -195,15 +195,15 @@ export const RESERVE_OPTION_CATEGORIES: readonly ReserveOptionCategory[] = [
         title: '프리미엄 스파',
         subtitle: '60분 / 90분 시간 선택',
         variants: [
-          { id: 'spa-60', label: '60분', price: 27000, maxQty: 1 },
-          { id: 'spa-90', label: '90분', price: 37000, maxQty: 1 },
+          { id: 'spa-60', label: '60분', price: 27000, maxQty: 6 },
+          { id: 'spa-90', label: '90분', price: 37000, maxQty: 6 },
         ],
       },
       {
         id: 'yoga-program',
         title: '요가 프로그램',
         subtitle: '1시간 10분 Class',
-        variants: [{ id: 'yoga-program', price: 20000, maxQty: 1 }],
+        variants: [{ id: 'yoga-program', price: 20000, maxQty: 6 }],
       },
     ],
   },
@@ -227,13 +227,13 @@ export const RESERVE_OPTION_CATEGORIES: readonly ReserveOptionCategory[] = [
         id: 'valet-parking',
         title: '발렛 파킹',
         subtitle: '1박 기준',
-        variants: [{ id: 'valet-parking', price: 60000, maxQty: 1 }],
+        variants: [{ id: 'valet-parking', price: 30000, maxQty: 1 }],
       },
       {
         id: 'late-checkout',
         title: '레이트 체크아웃',
         subtitle: '최대 14:00까지 연장 가능',
-        variants: [{ id: 'late-checkout', price: 60000, maxQty: 1 }],
+        variants: [{ id: 'late-checkout', price: 30000, maxQty: 1 }],
       },
     ],
   },
@@ -437,6 +437,13 @@ export function useLodgeReservation() {
     });
   };
 
+  const resetOptions = () => {
+    updateReservation((prev) => ({
+      ...prev,
+      optionQuantities: {},
+    }));
+  };
+
   const displayCheckOut =
     reservation.checkOutDate || addDaysToIso(reservation.checkInDate, 1);
   const selectedRoom = getLodgeRoomById(reservation.selectedRoomId);
@@ -450,5 +457,6 @@ export function useLodgeReservation() {
     setChildren,
     setSelectedRoomId,
     updateOptionQuantity,
+    resetOptions,
   };
 }

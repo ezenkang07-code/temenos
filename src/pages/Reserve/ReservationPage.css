@@ -182,6 +182,11 @@
   border-color: var(--main-font-color);
 }
 
+.reserve-card__textarea--error,
+.reserve-card__textarea--error:focus {
+  border-color: #ff5151;
+}
+
 .reserve-notices {
   width: 100%;
   max-width: 1014px;

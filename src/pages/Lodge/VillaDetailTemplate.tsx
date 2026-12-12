@@ -248,6 +248,7 @@ export function VillaDetailTemplate({
     setChildren,
     setSelectedRoomId,
     updateOptionQuantity,
+    resetOptions,
   } = useLodgeReservation();
   const [openPopover, setOpenPopover] = useState<'schedule' | 'guests' | null>(
     null,
@@ -984,7 +985,16 @@ export function VillaDetailTemplate({
             </div>
 
             <div className="forest-villa-options" aria-label="옵션 선택">
-              <p className="forest-villa-options__heading">Option</p>
+              <div className="forest-villa-options__header">
+                <p className="forest-villa-options__heading">Option</p>
+                <button
+                  type="button"
+                  className="forest-villa-options__reset-btn"
+                  onClick={() => resetOptions()}
+                >
+                  초기화
+                </button>
+              </div>
 
               <div className="forest-villa-options__categories">
                 {RESERVE_OPTION_CATEGORIES.map((category, categoryIdx) => {
