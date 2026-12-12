@@ -30,7 +30,7 @@ const SHALA_INTRO_ITEMS = [
     mediaClass: 'shala-intro__media--566-700',
   },
   {
-    number: '03',
+    number: '02',
     imageSrc: '/images/shala02.jpg',
     imageAlt: 'TEMENOS SHALA 사운드 및 명상 공간',
     columnClass: 'shala-intro__item--col3',
@@ -55,6 +55,32 @@ const SHALA_WELLNESS_PARAGRAPHS: readonly (readonly string[])[] = [
   ],
 ];
 
+const SHALA_WELLNESS_MOBILE_PARAGRAPHS: readonly (readonly string[])[] = [
+  [
+    '진정한 휴식은 모든 것을 멈추는 순간이 아니라,',
+    '나 자신에게 온전히 집중하는 순간부터 시작됩니다.',
+    '테메노스는 자연과 조화를 이루는 공간 안에서 몸과 마음의',
+    '감각을 섬세하게 깨우는 웰니스 경험을 제안합니다.',
+  ],
+  [
+    '숲을 마주한 샬라에서 이어지는 요가는',
+    '부드러운 움직임을 통해 일상에 쌓인 긴장을 덜어내고,',
+    '자신의 몸이 전하는 작은 변화에 귀를 기울이도록 이끕니다.',
+  ],
+  [
+    '여기에 싱잉볼의 깊고 은은한 울림이 더해지면',
+    '공간은 한층 고요해집니다. 소리의 잔향을 따라 자연스럽게',
+    '호흡을 가다듬고, 복잡했던 생각을 잠시 내려놓으며',
+    '오롯이 현재에 머무는 시간을 경험할 수 있습니다.',
+  ],
+  [
+    '숲의 빛과 바람, 나무의 온기, 그리고 나지막이 울려퍼지는',
+    '소리가 하나의 풍경이 되는 곳. 테메노스의 웰니스는',
+    '단순한 활동을 넘어 일상에서 잊고 지냈던',
+    '자신만의 리듬을 되찾는 특별한 경험을 선사합니다.',
+  ],
+];
+
 interface ShalaFigureProps {
   number: string;
   imageSrc: string;
@@ -62,6 +88,7 @@ interface ShalaFigureProps {
   mediaClass: string;
   wrapperClass: string;
   caption?: string;
+  captionClassName?: string;
 }
 
 function renderMultilineText(lines: readonly string[]) {
@@ -85,6 +112,7 @@ function ShalaFigure({
   mediaClass,
   wrapperClass,
   caption,
+  captionClassName = '',
 }: ShalaFigureProps) {
   return (
     <div className={wrapperClass}>
@@ -92,7 +120,11 @@ function ShalaFigure({
       <div className={`shala-intro__media ${mediaClass}`}>
         <img src={imageSrc} alt={imageAlt} className="shala-intro__img" />
       </div>
-      {caption ? <p className="shala-wellness__caption">{caption}</p> : null}
+      {caption ? (
+        <p className={`shala-wellness__caption ${captionClassName}`}>
+          {caption}
+        </p>
+      ) : null}
     </div>
   );
 }
@@ -409,11 +441,23 @@ export function ShalaPage(_props: SubMenuPageProps) {
             mediaClass="shala-intro__media--567-700"
             wrapperClass="shala-wellness__media-col shala-wellness__media-col--left"
             caption="*투숙객 전용 서비스"
+            captionClassName="shala-wellness__caption--desktop"
           />
 
           <div className="shala-wellness__text">
             {SHALA_WELLNESS_PARAGRAPHS.map((lines, paragraphIndex) => (
-              <p key={paragraphIndex} className="shala-wellness__desc">
+              <p
+                key={paragraphIndex}
+                className="shala-wellness__desc shala-wellness__desc--desktop"
+              >
+                {renderMultilineText(lines)}
+              </p>
+            ))}
+            {SHALA_WELLNESS_MOBILE_PARAGRAPHS.map((lines, paragraphIndex) => (
+              <p
+                key={`mobile-${paragraphIndex}`}
+                className="shala-wellness__desc shala-wellness__desc--mobile"
+              >
                 {renderMultilineText(lines)}
               </p>
             ))}
@@ -425,6 +469,8 @@ export function ShalaPage(_props: SubMenuPageProps) {
             imageAlt="TEMENOS SHALA 사운드 테라피 및 명상"
             mediaClass="shala-intro__media--567-450"
             wrapperClass="shala-wellness__media-col shala-wellness__media-col--right"
+            caption="*투숙객 전용 서비스"
+            captionClassName="shala-wellness__caption--mobile"
           />
         </div>
       </section>

@@ -12,6 +12,7 @@ interface HouseStoryBlock {
   reverse?: boolean;
   titleLines: readonly string[];
   paragraphs: readonly (readonly string[])[];
+  mobileParagraphs?: readonly (readonly string[])[];
   imageSrc: string;
   imageAlt: string;
 }
@@ -29,6 +30,19 @@ const HOUSE_BLOCKS: readonly HouseStoryBlock[] = [
       [
         '테메노스 하우스를 이루는 모든 공간은 일상의 소음을 비워내고',
         '온전한 나만의 속도를 되찾도록 설계되었습니다.',
+      ],
+    ],
+    mobileParagraphs: [
+      [
+        '숲속에 낮게 내려앉은 열 채의 독채 빌라와 고요한',
+        '휴식을 여는 로비, 대지의 미식을 선보이는 다이닝과 바,',
+        '그리고 자연과 맞닿은 수영장 및',
+        '다양한 웰니스 공간까지.',
+      ],
+      [
+        '테메노스 하우스를 이루는 모든 공간은 일상의',
+        '소음을 비워내고 온전한 나만의 속도를',
+        '되찾도록 설계되었습니다.',
       ],
     ],
     imageSrc: '/images/house01.jpg',
@@ -50,6 +64,22 @@ const HOUSE_BLOCKS: readonly HouseStoryBlock[] = [
         '온전한 해방을 마주해 보세요.',
       ],
     ],
+    mobileParagraphs: [
+      [
+        '짙은 녹음 사이로 아침 햇살이 스며드는 시간,',
+        '테메노스 하우스는 거대한 통창을 통해',
+        '숲의 빛과 바람을 안으로 들입니다.',
+      ],
+      [
+        '고요한 SHALA로 하루를 여는 웰컴 로비부터',
+        '계절의 윤슬이 일렁이는 사계절 온수 풀,',
+        '이슬 머금은 잣나무 산책로까지.',
+      ],
+      [
+        '자연과 건축의 경계가 허물어지는 낮의 공간에서',
+        '온전한 해방을 마주해 보세요.',
+      ],
+    ],
     imageSrc: '/images/house02.jpg',
     imageAlt: '낮의 테메노스 하우스 공간',
   },
@@ -62,6 +92,22 @@ const HOUSE_BLOCKS: readonly HouseStoryBlock[] = [
         '깊고 아늑한 표정을 드러냅니다. 은은한 간접 조명 아래 로컬 제철',
         '미식이 차려지는 다이닝과 내추럴 와인 한 잔으로 하루를',
         '마무리하는 프라이빗 바까지.',
+      ],
+      [
+        '외부의 모든 빛과 소음이 잦아든 밤,',
+        '오직 당신만을 위해 켜진 따뜻한 불빛 속에서',
+        '깊은 사색의 시간을 누려보세요.',
+      ],
+    ],
+    mobileParagraphs: [
+      [
+        '산속에 고요한 어둠이 내려앉으면 하우스는',
+        '낮과는 전혀 다른 깊고 아늑한 표정을 드러냅니다.',
+      ],
+      [
+        '은은한 간접 조명 아래 로컬 제철 미식이',
+        '차려지는 다이닝과 내추럴 와인 한 잔으로',
+        '하루를 마무리하는 프라이빗 바까지.',
       ],
       [
         '외부의 모든 빛과 소음이 잦아든 밤,',
@@ -419,8 +465,18 @@ export function HousePage(_props: SubMenuPageProps) {
               {block.paragraphs.map((lines, pIdx) => (
                 <p
                   key={`${block.id}-p-${pIdx}`}
-                  className={`house-intro__desc ${
+                  className={`house-intro__desc house-intro__desc--desktop ${
                     pIdx > 0 ? 'house-intro__desc--second' : ''
+                  }`}
+                >
+                  {renderParagraphLines(lines)}
+                </p>
+              ))}
+              {block.mobileParagraphs?.map((lines, pIdx) => (
+                <p
+                  key={`${block.id}-mobile-p-${pIdx}`}
+                  className={`house-intro__desc house-intro__desc--mobile ${
+                    pIdx === 0 ? 'house-intro__desc--mobile-first' : ''
                   }`}
                 >
                   {renderParagraphLines(lines)}

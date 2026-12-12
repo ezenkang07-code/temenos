@@ -273,76 +273,106 @@ export function Header({
         </div>
 
         <div className="commons-header__dropdown-bg" aria-hidden="true" />
-
-        {mobileOpen && (
-          <div className="commons-header__mobile-drawer">
-            <nav className="commons-header__mobile-nav" aria-label="모바일 메뉴">
-              {navItems.map((item) => {
-                const hasSubItems = Boolean(item.subItems?.length);
-                const isGroupOpen = openMobileGroup === item.label;
-
-                return (
-                  <div key={item.href} className="commons-header__mobile-group">
-                    <div className="commons-header__mobile-group-head">
-                      <a
-                        href={item.href}
-                        className="commons-header__link aboreto-regular"
-                        onClick={(e) => handleLinkClick(e, item.href)}
-                      >
-                        {item.label}
-                      </a>
-                      {hasSubItems && (
-                        <button
-                          type="button"
-                          className={`commons-header__mobile-toggle ${isGroupOpen
-                              ? 'commons-header__mobile-toggle--open'
-                              : ''
-                            }`}
-                          aria-label={`${item.label} 하위 메뉴 ${isGroupOpen ? '접기' : '펼치기'
-                            }`}
-                          aria-expanded={isGroupOpen}
-                          onClick={() =>
-                            setOpenMobileGroup(isGroupOpen ? null : item.label)
-                          }
-                        >
-                          <ChevronDown size={18} />
-                        </button>
-                      )}
-                    </div>
-
-                    {hasSubItems && isGroupOpen && (
-                      <ul className="commons-header__mobile-subnav">
-                        {item.subItems!.map((subItem) => (
-                          <li key={subItem.href}>
-                            <a
-                              href={subItem.href}
-                              className="commons-header__sublink"
-                              onClick={(e) => handleLinkClick(e, subItem.href)}
-                            >
-                              {subItem.label}
-                            </a>
-                          </li>
-                        ))}
-                      </ul>
-                    )}
-                  </div>
-                );
-              })}
-            </nav>
-
-            <button
-              type="button"
-              className="commons-header__reserve-btn commons-header__reserve-btn--mobile"
-              onClick={() => {
-                setMobileOpen(false);
-                onReserveClick?.();
-              }}
-            >
-              {reserveLabel}
-            </button>
-          </div>
-        )}
       </header>
+
+      <div
+        className={`commons-header__mobile-backdrop ${
+          mobileOpen ? 'commons-header__mobile-backdrop--open' : ''
+        }`}
+        aria-hidden="true"
+        onClick={() => setMobileOpen(false)}
+      />
+
+      <aside
+        className={`commons-header__mobile-drawer ${
+          isInKv ? 'commons-header__mobile-drawer--kv' : ''
+        } ${mobileOpen ? 'commons-header__mobile-drawer--open' : ''}`}
+        aria-label="모바일 전체 메뉴"
+        aria-hidden={!mobileOpen}
+      >
+        <div className="commons-header__mobile-head">
+          <button
+            type="button"
+            className="commons-header__mobile-close"
+            aria-label="메뉴 닫기"
+            tabIndex={mobileOpen ? 0 : -1}
+            onClick={() => setMobileOpen(false)}
+          >
+            <X size={20} />
+          </button>
+        </div>
+
+        <nav className="commons-header__mobile-nav" aria-label="모바일 메뉴">
+          {navItems.map((item) => {
+            const hasSubItems = Boolean(item.subItems?.length);
+            const isGroupOpen = openMobileGroup === item.label;
+
+            return (
+              <div key={item.href} className="commons-header__mobile-group">
+                <div className="commons-header__mobile-group-head">
+                  <a
+                    href={item.href}
+                    className="commons-header__link aboreto-regular"
+                    tabIndex={mobileOpen ? 0 : -1}
+                    onClick={(e) => handleLinkClick(e, item.href)}
+                  >
+                    {item.label}
+                  </a>
+                  {hasSubItems && (
+                    <button
+                      type="button"
+                      className={`commons-header__mobile-toggle ${
+                        isGroupOpen
+                          ? 'commons-header__mobile-toggle--open'
+                          : ''
+                      }`}
+                      aria-label={`${item.label} 하위 메뉴 ${
+                        isGroupOpen ? '접기' : '펼치기'
+                      }`}
+                      aria-expanded={isGroupOpen}
+                      tabIndex={mobileOpen ? 0 : -1}
+                      onClick={() =>
+                        setOpenMobileGroup(isGroupOpen ? null : item.label)
+                      }
+                    >
+                      <ChevronDown size={18} />
+                    </button>
+                  )}
+                </div>
+
+                {hasSubItems && isGroupOpen && (
+                  <ul className="commons-header__mobile-subnav">
+                    {item.subItems!.map((subItem) => (
+                      <li key={subItem.href}>
+                        <a
+                          href={subItem.href}
+                          className="commons-header__sublink"
+                          tabIndex={mobileOpen ? 0 : -1}
+                          onClick={(e) => handleLinkClick(e, subItem.href)}
+                        >
+                          {subItem.label}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+            );
+          })}
+        </nav>
+
+        <button
+          type="button"
+          className="commons-header__reserve-btn commons-header__reserve-btn--mobile"
+          tabIndex={mobileOpen ? 0 : -1}
+          onClick={() => {
+            setMobileOpen(false);
+            onReserveClick?.();
+          }}
+        >
+          {reserveLabel}
+        </button>
+      </aside>
     </>
   );
 }

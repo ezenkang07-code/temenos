@@ -16,7 +16,6 @@ interface ValueCardItem {
   number: string;
   title: string;
   imageSrc: string;
-  hoverImageSrc?: string;
   imageAlt: string;
   detailParagraphs?: readonly (readonly string[])[];
   mobileDetailParagraphs?: readonly (readonly string[])[];
@@ -27,8 +26,7 @@ const VALUE_CARDS: readonly ValueCardItem[] = [
     id: 'value-1',
     number: '01',
     title: 'Sacred Solitude',
-    imageSrc: '/images/value-01.jpg',
-    hoverImageSrc: '/images/value-hover-01.jpg',
+    imageSrc: '/images/value-hover-01.jpg',
     imageAlt: 'Sacred Solitude',
     detailParagraphs: [
       ['도심의 소음을 완전히 덜어내고,', '숲의 고요와 사적인 쉼만을 남겼습니다.'],
@@ -39,8 +37,7 @@ const VALUE_CARDS: readonly ValueCardItem[] = [
     id: 'value-2',
     number: '02',
     title: 'Organic Alignment',
-    imageSrc: '/images/value-02.jpg',
-    hoverImageSrc: '/images/value-hover-02.jpg',
+    imageSrc: '/images/value-hover-02.jpg',
     imageAlt: 'Organic Alignment',
     detailParagraphs: [
       ['자연의 흐름에 맞춰 몸과 마음의 감각을 깨웁니다.'],
@@ -54,8 +51,7 @@ const VALUE_CARDS: readonly ValueCardItem[] = [
     id: 'value-3',
     number: '03',
     title: 'Earthen Craft',
-    imageSrc: '/images/value-03.jpg',
-    hoverImageSrc: '/images/value-hover-03.jpg',
+    imageSrc: '/images/value-hover-03.jpg',
     imageAlt: 'Earthen Craft',
     detailParagraphs: [
       [
@@ -72,8 +68,7 @@ const VALUE_CARDS: readonly ValueCardItem[] = [
     id: 'value-4',
     number: '04',
     title: 'Mindful Nourishment',
-    imageSrc: '/images/value-04.jpg',
-    hoverImageSrc: '/images/value-hover-04.jpg',
+    imageSrc: '/images/value-hover-04.jpg',
     imageAlt: 'Mindful Nourishment',
     detailParagraphs: [
       ['대지의 생명력을 정갈한 미식과 차로 빚어냅니다.'],
@@ -226,7 +221,7 @@ export function BrandStoryPage(_props: SubMenuPageProps) {
             hoveredCardId ? 'brand-values__grid--expanded' : ''
           }`}
           onPointerLeave={(e) => {
-            if (e.pointerType === 'mouse') {
+            if (e.pointerType === 'mouse' && window.innerWidth > 1024) {
               setHoveredCardId(null);
             }
           }}
@@ -243,18 +238,8 @@ export function BrandStoryPage(_props: SubMenuPageProps) {
                   isExpanded ? 'brand-values__card--expanded' : ''
                 } ${isShrunk ? 'brand-values__card--shrunk' : ''}`}
                 onPointerEnter={(e) => {
-                  if (e.pointerType === 'mouse') {
+                  if (e.pointerType === 'mouse' && window.innerWidth > 1024) {
                     setHoveredCardId(card.id);
-                  }
-                }}
-                onClick={() => {
-                  if (
-                    !window.matchMedia('(hover: hover)').matches ||
-                    window.innerWidth <= 1024
-                  ) {
-                    setHoveredCardId((prev) =>
-                      prev === card.id ? null : card.id,
-                    );
                   }
                 }}
               >
@@ -263,14 +248,6 @@ export function BrandStoryPage(_props: SubMenuPageProps) {
                   alt={card.imageAlt}
                   className="brand-values__card-img"
                 />
-                {card.hoverImageSrc && (
-                  <img
-                    src={card.hoverImageSrc}
-                    alt=""
-                    aria-hidden="true"
-                    className="brand-values__card-img brand-values__card-img--hover"
-                  />
-                )}
                 <div className="brand-values__card-scrim" aria-hidden="true" />
                 <div
                   className="brand-values__card-hover-gradient"
@@ -284,7 +261,6 @@ export function BrandStoryPage(_props: SubMenuPageProps) {
                   {card.detailParagraphs && (
                     <div
                       className="brand-values__card-detail"
-                      aria-hidden={!isExpanded}
                     >
                       <div
                         className={`brand-values__card-detail-desktop ${

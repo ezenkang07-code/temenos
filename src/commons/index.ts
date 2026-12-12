@@ -9,14 +9,15 @@ export {
   type NavItem,
   type SubNavItem,
 } from './components/Header';
-export {
-  Footer,
-  type FooterProps,
-  type FooterNavColumn,
-  type FooterSubItem,
-} from './components/Footer';
+export { Footer, type FooterProps } from './components/Footer';
 export {
   ViewMoreButton,
   type ViewMoreButtonProps,
 } from './components/ViewMoreButton';
 export { LodgeCard, type LodgeCardProps } from './components/LodgeCard';
+export {
+  PolicyModal,
+  POLICY_MODAL_CONTENT,
+  type PolicyModalProps,
+  type PolicyModalType,
+} from './components/PolicyModal';

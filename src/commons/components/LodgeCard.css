@@ -61,22 +61,6 @@
   color: var(--main-font-color);
 }
 
-.commons-lodge-card__view-more {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 0;
-  border: none;
-  background: transparent;
-  font-family: var(--font-pretendard);
-  font-size: 16px;
-  font-weight: 400;
-  line-height: 1;
-  color: var(--main-font-color);
-  white-space: nowrap;
-  cursor: pointer;
-}
-
 .commons-lodge-card__info-row {
   display: flex;
   align-items: center;
@@ -125,6 +109,18 @@
   background-color: var(--sub-font-color);
 }
 
+@media (max-width: 1024px) {
+  .commons-lodge-card {
+    min-height: 0;
+  }
+
+  .commons-lodge-card__body {
+    flex-grow: 1;
+    min-height: 0;
+    padding-bottom: 20px;
+  }
+}
+
 @media (max-width: 480px) {
   .commons-lodge-card {
     min-height: auto;
@@ -136,10 +132,6 @@
 
   .commons-lodge-card__title {
     font-size: 18px;
-  }
-
-  .commons-lodge-card__view-more {
-    font-size: 14px;
   }
 
   .commons-lodge-card__info-row {

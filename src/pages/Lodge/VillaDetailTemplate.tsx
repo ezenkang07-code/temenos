@@ -1,10 +1,11 @@
 import { Fragment, useEffect, useRef, useState } from 'react';
-import gsap from 'gsap';
 import { ScheduleDatePicker } from '../../components/ScheduleDatePicker';
 import type { SubMenuPageProps } from '../About';
 import {
+  RESERVE_OPTION_CATEGORIES,
   formatDotDateWithDay,
   formatKoreanDateWithDay,
+  formatOptionPrice,
   getNightCount,
   useLodgeReservation,
 } from './lodgeReservationStore';
@@ -25,6 +26,10 @@ export interface VillaDetailRoomOption {
   nightlyPrice: number;
   imageSrc: string;
   imageAlt: string;
+  imageSlides?: readonly {
+    imageSrc: string;
+    imageAlt: string;
+  }[];
 }
 
 export interface VillaDetailPageConfig {
@@ -32,8 +37,10 @@ export interface VillaDetailPageConfig {
   detailAriaLabel: string;
   sliderAriaLabel: string;
   introTitle: string;
+  introBlocks?: readonly VillaIntroBlock[];
   slides: readonly VillaDetailSlide[];
   rooms: readonly VillaDetailRoomOption[];
+  roomImageArrowColors: readonly ('main-font-color' | 'bg-color')[];
 }
 
 type VillaTabId = 'intro' | 'rooms' | 'guide';
@@ -218,15 +225,16 @@ export function VillaDetailTemplate({
 }: VillaDetailTemplateProps) {
   const [slideState, setSlideState] = useState<{
     activeIndex: number;
-    prevIndex: number | null;
-    seq: number;
+    direction: 1 | -1;
   }>({
     activeIndex: 0,
-    prevIndex: null,
-    seq: 0,
+    direction: -1,
   });
   const [activeTab, setActiveTab] = useState<VillaTabId>('intro');
   const [isRoomMenuOpen, setIsRoomMenuOpen] = useState(false);
+  const [roomImageIndexes, setRoomImageIndexes] = useState<
+    Record<string, number>
+  >({});
   const {
     checkInDate,
     checkOutDate,
@@ -234,15 +242,18 @@ export function VillaDetailTemplate({
     adults,
     children,
     selectedRoomId,
+    optionQuantities,
     setDates,
     setAdults,
     setChildren,
     setSelectedRoomId,
+    updateOptionQuantity,
   } = useLodgeReservation();
   const [openPopover, setOpenPopover] = useState<'schedule' | 'guests' | null>(
     null,
   );
   const [openGuideIds, setOpenGuideIds] = useState<Record<string, boolean>>({});
+  const [openOptionId, setOpenOptionId] = useState<string | null>(null);
   const bookingBarRef = useRef<HTMLDivElement | null>(null);
   const sliderViewportRef = useRef<HTMLDivElement | null>(null);
   const activeIndex = slideState.activeIndex;
@@ -252,7 +263,23 @@ export function VillaDetailTemplate({
     (room) => room.id !== selectedRoom.id,
   );
   const nights = getNightCount(checkInDate, displayCheckOut);
-  const totalPrice = selectedRoom.nightlyPrice * nights;
+  const optionsFeeTotal = RESERVE_OPTION_CATEGORIES.reduce(
+    (sum, category) =>
+      sum +
+      category.items.reduce(
+        (catSum, item) =>
+          catSum +
+          item.variants.reduce(
+            (varSum, variant) =>
+              varSum + variant.price * (optionQuantities[variant.id] ?? 0),
+            0,
+          ),
+        0,
+      ),
+    0,
+  );
+  const totalPrice = selectedRoom.nightlyPrice * nights + optionsFeeTotal;
+  const introBlocks = config.introBlocks ?? DEFAULT_VILLA_INTRO_BLOCKS;
 
   useEffect(() => {
     if (!openPopover) return;
@@ -324,60 +351,6 @@ export function VillaDetailTemplate({
     };
   }, []);
 
-  useEffect(() => {
-    if (slideState.seq === 0) return;
-    const viewportEl = sliderViewportRef.current;
-    if (!viewportEl) return;
-
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      setSlideState((prev) =>
-        prev.seq === slideState.seq && prev.prevIndex !== null
-          ? { ...prev, prevIndex: null }
-          : prev,
-      );
-      return;
-    }
-
-    const { seq } = slideState;
-
-    const ctx = gsap.context(() => {
-      const currentEl = viewportEl.querySelector(
-        '.forest-villa-slider__slide--current',
-      );
-      const prevEl = viewportEl.querySelector(
-        '.forest-villa-slider__slide--prev',
-      );
-
-      const tl = gsap.timeline({
-        onComplete: () => {
-          setSlideState((prev) =>
-            prev.seq === seq ? { ...prev, prevIndex: null } : prev,
-          );
-        },
-      });
-
-      if (prevEl) {
-        tl.set(prevEl, { opacity: 1 }, 0);
-      }
-
-      if (currentEl) {
-        tl.fromTo(
-          currentEl,
-          { opacity: 0 },
-          {
-            opacity: 1,
-            duration: 0.7,
-            ease: 'power2.inOut',
-            clearProps: 'opacity',
-          },
-          0,
-        );
-      }
-    }, viewportEl);
-
-    return () => ctx.revert();
-  }, [slideState.seq]);
-
   const handleTabClick = (tab: (typeof VILLA_TABS)[number]) => {
     setActiveTab(tab.id);
     const target = document.getElementById(tab.targetId);
@@ -388,12 +361,11 @@ export function VillaDetailTemplate({
 
   const handleStepSlide = (dir: 1 | -1) => {
     if (config.slides.length <= 1) return;
-    setSlideState((prev) => ({
-      activeIndex:
-        (prev.activeIndex + dir + config.slides.length) % config.slides.length,
-      prevIndex: prev.activeIndex,
-      seq: prev.seq + 1,
-    }));
+    setSlideState((prev) => {
+      const nextIndex = prev.activeIndex + dir;
+      if (nextIndex < 0 || nextIndex >= config.slides.length) return prev;
+      return { activeIndex: nextIndex, direction: dir };
+    });
   };
 
   return (
@@ -407,18 +379,27 @@ export function VillaDetailTemplate({
           className="forest-villa-slider__viewport"
         >
           {config.slides.map((slide, index) => {
-            const layerClass =
-              index === activeIndex
-                ? 'forest-villa-slider__slide--current'
-                : index === slideState.prevIndex
-                  ? 'forest-villa-slider__slide--prev'
-                  : 'forest-villa-slider__slide--idle';
+            const isActive = index === activeIndex;
+            const rawOffset = index - activeIndex;
+            const halfSlideCount = config.slides.length / 2;
+            const slideOffset =
+              config.slides.length % 2 === 0 &&
+              Math.abs(rawOffset) === halfSlideCount
+                ? -slideState.direction * halfSlideCount
+                : rawOffset > halfSlideCount
+                  ? rawOffset - config.slides.length
+                  : rawOffset < -halfSlideCount
+                    ? rawOffset + config.slides.length
+                    : rawOffset;
 
             return (
               <div
                 key={slide.id}
-                className={`forest-villa-slider__slide ${layerClass}`}
-                aria-hidden={index !== activeIndex}
+                className={`forest-villa-slider__slide ${
+                  isActive ? 'forest-villa-slider__slide--current' : ''
+                }`}
+                aria-hidden={!isActive}
+                style={{ transform: `translateX(${slideOffset * 100}%)` }}
               >
                 {slide.imageSrc ? (
                   <img
@@ -436,6 +417,7 @@ export function VillaDetailTemplate({
           type="button"
           className="forest-villa-slider__nav forest-villa-slider__nav--prev"
           aria-label="이전 객실 이미지"
+          disabled={activeIndex === 0}
           onClick={() => handleStepSlide(-1)}
         >
           <img
@@ -452,6 +434,7 @@ export function VillaDetailTemplate({
           type="button"
           className="forest-villa-slider__nav forest-villa-slider__nav--next"
           aria-label="다음 객실 이미지"
+          disabled={activeIndex === config.slides.length - 1}
           onClick={() => handleStepSlide(1)}
         >
           <img
@@ -522,7 +505,7 @@ export function VillaDetailTemplate({
           >
             <h2 className="forest-villa-intro__title">{config.introTitle}</h2>
 
-            {DEFAULT_VILLA_INTRO_BLOCKS.map((block) => (
+            {introBlocks.map((block) => (
               <Fragment key={block.id}>
                 <div className={`forest-villa-intro__media ${block.mediaClass}`}>
                   <img
@@ -557,24 +540,129 @@ export function VillaDetailTemplate({
             <h2 className="forest-villa-rooms__title">객실 선택</h2>
 
             <div className="forest-villa-rooms__list">
-              {config.rooms.map((room) => (
-                <article
-                  key={room.id}
-                  className={`forest-villa-room-card ${
-                    selectedRoom.id === room.id
-                      ? 'forest-villa-room-card--selected'
-                      : ''
-                  }`}
-                >
-                  <div className="forest-villa-room-card__media">
-                    <img
-                      src={room.imageSrc}
-                      alt={room.imageAlt}
-                      className="forest-villa-room-card__img"
-                    />
-                  </div>
+              {config.rooms.map((room, index) => {
+                const roomImages = [
+                  { imageSrc: room.imageSrc, imageAlt: room.imageAlt },
+                  ...(room.imageSlides ?? []),
+                ];
+                const activeImageIndex =
+                  roomImageIndexes[room.id] ?? 0;
+                const hasRoomImageSlides = roomImages.length > 1;
 
-                  <div className="forest-villa-room-card__body">
+                return (
+                  <article
+                    key={room.id}
+                    className={`forest-villa-room-card ${
+                      selectedRoom.id === room.id
+                        ? 'forest-villa-room-card--selected'
+                        : ''
+                    }`}
+                  >
+                    <div className="forest-villa-room-card__media">
+                      {roomImages.map((image, imageIndex) => {
+                        const isActive = imageIndex === activeImageIndex;
+                        const rawOffset = imageIndex - activeImageIndex;
+                        const slideOffset =
+                          rawOffset > roomImages.length / 2
+                            ? rawOffset - roomImages.length
+                            : rawOffset < -roomImages.length / 2
+                              ? rawOffset + roomImages.length
+                              : rawOffset;
+                        return (
+                          <img
+                            key={image.imageSrc}
+                            src={image.imageSrc}
+                            alt={isActive ? image.imageAlt : ''}
+                            aria-hidden={!isActive}
+                            className={`forest-villa-room-card__img ${
+                              isActive
+                                ? 'forest-villa-room-card__img--active'
+                                : ''
+                            }`}
+                            style={{
+                              transform: `translateX(${slideOffset * 100}%)`,
+                            }}
+                          />
+                        );
+                      })}
+
+                      {hasRoomImageSlides ? (
+                        <>
+                          <button
+                            type="button"
+                            className={`forest-villa-room-card__arrow forest-villa-room-card__arrow--previous forest-villa-room-card__arrow--${config.roomImageArrowColors[index]}`}
+                            aria-label={`${room.name} 이전 이미지`}
+                            disabled={activeImageIndex === 0}
+                            onClick={() =>
+                              setRoomImageIndexes((previous) => {
+                                const previousIndex = previous[room.id] ?? 0;
+                                if (previousIndex === 0) return previous;
+                                return {
+                                  ...previous,
+                                  [room.id]: previousIndex - 1,
+                                };
+                              })
+                            }
+                          />
+                          <button
+                            type="button"
+                            className={`forest-villa-room-card__arrow forest-villa-room-card__arrow--next forest-villa-room-card__arrow--${config.roomImageArrowColors[index]}`}
+                            aria-label={`${room.name} 다음 이미지`}
+                            disabled={activeImageIndex === roomImages.length - 1}
+                            onClick={() =>
+                              setRoomImageIndexes((previous) => {
+                                const previousIndex = previous[room.id] ?? 0;
+                                if (previousIndex >= roomImages.length - 1) {
+                                  return previous;
+                                }
+                                return {
+                                  ...previous,
+                                  [room.id]: previousIndex + 1,
+                                };
+                              })
+                            }
+                          />
+                          <div
+                            className="forest-villa-room-card__anchors"
+                            role="group"
+                            aria-label={`${room.name} 이미지 선택`}
+                          >
+                            {roomImages.map((image, imageIndex) => (
+                              <button
+                                key={image.imageSrc}
+                                type="button"
+                                className={`forest-villa-room-card__anchor ${
+                                  imageIndex === activeImageIndex
+                                    ? 'forest-villa-room-card__anchor--active'
+                                    : ''
+                                }`}
+                                aria-label={`${imageIndex + 1}번 이미지 보기`}
+                                aria-pressed={imageIndex === activeImageIndex}
+                                onClick={() =>
+                                  setRoomImageIndexes((previous) => ({
+                                    ...previous,
+                                    [room.id]: imageIndex,
+                                  }))
+                                }
+                              />
+                            ))}
+                          </div>
+                        </>
+                      ) : (
+                        <>
+                          <span
+                            className={`forest-villa-room-card__arrow forest-villa-room-card__arrow--previous forest-villa-room-card__arrow--${config.roomImageArrowColors[index]}`}
+                            aria-hidden="true"
+                          />
+                          <span
+                            className={`forest-villa-room-card__arrow forest-villa-room-card__arrow--next forest-villa-room-card__arrow--${config.roomImageArrowColors[index]}`}
+                            aria-hidden="true"
+                          />
+                        </>
+                      )}
+                    </div>
+
+                    <div className="forest-villa-room-card__body">
                     <div className="forest-villa-room-card__top">
                       <h3 className="forest-villa-room-card__name">
                         {room.name}
@@ -623,9 +711,10 @@ export function VillaDetailTemplate({
                         객실 선택
                       </button>
                     </div>
-                  </div>
-                </article>
-              ))}
+                    </div>
+                  </article>
+                );
+              })}
             </div>
           </section>
 
@@ -840,54 +929,199 @@ export function VillaDetailTemplate({
               )}
             </div>
 
-            <div className="forest-villa-room-picker">
-              <button
-                type="button"
-                className="forest-villa-room-picker__trigger"
-                aria-expanded={isRoomMenuOpen}
-                onClick={() => setIsRoomMenuOpen((prev) => !prev)}
-              >
-                <VillaRoomSummaryContent room={selectedRoom} />
-                <span
-                  className={`forest-villa-room-picker__chevron ${
-                    isRoomMenuOpen
-                      ? 'forest-villa-room-picker__chevron--open'
-                      : ''
-                  }`}
-                  aria-hidden="true"
-                />
-              </button>
-
-              {isRoomMenuOpen && (
-                <div
-                  className="forest-villa-room-picker__dropdown"
-                  role="listbox"
-                  aria-label="다른 객실 선택"
+            <div className="forest-villa-booking-card__room-column">
+              <div className="forest-villa-room-picker">
+                <button
+                  type="button"
+                  className="forest-villa-room-picker__trigger"
+                  aria-expanded={isRoomMenuOpen}
+                  onClick={() => setIsRoomMenuOpen((prev) => !prev)}
                 >
-                  {otherRooms.map((room) => (
-                    <button
-                      key={room.id}
-                      type="button"
-                      role="option"
-                      aria-selected={false}
-                      className="forest-villa-room-picker__option"
-                      onClick={() => {
-                        setSelectedRoomId(room.id);
-                        setIsRoomMenuOpen(false);
-                      }}
-                    >
-                      <VillaRoomSummaryContent room={room} />
-                    </button>
-                  ))}
-                </div>
-              )}
+                  <VillaRoomSummaryContent room={selectedRoom} />
+                  <span
+                    className={`forest-villa-room-picker__chevron ${
+                      isRoomMenuOpen
+                        ? 'forest-villa-room-picker__chevron--open'
+                        : ''
+                    }`}
+                    aria-hidden="true"
+                  />
+                </button>
+
+                {isRoomMenuOpen && (
+                  <div
+                    className="forest-villa-room-picker__dropdown"
+                    role="listbox"
+                    aria-label="다른 객실 선택"
+                  >
+                    {otherRooms.map((room) => (
+                      <button
+                        key={room.id}
+                        type="button"
+                        role="option"
+                        aria-selected={false}
+                        className="forest-villa-room-picker__option"
+                        onClick={() => {
+                          setSelectedRoomId(room.id);
+                          setIsRoomMenuOpen(false);
+                        }}
+                      >
+                        <VillaRoomSummaryContent room={room} />
+                      </button>
+                    ))}
+                  </div>
+                )}
+              </div>
+
+              <div className="forest-villa-booking-card__rate">
+                <span className="forest-villa-booking-card__rate-price">
+                  {formatWon(selectedRoom.nightlyPrice)}
+                </span>
+                <span className="forest-villa-booking-card__rate-unit">
+                  /박
+                </span>
+              </div>
             </div>
 
-            <div className="forest-villa-booking-card__rate">
-              <span className="forest-villa-booking-card__rate-price">
-                {formatWon(selectedRoom.nightlyPrice)}
-              </span>
-              <span className="forest-villa-booking-card__rate-unit">/박</span>
+            <div className="forest-villa-options" aria-label="옵션 선택">
+              <p className="forest-villa-options__heading">Option</p>
+
+              <div className="forest-villa-options__categories">
+                {RESERVE_OPTION_CATEGORIES.map((category, categoryIdx) => {
+                  const isOpen = openOptionId === category.id;
+                  const hasNextCategory =
+                    categoryIdx < RESERVE_OPTION_CATEGORIES.length - 1;
+                  return (
+                    <div
+                      key={category.id}
+                      className="forest-villa-options__category"
+                    >
+                      <button
+                        type="button"
+                        className="forest-villa-options__trigger"
+                        aria-expanded={isOpen}
+                        onClick={() =>
+                          setOpenOptionId((prev) =>
+                            prev === category.id ? null : category.id,
+                          )
+                        }
+                      >
+                        <span className="forest-villa-options__category-title">
+                          {category.heading}
+                        </span>
+                        <span
+                          className={`forest-villa-options__toggle-icon ${
+                            isOpen
+                              ? 'forest-villa-options__toggle-icon--open'
+                              : ''
+                          }`}
+                          aria-hidden="true"
+                        >
+                          <img
+                            src="/icons/plus-btn.svg"
+                            alt=""
+                            width={9}
+                            height={9}
+                            className="forest-villa-options__icon-plus"
+                          />
+                          <img
+                            src="/icons/minus-btn.svg"
+                            alt=""
+                            width={9}
+                            height={1}
+                            className="forest-villa-options__icon-minus"
+                          />
+                        </span>
+                      </button>
+
+                      {isOpen && (
+                        <div className="forest-villa-options__panel">
+                          {category.items.map((item) => (
+                            <div
+                              key={item.id}
+                              className="forest-villa-options__item"
+                            >
+                              <div className="forest-villa-options__info">
+                                <span className="forest-villa-options__title">
+                                  {item.title}
+                                </span>
+                                <span className="forest-villa-options__sub">
+                                  {item.subtitle}
+                                </span>
+                              </div>
+
+                              <div className="forest-villa-options__variants">
+                                {item.variants.map((variant) => {
+                                  const qty = optionQuantities[variant.id] ?? 0;
+                                  const maxReached =
+                                    variant.maxQty !== undefined &&
+                                    qty >= variant.maxQty;
+                                  return (
+                                    <div
+                                      key={variant.id}
+                                      className="forest-villa-options__variant"
+                                    >
+                                      {variant.label && (
+                                        <span className="forest-villa-options__variant-label">
+                                          {variant.label}
+                                        </span>
+                                      )}
+                                      <span className="forest-villa-options__price">
+                                        {formatOptionPrice(variant.price)}
+                                      </span>
+                                      <div className="forest-villa-options__stepper">
+                                        <button
+                                          type="button"
+                                          className="forest-villa-options__stepper-btn"
+                                          disabled={qty <= 0}
+                                          aria-label={`${item.title}${variant.label ? ` ${variant.label}` : ''} 수량 감소`}
+                                          onClick={() =>
+                                            updateOptionQuantity(
+                                              variant.id,
+                                              -1,
+                                              variant.maxQty,
+                                            )
+                                          }
+                                        >
+                                          -
+                                        </button>
+                                        <span className="forest-villa-options__stepper-qty">
+                                          {qty}
+                                        </span>
+                                        <button
+                                          type="button"
+                                          className="forest-villa-options__stepper-btn"
+                                          disabled={maxReached}
+                                          aria-label={`${item.title}${variant.label ? ` ${variant.label}` : ''} 수량 증가`}
+                                          onClick={() =>
+                                            updateOptionQuantity(
+                                              variant.id,
+                                              1,
+                                              variant.maxQty,
+                                            )
+                                          }
+                                        >
+                                          +
+                                        </button>
+                                      </div>
+                                    </div>
+                                  );
+                                })}
+                              </div>
+                            </div>
+                          ))}
+                          {hasNextCategory && (
+                            <div
+                              className="forest-villa-options__divider"
+                              aria-hidden="true"
+                            />
+                          )}
+                        </div>
+                      )}
+                    </div>
+                  );
+                })}
+              </div>
             </div>
 
             <div className="forest-villa-summary">
@@ -899,6 +1133,17 @@ export function VillaDetailTemplate({
                   {formatWon(selectedRoom.nightlyPrice)} x {nights}박
                 </span>
               </div>
+
+              {optionsFeeTotal > 0 && (
+                <div className="forest-villa-summary__row forest-villa-summary__row--option">
+                  <span className="forest-villa-summary__fee-label">
+                    옵션 요금
+                  </span>
+                  <span className="forest-villa-summary__fee-value">
+                    + {formatWon(optionsFeeTotal)}
+                  </span>
+                </div>
+              )}
 
               <div className="forest-villa-summary__divider" aria-hidden="true" />
 

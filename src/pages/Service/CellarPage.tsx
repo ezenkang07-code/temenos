@@ -16,6 +16,7 @@ interface CellarCardData {
   id: string;
   title: string;
   descriptionLines: readonly string[];
+  mobileDescriptionLines: readonly string[];
   hours: readonly CellarDetailRow[];
   info: readonly CellarDetailRow[];
   imageSrc: string;
@@ -29,6 +30,25 @@ const CELLAR_INTRO_LINES = [
   '테메노스의 다이닝 바에서 오직 이곳에서만 누릴 수 있는 특별한 여유를 경험해 보세요.',
 ] as const;
 
+const CELLAR_INTRO_MOBILE_PARAGRAPHS: readonly (readonly string[])[] = [
+  [
+    '이곳에서는 일상의 분주함을 잠시 내려놓고',
+    '식사의 속도를 천천히 늦춰보세요.',
+    '소중한 사람과 마주 앉아 나누는 대화,',
+    '창밖의 풍경을 바라보는 짧은 침묵,',
+    '그리고 은은한 조명 아래 이어지는 여유로운 시간까지',
+    '모두 하나의 소중한 경험이 됩니다.',
+  ],
+  [
+    '음식의 맛을 넘어 공간의 분위기와 함께하는',
+    '순간까지 깊이 음미하는 곳.',
+  ],
+  [
+    '테메노스의 다이닝과 바에서 오직 이곳에서만',
+    '누릴 수 있는 특별한 여유를 경험해 보세요.',
+  ],
+];
+
 const CELLAR_SLIDES: readonly CellarCardData[] = [
   {
     id: 'main-cellar',
@@ -39,6 +59,13 @@ const CELLAR_SLIDES: readonly CellarCardData[] = [
       '큐레이션한 와인 페어링 디너 코스까지,',
       '자연의 리듬을 오감으로 경험하는',
       '식탁을 제안합니다.',
+    ],
+    mobileDescriptionLines: [
+      '테메노스의 메인 다이닝 공간입니다.',
+      '아침의 신선한 팜투테이블 조식부터',
+      '소믈리에가 큐레이션한 와인 페어링',
+      '디너 코스까지, 자연의 리듬을',
+      '오감으로 경험하는 식탁을 제안합니다.',
     ],
     hours: [
       { label: 'Breakfast', value: '07:30 - 10:30' },
@@ -63,6 +90,13 @@ const CELLAR_SLIDES: readonly CellarCardData[] = [
       '브런치와 함께 여유로운 오후의 휴식을',
       '만끽하실 수 있습니다.',
     ],
+    mobileDescriptionLines: [
+      '셀러 하우스 1층의 올데이 라운지입니다.',
+      '스페셜티 커피와 향긋한 야생화 블렌딩 티,',
+      '제철 과일을 곁들인 정갈한 디저트 및',
+      '가벼운 브런치와 함께 여유로운 오후의 휴식을',
+      '만끽하실 수 있습니다.',
+    ],
     hours: [{ label: 'Hours', value: '10:00 - 20:00' }],
     info: [
       { label: 'Location', value: 'Cellar 하우스 1층 로비' },
@@ -79,6 +113,13 @@ const CELLAR_SLIDES: readonly CellarCardData[] = [
     id: 'botanica',
     title: 'botanica',
     descriptionLines: [
+      '셀러 하우스 최상층의 프라이빗 바입니다.',
+      '테메노스 숲에서 채집한 야생 허브와',
+      '보태니컬 재료를 우린 시그니처 칵테일,',
+      '엄선된 내추럴 와인과 함께 깊은 밤의 정적 속에서',
+      '사적인 여운을 즐겨보세요.',
+    ],
+    mobileDescriptionLines: [
       '셀러 하우스 최상층의 프라이빗 바입니다.',
       '테메노스 숲에서 채집한 야생 허브와',
       '보태니컬 재료를 우린 시그니처 칵테일,',
@@ -144,8 +185,11 @@ function CellarCardContent({ card }: { card: CellarCardData }) {
     <>
       <div className="cellar-card__header">
         <h3 className="cellar-card__title">{card.title}</h3>
-        <p className="cellar-card__desc">
+        <p className="cellar-card__desc cellar-card__desc--desktop">
           {renderMultilineLines(card.descriptionLines)}
+        </p>
+        <p className="cellar-card__desc cellar-card__desc--mobile">
+          {renderMultilineLines(card.mobileDescriptionLines)}
         </p>
       </div>
 
@@ -347,7 +391,7 @@ export function CellarPage(_props: SubMenuPageProps) {
 
       if (currentPane) {
         const title = currentPane.querySelector('.cellar-card__title');
-        const desc = currentPane.querySelector('.cellar-card__desc');
+        const descriptions = currentPane.querySelectorAll('.cellar-card__desc');
         const divider = currentPane.querySelector('.cellar-card__divider');
         const rows = currentPane.querySelectorAll('.cellar-card__row');
 
@@ -361,13 +405,13 @@ export function CellarPage(_props: SubMenuPageProps) {
               ease: 'power3.out',
               clearProps: 'transform,opacity',
             },
-            0.16,
+            0.26,
           );
         }
 
-        if (desc) {
+        if (descriptions.length > 0) {
           tl.from(
-            desc,
+            descriptions,
             {
               x: dir * 16,
               opacity: 0,
@@ -375,7 +419,7 @@ export function CellarPage(_props: SubMenuPageProps) {
               ease: 'power3.out',
               clearProps: 'transform,opacity',
             },
-            0.22,
+            0.32,
           );
         }
 
@@ -388,7 +432,7 @@ export function CellarPage(_props: SubMenuPageProps) {
               ease: 'expo.out',
               clearProps: 'transform',
             },
-            0.26,
+            0.36,
           );
         }
 
@@ -403,7 +447,7 @@ export function CellarPage(_props: SubMenuPageProps) {
               ease: 'power2.out',
               clearProps: 'transform,opacity',
             },
-            0.28,
+            0.38,
           );
         }
       }
@@ -431,9 +475,17 @@ export function CellarPage(_props: SubMenuPageProps) {
             ))}
           </span>
         </h2>
-        <p className="cellar-intro__desc">
+        <p className="cellar-intro__desc cellar-intro__desc--desktop">
           {renderMultilineLines(CELLAR_INTRO_LINES, 'cellar-intro__desc-line')}
         </p>
+        {CELLAR_INTRO_MOBILE_PARAGRAPHS.map((lines, index) => (
+          <p
+            key={`mobile-${index}`}
+            className="cellar-intro__desc cellar-intro__desc--mobile"
+          >
+            {renderMultilineLines(lines, 'cellar-intro__desc-line')}
+          </p>
+        ))}
       </section>
 
       <section

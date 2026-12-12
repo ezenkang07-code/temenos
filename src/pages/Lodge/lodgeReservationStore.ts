@@ -138,6 +138,109 @@ export interface LodgeReservationState {
   adults: number;
   children: number;
   selectedRoomId: string;
+  optionQuantities: Record<string, number>;
+}
+
+export interface ReserveOptionVariant {
+  id: string;
+  label?: string;
+  price: number;
+  maxQty?: number;
+}
+
+export interface ReserveOptionItem {
+  id: string;
+  title: string;
+  subtitle: string;
+  variants: readonly ReserveOptionVariant[];
+}
+
+export interface ReserveOptionCategory {
+  id: string;
+  heading: string;
+  items: readonly ReserveOptionItem[];
+}
+
+export const RESERVE_OPTION_CATEGORIES: readonly ReserveOptionCategory[] = [
+  {
+    id: 'dining',
+    heading: 'DINING',
+    items: [
+      {
+        id: 'adult-breakfast',
+        title: '성인 조식 추가',
+        subtitle: '성인 1인 기준 / 뷔페 이용',
+        variants: [{ id: 'adult-breakfast', price: 16000 }],
+      },
+      {
+        id: 'child-breakfast',
+        title: '어린이 조식 추가',
+        subtitle: '초등생 이하',
+        variants: [{ id: 'child-breakfast', price: 6000 }],
+      },
+      {
+        id: 'room-service',
+        title: '룸서비스 세트',
+        subtitle: '객실에서 즐기는 프라이빗 다이닝',
+        variants: [{ id: 'room-service', price: 60000, maxQty: 1 }],
+      },
+    ],
+  },
+  {
+    id: 'wellness',
+    heading: 'WELLNESS',
+    items: [
+      {
+        id: 'premium-spa',
+        title: '프리미엄 스파',
+        subtitle: '60분 / 90분 시간 선택',
+        variants: [
+          { id: 'spa-60', label: '60분', price: 27000, maxQty: 1 },
+          { id: 'spa-90', label: '90분', price: 37000, maxQty: 1 },
+        ],
+      },
+      {
+        id: 'yoga-program',
+        title: '요가 프로그램',
+        subtitle: '1시간 10분 Class',
+        variants: [{ id: 'yoga-program', price: 20000, maxQty: 1 }],
+      },
+    ],
+  },
+  {
+    id: 'special',
+    heading: 'SPECIAL',
+    items: [
+      {
+        id: 'anniversary-setting',
+        title: '기념일 세팅',
+        subtitle: '케이크 및 객실 데코레이션',
+        variants: [{ id: 'anniversary-setting', price: 60000, maxQty: 1 }],
+      },
+    ],
+  },
+  {
+    id: 'service',
+    heading: 'SERVICE',
+    items: [
+      {
+        id: 'valet-parking',
+        title: '발렛 파킹',
+        subtitle: '1박 기준',
+        variants: [{ id: 'valet-parking', price: 60000, maxQty: 1 }],
+      },
+      {
+        id: 'late-checkout',
+        title: '레이트 체크아웃',
+        subtitle: '최대 14:00까지 연장 가능',
+        variants: [{ id: 'late-checkout', price: 60000, maxQty: 1 }],
+      },
+    ],
+  },
+];
+
+export function formatOptionPrice(amount: number): string {
+  return `+ ${amount.toLocaleString('ko-KR')} KRW`;
 }
 
 const STORAGE_KEY = 'temenos-lodge-reservation';
@@ -149,7 +252,19 @@ const DEFAULT_RESERVATION: LodgeReservationState = {
   adults: 2,
   children: 1,
   selectedRoomId: 'forest-villa-suite-terrace',
+  optionQuantities: {},
 };
+
+function sanitizeOptionQuantities(raw: unknown): Record<string, number> {
+  if (!raw || typeof raw !== 'object') return {};
+  const result: Record<string, number> = {};
+  for (const [key, value] of Object.entries(raw as Record<string, unknown>)) {
+    if (typeof value === 'number' && Number.isInteger(value) && value > 0) {
+      result[key] = value;
+    }
+  }
+  return result;
+}
 
 function readInitialReservation(): LodgeReservationState {
   if (typeof window === 'undefined') return DEFAULT_RESERVATION;
@@ -179,6 +294,7 @@ function readInitialReservation(): LodgeReservationState {
         LODGE_RESERVATION_ROOMS.some((room) => room.id === parsed.selectedRoomId)
           ? parsed.selectedRoomId
           : DEFAULT_RESERVATION.selectedRoomId,
+      optionQuantities: sanitizeOptionQuantities(parsed.optionQuantities),
     };
   } catch {
     return DEFAULT_RESERVATION;
@@ -301,6 +417,26 @@ export function useLodgeReservation() {
     }));
   };
 
+  const updateOptionQuantity = (
+    variantId: string,
+    delta: number,
+    maxQty?: number,
+  ) => {
+    updateReservation((prev) => {
+      const current = prev.optionQuantities[variantId] ?? 0;
+      const upperBound = maxQty ?? 99;
+      const next = Math.max(0, Math.min(upperBound, current + delta));
+      if (next === current) return prev;
+      return {
+        ...prev,
+        optionQuantities: {
+          ...prev.optionQuantities,
+          [variantId]: next,
+        },
+      };
+    });
+  };
+
   const displayCheckOut =
     reservation.checkOutDate || addDaysToIso(reservation.checkInDate, 1);
   const selectedRoom = getLodgeRoomById(reservation.selectedRoomId);
@@ -313,5 +449,6 @@ export function useLodgeReservation() {
     setAdults,
     setChildren,
     setSelectedRoomId,
+    updateOptionQuantity,
   };
 }

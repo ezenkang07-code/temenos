@@ -1,6 +1,6 @@
 .esg-page {
   width: 100%;
-  min-height: calc(100vh - var(--header-height) - 379px);
+  min-height: calc(100vh - var(--header-height) - 261px);
   background-color: var(--bg-color);
   overflow-x: clip;
 }
@@ -46,7 +46,7 @@
   background-color: var(--sub-bg-color);
 }
 
-.esg-sustainability__visual + .esg-sustainability__visual {
+.esg-sustainability__visual+.esg-sustainability__visual {
   margin-top: clamp(40px, 4.167vw, 80px);
 }
 
@@ -63,8 +63,7 @@
 .esg-pillar__overlay {
   position: absolute;
   inset: 0;
-  padding: clamp(32px, 4.167vw, 80px) calc(33.9205% + clamp(20px, 2.083vw, 40px))
-    clamp(28px, 2.5vw, 48px) clamp(36px, 7.76vw, 149px);
+  padding: clamp(32px, 4.167vw, 80px) calc(33.9205% + clamp(20px, 2.083vw, 40px)) clamp(28px, 2.5vw, 48px) clamp(36px, 7.76vw, 149px);
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -124,15 +123,19 @@
   flex-direction: column;
   justify-content: center;
   align-items: flex-start;
-  padding: clamp(12px, 1.0417vw, 20px) clamp(16px, 0.9vw, 20px)
-    clamp(12px, 1.0417vw, 20px) clamp(22px, 3.6458vw, 70px);
+  padding: clamp(12px, 1.0417vw, 20px) clamp(16px, 0.9vw, 20px) clamp(12px, 1.0417vw, 20px) clamp(22px, 3.6458vw, 70px);
   text-align: left;
   background-color: transparent;
-  transition: background-color 350ms ease;
 }
 
-.esg-pillar__side-item:hover {
-  background-color: var(--esg-side-hover-bg, rgba(137, 161, 100, 0.5));
+@media (hover: hover) and (min-width: 1025px) {
+  .esg-pillar__side-item {
+    transition: background-color 350ms ease;
+  }
+
+  .esg-pillar__side-item:hover {
+    background-color: var(--esg-side-hover-bg, rgba(137, 161, 100, 0.5));
+  }
 }
 
 .esg-pillar__side-item:not(:last-child)::after {
@@ -181,6 +184,7 @@
 }
 
 @media (max-width: 1279px) {
+
   .esg-sustainability__desc br,
   .esg-pillar__desc br {
     display: none;
@@ -188,31 +192,46 @@
 }
 
 @media (max-width: 1024px) {
+  .esg-sustainability__desc {
+    font-size: clamp(15px, 1.75vw, 18px);
+  }
+
+  .esg-sustainability__desc br,
+  .esg-pillar__desc br,
+  .esg-pillar__side-desc br {
+    display: none;
+  }
+
+  .esg-pillar__desc span:not(:last-child)::after,
+  .esg-pillar__side-desc span:not(:last-child)::after {
+    content: ' ';
+  }
+
   .esg-sustainability__visual {
     aspect-ratio: auto;
     min-height: 0;
     display: flex;
     flex-direction: column;
+    margin-top: clamp(48px, 7.8vw, 80px);
+  }
+
+  .esg-sustainability__visual+.esg-sustainability__visual {
+    margin-top: clamp(48px, 7.8vw, 80px);
   }
 
   .esg-pillar__overlay {
     position: relative;
-    padding: clamp(28px, 4.5vw, 44px) clamp(24px, 3.8vw, 36px)
-      clamp(26px, 4vw, 40px) clamp(24px, 4.8vw, 48px);
-  }
-
-  .esg-pillar__eyebrow {
-    font-size: clamp(13px, 1.5vw, 15px);
+    padding: clamp(28px, 4.3vw, 44px) clamp(24px, 3.5vw, 36px) clamp(28px, 3.9vw, 40px) clamp(28px, 4.7vw, 48px);
   }
 
   .esg-pillar__title {
-    margin-top: 16px;
-    font-size: clamp(24px, 3.2vw, 32px);
+    margin-top: clamp(12px, 1.6vw, 16px);
+    font-size: clamp(26px, 3.125vw, 32px);
   }
 
   .esg-pillar__desc {
-    margin-top: 18px;
-    font-size: clamp(14px, 1.7vw, 16px);
+    margin-top: clamp(14px, 1.95vw, 20px);
+    font-size: clamp(14px, 1.56vw, 16px);
   }
 
   .esg-pillar__side {
@@ -225,37 +244,161 @@
   }
 
   .esg-pillar__side-item {
-    padding: clamp(20px, 3vw, 28px) clamp(24px, 3.8vw, 36px)
-      clamp(20px, 3vw, 28px) clamp(24px, 4.8vw, 48px);
+    padding: clamp(20px, 2.7vw, 28px) clamp(24px, 3.5vw, 36px);
   }
 
   .esg-pillar__side-title {
-    font-size: clamp(17px, 2.2vw, 22px);
+    font-size: clamp(18px, 2.15vw, 22px);
   }
 
   .esg-pillar__side-subtitle {
-    margin-top: 8px;
-    font-size: clamp(13px, 1.5vw, 15px);
+    margin-top: clamp(8px, 0.98vw, 10px);
+    font-size: clamp(13px, 1.46vw, 15px);
   }
 
   .esg-pillar__side-desc {
-    margin-top: clamp(12px, 2vw, 20px);
-    font-size: clamp(13px, 1.5vw, 15px);
+    margin-top: clamp(14px, 1.95vw, 20px);
+    font-size: clamp(13px, 1.46vw, 15px);
     line-height: 1.5;
   }
 }
 
-@media (max-width: 640px) {
+@media (max-width: 768px) {
+  .esg-sustainability {
+    margin-top: 56px;
+  }
+
   .esg-sustainability__visual {
-    border-radius: 20px;
+    margin-top: 56px;
+    border-radius: 24px;
   }
 
   .esg-pillar__overlay {
-    padding: 28px 22px;
+    padding: clamp(24px, 4.7vw, 36px) clamp(20px, 3.65vw, 28px);
+  }
+
+  .esg-pillar__title {
+    font-size: clamp(24px, 3.65vw, 28px);
+  }
+
+  .esg-pillar__desc {
+    margin-top: clamp(14px, 2.1vw, 16px);
+    font-size: clamp(14px, 1.95vw, 15px);
   }
 
   .esg-pillar__side-item {
-    padding: 22px;
+    padding: clamp(20px, 3.125vw, 24px) clamp(22px, 3.65vw, 28px);
+  }
+
+  .esg-pillar__side-title {
+    font-size: clamp(18px, 2.6vw, 20px);
+  }
+
+  .esg-pillar__side-subtitle {
+    margin-top: clamp(8px, 1.3vw, 10px);
+    font-size: clamp(13px, 1.82vw, 14px);
+  }
+
+  .esg-pillar__side-desc {
+    margin-top: clamp(14px, 2.1vw, 16px);
+    font-size: clamp(13px, 1.82vw, 14px);
+  }
+}
+
+@media (max-width: 640px) {
+  .esg-sustainability {
+    margin-top: 48px;
+  }
+
+  .esg-sustainability__desc {
+    font-size: clamp(14px, 2.34vw, 15px);
+  }
+
+  .esg-sustainability__visual {
+    margin-top: clamp(32px, 6.25vw, 40px);
+    border-radius: 20px;
+  }
+
+  .esg-sustainability__visual+.esg-sustainability__visual {
+    margin-top: clamp(32px, 6.25vw, 40px);
+  }
+
+  .esg-pillar__overlay {
+    padding: clamp(20px, 4.4vw, 28px) clamp(16px, 3.75vw, 24px);
+  }
+
+  .esg-pillar__eyebrow {
+    gap: clamp(8px, 1.56vw, 10px);
+    font-size: clamp(13px, 2.19vw, 14px);
+  }
+
+  .esg-pillar__title {
+    margin-top: clamp(12px, 2.19vw, 14px);
+    font-size: clamp(20px, 3.75vw, 24px);
+  }
+
+  .esg-pillar__desc {
+    margin-top: clamp(12px, 2.19vw, 14px);
+    font-size: clamp(13px, 2.19vw, 14px);
+  }
+
+  .esg-pillar__side-item {
+    padding: clamp(18px, 3.4vw, 22px) clamp(16px, 3.75vw, 24px);
+  }
+
+  .esg-pillar__side-title {
+    font-size: clamp(16px, 2.8vw, 18px);
+  }
+
+  .esg-pillar__side-subtitle {
+    margin-top: clamp(8px, 1.56vw, 10px);
+    font-size: clamp(13px, 2.19vw, 14px);
+  }
+
+  .esg-pillar__side-desc {
+    margin-top: clamp(12px, 2.19vw, 14px);
+    font-size: clamp(12.5px, 2.11vw, 13.5px);
+  }
+}
+
+@media (max-width: 480px) {
+  .esg-sustainability__desc {
+    font-size: clamp(13px, 2.92vw, 14px);
+  }
+
+  .esg-pillar__overlay {
+    padding: clamp(18px, 5vw, 24px) clamp(16px, 4.2vw, 20px);
+  }
+
+  .esg-pillar__eyebrow {
+    gap: clamp(6px, 1.67vw, 8px);
+    font-size: clamp(12px, 2.7vw, 13px);
+  }
+
+  .esg-pillar__title {
+    margin-top: clamp(10px, 2.5vw, 12px);
+    font-size: clamp(20px, 4.6vw, 22px);
+  }
+
+  .esg-pillar__desc {
+    margin-top: clamp(10px, 2.5vw, 12px);
+    font-size: clamp(12.5px, 2.82vw, 13.5px);
+  }
+
+  .esg-pillar__side-item {
+    padding: clamp(16px, 4.2vw, 20px);
+  }
+
+  .esg-pillar__side-title {
+    font-size: clamp(15px, 3.54vw, 17px);
+  }
+
+  .esg-pillar__side-subtitle {
+    font-size: clamp(12px, 2.7vw, 13px);
+  }
+
+  .esg-pillar__side-desc {
+    font-size: clamp(12px, 2.7vw, 13px);
   }
 }
 
@@ -272,8 +415,7 @@
   width: 100%;
   max-width: var(--layout-max-width);
   margin: 0 auto;
-  padding: clamp(48px, 4.167vw, 80px) var(--layout-side-margin)
-    clamp(32px, 2.083vw, 40px);
+  padding: clamp(48px, 4.167vw, 80px) var(--layout-side-margin) clamp(32px, 2.083vw, 40px);
 }
 
 .esg-metrics__eyebrow {
@@ -297,8 +439,7 @@
 .esg-metrics__card {
   position: relative;
   min-height: clamp(240px, 19.0625vw, 366px);
-  padding: clamp(28px, 4.167vw, 80px) clamp(16px, 2.9167vw, 56px)
-    clamp(28px, 4.167vw, 80px) clamp(18px, 4.167vw, 80px);
+  padding: clamp(28px, 4.167vw, 80px) clamp(16px, 2.9167vw, 56px) clamp(28px, 4.167vw, 80px) clamp(18px, 4.167vw, 80px);
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -358,18 +499,17 @@
   }
 
   .esg-metrics__inner {
-    padding: clamp(48px, 6.2vw, 64px) var(--layout-side-margin)
-      clamp(36px, 4.6vw, 48px);
+    padding: clamp(48px, 6.2vw, 64px) var(--layout-side-margin) clamp(36px, 4.6vw, 48px);
   }
 
   .esg-metrics__grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 32px 24px;
+    gap: clamp(24px, 3.125vw, 32px) clamp(18px, 2.34vw, 24px);
   }
 
   .esg-metrics__card {
-    min-height: clamp(200px, 26vw, 260px);
-    padding: clamp(24px, 3.5vw, 36px) clamp(18px, 2.8vw, 28px);
+    min-height: clamp(220px, 25.39vw, 260px);
+    padding: clamp(24px, 3.5vw, 36px) clamp(20px, 2.7vw, 28px);
   }
 
   .esg-metrics__card:not(:last-child)::after {
@@ -383,30 +523,43 @@
   }
 
   .esg-metrics__value {
-    font-size: clamp(54px, 7.2vw, 72px);
+    font-size: clamp(64px, 7.03vw, 72px);
   }
 
   .esg-metrics__label {
-    margin-top: clamp(20px, 2.8vw, 28px);
-    font-size: clamp(14px, 1.6vw, 15px);
+    margin-top: clamp(20px, 2.73vw, 28px);
+    font-size: clamp(14px, 1.46vw, 15px);
   }
 
   .esg-metrics__desc {
-    margin-top: 14px;
-    font-size: clamp(14px, 1.6vw, 16px);
+    margin-top: clamp(14px, 1.56vw, 16px);
+    font-size: clamp(14px, 1.56vw, 16px);
   }
 }
 
 @media (max-width: 640px) {
+  .esg-metrics {
+    margin-top: 56px;
+  }
+
+  .esg-metrics__inner {
+    padding: clamp(36px, 7.5vw, 48px) var(--layout-side-margin) clamp(32px, 6.25vw, 40px);
+  }
+
+  .esg-metrics__eyebrow {
+    gap: 10px;
+    font-size: 14px;
+  }
+
   .esg-metrics__grid {
-    margin-top: 28px;
+    margin-top: clamp(24px, 4.375vw, 28px);
     grid-template-columns: 1fr;
     gap: 0;
   }
 
   .esg-metrics__card {
     min-height: 0;
-    padding: 28px 8px;
+    padding: clamp(24px, 5vw, 32px) clamp(12px, 3.75vw, 24px);
   }
 
   .esg-metrics__card:nth-child(odd):not(:last-child)::after,
@@ -422,16 +575,24 @@
   }
 
   .esg-metrics__value {
-    font-size: clamp(52px, 14vw, 64px);
+    font-size: clamp(52px, 10vw, 64px);
   }
 
   .esg-metrics__label {
-    margin-top: 20px;
-    font-size: 15px;
+    margin-top: clamp(20px, 3.75vw, 24px);
+    font-size: clamp(14px, 2.35vw, 15px);
   }
 
   .esg-metrics__desc {
-    margin-top: 12px;
-    font-size: 14.5px;
+    margin-top: clamp(12px, 2.2vw, 14px);
+    font-size: clamp(14px, 2.35vw, 15px);
+  }
+
+  .esg-metrics__desc br {
+    display: none;
+  }
+
+  .esg-metrics__desc span:not(:last-child)::after {
+    content: ' ';
   }
 }

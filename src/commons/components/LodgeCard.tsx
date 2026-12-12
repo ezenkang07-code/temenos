@@ -7,10 +7,8 @@ export interface LodgeCardProps {
   title: string;
   features: readonly string[];
   price: string;
-  viewMoreLabel?: string;
   reserveLabel?: string;
   className?: string;
-  onViewMore?: () => void;
   onReserve?: () => void;
 }
 
@@ -20,10 +18,8 @@ export function LodgeCard({
   title,
   features,
   price,
-  viewMoreLabel = 'view more →',
-  reserveLabel = '예약하기',
+  reserveLabel = '객실 더보기',
   className = '',
-  onViewMore,
   onReserve,
 }: LodgeCardProps) {
   const classes = className
@@ -45,13 +41,6 @@ export function LodgeCard({
       <div className="commons-lodge-card__body">
         <div className="commons-lodge-card__top-row">
           <h3 className="commons-lodge-card__title aboreto-regular">{title}</h3>
-          <button
-            type="button"
-            className="commons-lodge-card__view-more"
-            onClick={onViewMore}
-          >
-            {viewMoreLabel}
-          </button>
         </div>
 
         <div className="commons-lodge-card__info-row">

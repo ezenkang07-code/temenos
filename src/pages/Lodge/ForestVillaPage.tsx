@@ -19,6 +19,7 @@ const FOREST_VILLA_CONFIG: VillaDetailPageConfig = {
   sliderAriaLabel: 'Forest Villa 객실 이미지 슬라이드',
   introTitle: '포레스트 빌라, 영혼을 깨우는 럭셔리 웰니스 성소',
   slides: FOREST_VILLA_SLIDES,
+  roomImageArrowColors: ['bg-color', 'bg-color', 'bg-color'],
   rooms: [
     {
       id: 'forest-villa-suite-terrace',
@@ -29,6 +30,16 @@ const FOREST_VILLA_CONFIG: VillaDetailPageConfig = {
       nightlyPrice: 550000,
       imageSrc: '/images/lodge-forest-01.jpg',
       imageAlt: 'TEMENOS Forest Villa - Suite, Terrace',
+      imageSlides: [
+        {
+          imageSrc: '/images/forest-slide-1.jpg',
+          imageAlt: 'TEMENOS Forest Villa Suite, Terrace 이미지 1',
+        },
+        {
+          imageSrc: '/images/forest-slide-2.jpg',
+          imageAlt: 'TEMENOS Forest Villa Suite, Terrace 이미지 2',
+        },
+      ],
     },
     {
       id: 'forest-villa-2-bedrooms',
@@ -39,6 +50,16 @@ const FOREST_VILLA_CONFIG: VillaDetailPageConfig = {
       nightlyPrice: 680000,
       imageSrc: '/images/lodge-forest-02.jpg',
       imageAlt: 'TEMENOS Forest Villa - 2 Bedrooms (Garden Pool)',
+      imageSlides: [
+        {
+          imageSrc: '/images/forest-slide-3.jpg',
+          imageAlt: 'TEMENOS Forest Villa 2 Bedrooms 이미지 1',
+        },
+        {
+          imageSrc: '/images/forest-slide-4.jpg',
+          imageAlt: 'TEMENOS Forest Villa 2 Bedrooms 이미지 2',
+        },
+      ],
     },
     {
       id: 'forest-villa-3-bedrooms',
@@ -49,6 +70,16 @@ const FOREST_VILLA_CONFIG: VillaDetailPageConfig = {
       nightlyPrice: 890000,
       imageSrc: '/images/lodge-forest-03.jpg',
       imageAlt: 'TEMENOS Forest Villa - 3 Bedrooms (Pool Villa)',
+      imageSlides: [
+        {
+          imageSrc: '/images/forest-slide-5.jpg',
+          imageAlt: 'TEMENOS Forest Villa 3 Bedrooms 이미지 1',
+        },
+        {
+          imageSrc: '/images/forest-slide-6.jpg',
+          imageAlt: 'TEMENOS Forest Villa 3 Bedrooms 이미지 2',
+        },
+      ],
     },
   ],
 };

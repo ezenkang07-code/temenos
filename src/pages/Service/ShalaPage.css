@@ -67,6 +67,10 @@
   word-break: keep-all;
 }
 
+.shala-wellness__desc--mobile {
+  display: none;
+}
+
 .shala-intro__item {
   grid-row: 1;
   display: flex;
@@ -91,6 +95,10 @@
   font-weight: 400;
   line-height: 1;
   color: var(--sub-font2-color);
+}
+
+.shala-wellness__caption--mobile {
+  display: none;
 }
 
 .shala-intro__media {
@@ -214,6 +222,28 @@
 
   .shala-wellness__text {
     padding-top: 0;
+  }
+
+  .shala-intro__desc,
+  .shala-wellness__desc {
+    font-size: 14px;
+  }
+
+  .shala-wellness__desc--desktop,
+  .shala-wellness__caption--desktop {
+    display: none;
+  }
+
+  .shala-wellness__desc--mobile {
+    display: block;
+  }
+
+  .shala-wellness__desc--mobile br {
+    display: initial;
+  }
+
+  .shala-wellness__caption--mobile {
+    display: block;
   }
 }
 
