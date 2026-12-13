@@ -38,9 +38,8 @@ const INTRO_TITLE_LINES_DESKTOP = [
 ] as const;
 
 const INTRO_TITLE_LINES_MOBILE = [
-  'Nothing More',
-  'Than the',
-  'Whispering Green.',
+  'NOTHING MORE THAN THE',
+  'WHISPERING GREEN',
 ] as const;
 
 const INTRO_DESC_LINES = [
@@ -67,6 +66,10 @@ const SERVICE_SECTIONS: readonly ServiceSectionItem[] = [
       '번잡한 도심을 떠나 자연이 건네는 다정한 위로 속에',
       '머물러보세요.',
     ],
+    mobileLines: [
+      '바람의 소리와 햇살의 온기가 머무는 프라이빗 스테이.',
+      '번잡한 도심을 떠나 자연이 건네는 다정한 위로 속에 머물러보세요.',
+    ],
     href: '/service/house',
     imageSrc: '/images/main-house-img.jpg',
     imageAlt: 'TEMENOS HOUSE 공간',
@@ -79,6 +82,10 @@ const SERVICE_SECTIONS: readonly ServiceSectionItem[] = [
       '몸과 마음이 본연의 균형을 되찾는 깊이 있는',
       '수련의 시간을 선사합니다.',
     ],
+    mobileLines: [
+      '숲의 숨결과 고요한 정적이 깃든 요가와 명상의 공간.',
+      '몸과 마음이 본연의 균형을 되찾는 깊이 있는 수련의 시간을 선사합니다.',
+    ],
     href: '/service/shala',
     imageSrc: '/images/main-shala-img.jpg',
     imageAlt: 'TEMENOS SHALA 공간',
@@ -90,6 +97,10 @@ const SERVICE_SECTIONS: readonly ServiceSectionItem[] = [
       '세월의 결이 깃든 아늑하고 프라이빗한 테이스팅',
       '라운지. 머무는 시간의 가치를 더욱 풍요롭게 만드는',
       '미식의 여정을 선사합니다.',
+    ],
+    mobileLines: [
+      '세월의 결이 깃든 아늑하고 프라이빗한 테이스팅 라운지.',
+      '머무는 시간의 가치를 더욱 풍요롭게 만드는 미식의 여정을 선사합니다.',
     ],
     href: '/service/cellar',
     imageSrc: '/images/main-cellar-img.jpg',
@@ -308,17 +319,22 @@ export function MainPage({ onNavigate }: MainPageProps) {
         });
 
         revealTl
-          .from('.main-intro__title-char', {
-            y: 34,
-            rotateX: -32,
-            rotateZ: 2.5,
-            opacity: 0,
-            filter: 'blur(7px)',
-            duration: 1.05,
-            stagger: { each: 0.024, from: 'start' },
-            ease: 'expo.out',
-            clearProps: 'transform,opacity,filter',
-          })
+          .from(
+            isDesktop
+              ? '.main-intro__title-variant--desktop .main-intro__title-char'
+              : '.main-intro__title-variant--mobile .main-intro__title-char',
+            {
+              y: 34,
+              rotateX: -32,
+              rotateZ: 2.5,
+              opacity: 0,
+              filter: 'blur(7px)',
+              duration: 1.05,
+              stagger: { each: 0.024, from: 'start' },
+              ease: 'expo.out',
+              clearProps: 'transform,opacity,filter',
+            },
+          )
           .from(
             '.main-intro__media',
             {

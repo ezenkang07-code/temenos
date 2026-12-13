@@ -6,6 +6,7 @@ export interface ServiceSectionItem {
   id: string;
   title: string;
   lines: readonly string[];
+  mobileLines?: readonly string[];
   href: string;
   imageSrc: string;
   imageAlt: string;
@@ -238,14 +239,23 @@ export function ServiceScrollShowcase({
               <h2 className="service-showcase__title aboreto-regular">
                 {item.title}
               </h2>
-              <p className="service-showcase__desc">
-                {item.lines.map((line, lineIdx) => (
-                  <span key={line}>
-                    {line}
-                    {lineIdx < item.lines.length - 1 && <br />}
-                  </span>
-                ))}
-              </p>
+              <div className="service-showcase__mobile-desc-row">
+                <p className="service-showcase__desc">
+                  {(item.mobileLines ?? item.lines).map(
+                    (line, lineIdx, arr) => (
+                      <span key={line}>
+                        {line}
+                        {lineIdx < arr.length - 1 && <br />}
+                      </span>
+                    ),
+                  )}
+                </p>
+                <ViewMoreButton
+                  href={item.href}
+                  className="service-showcase__mobile-more-btn"
+                  onClick={(e) => handleMoreClick(e, item.href)}
+                />
+              </div>
             </div>
 
             <div className="service-showcase__mobile-visual">
@@ -256,11 +266,6 @@ export function ServiceScrollShowcase({
                   className="service-showcase__img"
                 />
               </div>
-              <ViewMoreButton
-                href={item.href}
-                className="service-showcase__mobile-more-btn"
-                onClick={(e) => handleMoreClick(e, item.href)}
-              />
             </div>
           </section>
         ))}

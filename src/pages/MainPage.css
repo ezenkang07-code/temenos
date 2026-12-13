@@ -586,6 +586,14 @@
 }
 
 @media (max-width: 1279px) {
+  .main-intro__title-variant--desktop {
+    display: none;
+  }
+
+  .main-intro__title-variant--mobile {
+    display: block;
+  }
+
   .main-intro__grid {
     grid-template-columns: minmax(0, 1.15fr) minmax(340px, 418px);
     row-gap: 40px;
@@ -596,15 +604,17 @@
   }
 }
 
+@media (max-width: 1024px) {
+  .main-intro__title {
+    font-size: 28px;
+  }
+
+  .main-intro__desc {
+    font-size: 16px;
+  }
+}
+
 @media (max-width: 900px) {
-  .main-intro__title-variant--desktop {
-    display: none;
-  }
-
-  .main-intro__title-variant--mobile {
-    display: block;
-  }
-
   .main-intro {
     padding-bottom: 80px;
   }
@@ -632,6 +642,12 @@
   }
 }
 
+@media (max-width: 768px) {
+  .main-intro__title {
+    font-size: 24px;
+  }
+}
+
 @media (max-width: 640px) {
   .main-reserve {
     margin-bottom: 48px;
@@ -643,21 +659,21 @@
   }
 
   .main-intro__desc {
-    font-size: 15px;
+    font-size: 16px;
   }
 
   .main-intro__title {
-    font-size: 24px;
+    font-size: 22px;
   }
 }
 
 @media (max-width: 480px) {
   .main-intro__desc {
-    font-size: 14px;
+    font-size: 16px;
   }
 
   .main-intro__title {
-    font-size: 22px;
+    font-size: 20px;
   }
 
   .main-intro__desc-line {
@@ -760,12 +776,24 @@
     padding-top: 120px;
   }
 
+  .main-lodges__title {
+    font-size: 28px;
+  }
+
+  .main-lodges__desc {
+    font-size: 16px;
+  }
+
   .main-lodges__grid {
     gap: 20px;
   }
 }
 
 @media (max-width: 768px) {
+  .main-lodges__title {
+    font-size: 24px;
+  }
+
   .main-lodges__desc {
     margin-top: 28px;
   }
@@ -789,6 +817,10 @@
     padding-top: 80px;
   }
 
+  .main-lodges__title {
+    font-size: 22px;
+  }
+
   .main-lodges__band {
     padding-bottom: 48px;
   }
@@ -798,7 +830,7 @@
   }
 
   .main-lodges__desc {
-    font-size: 15px;
+    font-size: 16px;
   }
 
   .main-lodges__desktop-break,
@@ -816,8 +848,12 @@
 }
 
 @media (max-width: 480px) {
+  .main-lodges__title {
+    font-size: 20px;
+  }
+
   .main-lodges__desc {
-    font-size: 14px;
+    font-size: 16px;
   }
 }
 
@@ -1052,6 +1088,14 @@
 }
 
 @media (max-width: 1024px) {
+  .main-experience__title {
+    font-size: 28px;
+  }
+
+  .main-experience__desc {
+    font-size: 16px;
+  }
+
   .main-experience__grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 20px;
@@ -1102,8 +1146,12 @@
     padding-top: 64px;
   }
 
+  .main-experience__title {
+    font-size: 24px;
+  }
+
   .main-experience__desc {
-    font-size: 18px;
+    font-size: 16px;
   }
 
   .main-experience__grid {
@@ -1116,8 +1164,12 @@
     padding-top: 48px;
   }
 
+  .main-experience__title {
+    font-size: 22px;
+  }
+
   .main-experience__desc {
-    font-size: 15px;
+    font-size: 16px;
   }
 
   .main-experience__card-overlay {
@@ -1152,8 +1204,12 @@
 }
 
 @media (max-width: 480px) {
+  .main-experience__title {
+    font-size: 20px;
+  }
+
   .main-experience__desc {
-    font-size: 14px;
+    font-size: 16px;
   }
 
   .main-experience__card {
@@ -1268,66 +1324,123 @@
   background-color: rgba(244, 244, 244, 0.12);
 }
 
-@media (max-width: 1024px) {
+@media (max-width: 1279px) {
   .main-banner {
-    min-height: 440px;
+    min-height: clamp(240px, 26vw, 330px);
+    padding: 36px 0;
   }
 
   .main-banner__title {
-    font-size: 32px;
+    font-size: clamp(26px, 2.8vw, 34px);
+  }
+
+  .main-banner__desc {
+    margin-top: 20px;
+    font-size: clamp(15px, 1.4vw, 18px);
+  }
+
+  .main-banner__actions {
+    margin-top: clamp(24px, 3.2vw, 40px);
+  }
+
+  .main-banner__btn {
+    padding: clamp(12px, 1.3vw, 16px) clamp(20px, 2.4vw, 30px);
+    font-size: clamp(14px, 1.3vw, 17px);
+    border-radius: 12px;
+  }
+}
+
+@media (max-width: 1024px) {
+  .main-banner {
+    min-height: clamp(210px, 26vw, 266px);
+    padding: 28px 0;
+  }
+
+  .main-banner__title {
+    font-size: clamp(22px, 2.6vw, 26px);
+  }
+
+  .main-banner__desc {
+    margin-top: 14px;
+    font-size: 15px;
+  }
+
+  .main-banner__actions {
+    margin-top: 24px;
+    gap: 12px;
+  }
+
+  .main-banner__btn {
+    padding: 12px 24px;
+    font-size: 15px;
+    border-radius: 12px;
   }
 }
 
 @media (max-width: 768px) {
   .main-banner {
-    min-height: 400px;
+    min-height: clamp(180px, 26vw, 210px);
     margin-top: 64px;
+    padding: 24px 0;
   }
 
   .main-banner__title {
-    font-size: 28px;
+    font-size: clamp(19px, 3vw, 22px);
   }
 
   .main-banner__desc {
-    margin-top: 28px;
-    font-size: 18px;
+    margin-top: 12px;
+    font-size: 14px;
   }
 
   .main-banner__actions {
-    margin-top: 48px;
+    margin-top: 20px;
+    gap: 10px;
   }
 
   .main-banner__btn {
-    padding: 16px 32px;
-    font-size: 18px;
+    padding: 11px 20px;
+    font-size: 14px;
+    border-radius: 10px;
+  }
+}
+
+@media (max-width: 640px) {
+  .main-banner__title {
+    font-size: 19px;
   }
 }
 
 @media (max-width: 540px) {
   .main-banner {
-    min-height: 360px;
+    min-height: 170px;
     margin-top: 48px;
+    padding: 24px 0;
   }
 
   .main-banner__title {
-    font-size: 22px;
+    font-size: clamp(16px, 4.4vw, 18px);
+    line-height: 1.4;
   }
 
   .main-banner__desc {
-    font-size: 14px;
+    margin-top: 10px;
+    font-size: clamp(12px, 3.3vw, 13px);
+    line-height: 1.5;
   }
 
   .main-banner__actions {
     width: 100%;
-    margin-top: 36px;
-    flex-direction: column;
-    gap: 12px;
+    margin-top: 18px;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 10px;
   }
 
   .main-banner__btn {
-    width: 100%;
-    max-width: 300px;
-    padding: 15px 24px;
-    font-size: 15px;
+    width: auto;
+    padding: 11px 16px;
+    font-size: 13px;
+    border-radius: 10px;
   }
 }
