@@ -77,14 +77,6 @@ const VALUE_CARDS: readonly ValueCardItem[] = [
         '깊고 지속 가능한 미각의 여정을 선사합니다.',
       ],
     ],
-    mobileDetailParagraphs: [
-      ['대지의 생명력을 정갈한 미식과 차로 빚어냅니다.'],
-      [
-        '자생 발효차와 내추럴 와인이 머무는',
-        '셀러(Cellar)에서 깊고 지속 가능한 미각의',
-        '여정을 선사합니다.',
-      ],
-    ],
   },
 ];
 

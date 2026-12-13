@@ -336,10 +336,11 @@
   }
 
   .brand-values__card-detail {
-    position: static;
-    max-width: 100%;
-    margin-top: auto;
-    margin-bottom: 12px;
+    position: absolute;
+    left: 28px;
+    bottom: 28px;
+    max-width: calc(100% - 140px);
+    margin: 0;
     gap: 16px;
     max-height: none;
     overflow: visible;
@@ -358,6 +359,15 @@
   .brand-values__card-detail p {
     font-size: 15px;
     line-height: 1.5;
+    word-break: keep-all;
+  }
+
+  .brand-values__card-detail-desktop--has-mobile {
+    display: none;
+  }
+
+  .brand-values__card-detail-mobile {
+    display: contents;
   }
 
   .brand-values__card-num {
@@ -375,6 +385,9 @@
   }
 
   .brand-values__card-detail {
+    left: 24px;
+    bottom: 24px;
+    max-width: calc(100% - 124px);
     gap: 12px;
   }
 
