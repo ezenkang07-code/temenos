@@ -192,7 +192,12 @@ export function ServiceScrollShowcase({
                     {item.lines.map((line, lineIdx) => (
                       <span key={line}>
                         {line}
-                        {lineIdx < item.lines.length - 1 && <br />}
+                        {lineIdx < item.lines.length - 1 && (
+                          <>
+                            {' '}
+                            <br />
+                          </>
+                        )}
                       </span>
                     ))}
                   </p>
@@ -245,7 +250,12 @@ export function ServiceScrollShowcase({
                     (line, lineIdx, arr) => (
                       <span key={line}>
                         {line}
-                        {lineIdx < arr.length - 1 && <br />}
+                        {lineIdx < arr.length - 1 && (
+                          <>
+                            {' '}
+                            <br />
+                          </>
+                        )}
                       </span>
                     ),
                   )}

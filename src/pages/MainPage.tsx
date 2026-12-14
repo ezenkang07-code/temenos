@@ -228,6 +228,7 @@ export function MainPage({ onNavigate }: MainPageProps) {
     null,
   );
   const [activeSlide, setActiveSlide] = useState<number>(0);
+  const [isGalleryPaused, setIsGalleryPaused] = useState(false);
   const galleryTouchStartXRef = useRef<number | null>(null);
   const scheduleRef = useRef<HTMLDivElement | null>(null);
   const guestsRef = useRef<HTMLDivElement | null>(null);
@@ -518,21 +519,25 @@ export function MainPage({ onNavigate }: MainPageProps) {
   }, []);
 
   useEffect(() => {
+    if (isGalleryPaused) return;
+
     const timerId = window.setInterval(() => {
       setActiveSlide((prev) => (prev + 1) % INTRO_GALLERY_IMAGES.length);
     }, 2000);
 
     return () => window.clearInterval(timerId);
-  }, []);
+  }, [isGalleryPaused]);
 
   const handleGalleryTouchStart = (event: TouchEvent<HTMLDivElement>) => {
     galleryTouchStartXRef.current = event.changedTouches[0]?.clientX ?? null;
+    setIsGalleryPaused(true);
   };
 
   const handleGalleryTouchEnd = (event: TouchEvent<HTMLDivElement>) => {
     const startX = galleryTouchStartXRef.current;
     const endX = event.changedTouches[0]?.clientX;
     galleryTouchStartXRef.current = null;
+    setIsGalleryPaused(false);
     if (startX === null || endX === undefined || Math.abs(endX - startX) < 40) {
       return;
     }
@@ -543,6 +548,11 @@ export function MainPage({ onNavigate }: MainPageProps) {
         (current + direction + INTRO_GALLERY_IMAGES.length) %
         INTRO_GALLERY_IMAGES.length,
     );
+  };
+
+  const handleGalleryTouchCancel = () => {
+    galleryTouchStartXRef.current = null;
+    setIsGalleryPaused(false);
   };
 
   const closePopover = () => {
@@ -876,6 +886,7 @@ export function MainPage({ onNavigate }: MainPageProps) {
                 className="main-intro__gallery-frame"
                 onTouchStart={handleGalleryTouchStart}
                 onTouchEnd={handleGalleryTouchEnd}
+                onTouchCancel={handleGalleryTouchCancel}
               >
                 {INTRO_GALLERY_IMAGES.map((item, index) => (
                   <img
@@ -1037,7 +1048,7 @@ export function MainPage({ onNavigate }: MainPageProps) {
                         }
                       }}
                     >
-                      <span>view more</span>
+                      <span>View more</span>
                       <span
                         className="main-experience__card-more-icon"
                         aria-hidden="true"

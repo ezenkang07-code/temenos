@@ -317,23 +317,17 @@ export function VillaDetailTemplate({
           ),
         ) || 80;
       const offset = headerHeight + 110;
-      const stickyTabsEl =
-        document.querySelector<HTMLElement>('.forest-villa-tabs');
-      const stickyBottom = headerHeight + (stickyTabsEl?.offsetHeight || 56);
       const guideEl = document.getElementById('stay-guide');
       const roomsEl = document.getElementById('room-select');
-      const thirdRoomCard =
-        roomsEl?.querySelectorAll<HTMLElement>('.forest-villa-room-card')[2] ??
-        null;
-      const thirdCardMidpointPassed = thirdRoomCard
-        ? thirdRoomCard.getBoundingClientRect().top +
-            thirdRoomCard.offsetHeight / 2 <=
-          stickyBottom
-        : false;
+      const guideTriggerTop = Math.max(offset, window.innerHeight * 0.65);
+      const reachedPageBottom =
+        window.innerHeight + window.scrollY >=
+        document.documentElement.scrollHeight - 16;
 
       if (
-        thirdCardMidpointPassed ||
-        (guideEl && guideEl.getBoundingClientRect().top <= offset)
+        (guideEl &&
+          (guideEl.getBoundingClientRect().top <= guideTriggerTop ||
+            reachedPageBottom))
       ) {
         setActiveTab('guide');
       } else if (roomsEl && roomsEl.getBoundingClientRect().top <= offset) {
@@ -421,14 +415,7 @@ export function VillaDetailTemplate({
           disabled={activeIndex === 0}
           onClick={() => handleStepSlide(-1)}
         >
-          <img
-            src="/icons/slide-icon.svg"
-            alt=""
-            aria-hidden="true"
-            width={12}
-            height={18}
-            className="forest-villa-slider__nav-icon"
-          />
+          <span className="forest-villa-slider__nav-icon" aria-hidden="true" />
         </button>
 
         <button
@@ -438,13 +425,9 @@ export function VillaDetailTemplate({
           disabled={activeIndex === config.slides.length - 1}
           onClick={() => handleStepSlide(1)}
         >
-          <img
-            src="/icons/slide-icon.svg"
-            alt=""
-            aria-hidden="true"
-            width={12}
-            height={18}
+          <span
             className="forest-villa-slider__nav-icon forest-villa-slider__nav-icon--next"
+            aria-hidden="true"
           />
         </button>
 
@@ -990,9 +973,14 @@ export function VillaDetailTemplate({
                 <button
                   type="button"
                   className="forest-villa-options__reset-btn"
+                  aria-label="옵션 초기화"
+                  title="옵션 초기화"
                   onClick={() => resetOptions()}
                 >
-                  초기화
+                  <span
+                    className="forest-villa-options__reset-icon"
+                    aria-hidden="true"
+                  />
                 </button>
               </div>
 

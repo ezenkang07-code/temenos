@@ -55,7 +55,7 @@ const VALLEY_SUITE_CONFIG: VillaDetailPageConfig = {
       imageAlt: 'TEMENOS Valley Suite 메인 이미지 4',
     },
   ],
-  roomImageArrowColors: ['bg-color', 'bg-color', 'bg-color'],
+  roomImageArrowColors: ['main-font-color', 'bg-color', 'bg-color'],
   rooms: [
     {
       id: 'valley-suite-temenos',

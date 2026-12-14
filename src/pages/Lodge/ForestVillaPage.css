@@ -89,6 +89,9 @@
   display: block;
   width: 12px;
   height: 18px;
+  background-color: var(--bg-color);
+  -webkit-mask: url('/icons/slide-icon.svg') no-repeat center / contain;
+  mask: url('/icons/slide-icon.svg') no-repeat center / contain;
 }
 
 .forest-villa-slider__nav-icon--next {
@@ -336,8 +339,8 @@
   position: absolute;
   top: 50%;
   z-index: 2;
-  width: 12px;
-  height: 24px;
+  width: 8px;
+  height: 16px;
   padding: 0;
   border: 0;
   background: transparent;
@@ -353,8 +356,8 @@
   position: absolute;
   top: 50%;
   left: 50%;
-  width: 24px;
-  height: 12px;
+  width: 16px;
+  height: 8px;
   background-color: var(--main-font-color);
   -webkit-mask: url('/icons/drop-down-icon.svg') no-repeat center / contain;
   mask: url('/icons/drop-down-icon.svg') no-repeat center / contain;
@@ -972,24 +975,28 @@
 }
 
 .forest-villa-options__reset-btn {
-  padding: 0 0 1px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2px;
   border: 0;
-  border-bottom: 1px solid var(--sub-font2-color);
   background: transparent;
-  font-family: var(--font-pretendard);
-  font-size: 12px;
-  font-weight: 400;
-  line-height: 1;
-  color: var(--sub-font2-color);
+  color: var(--sub-font-color);
   cursor: pointer;
-  transition:
-    color 180ms ease,
-    border-color 180ms ease;
+  transition: opacity 180ms ease;
 }
 
 .forest-villa-options__reset-btn:hover {
-  color: var(--main-font-color);
-  border-bottom-color: var(--main-font-color);
+  opacity: 0.72;
+}
+
+.forest-villa-options__reset-icon {
+  display: block;
+  width: 10px;
+  height: 8px;
+  background-color: currentColor;
+  -webkit-mask: url('/icons/reset.icon.svg') no-repeat center / contain;
+  mask: url('/icons/reset.icon.svg') no-repeat center / contain;
 }
 
 .forest-villa-options__categories {
@@ -1322,6 +1329,7 @@
   .forest-villa-sidebar {
     position: relative;
     top: auto;
+    z-index: 10;
     flex: none;
     order: 6;
     width: 100%;

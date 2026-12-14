@@ -893,7 +893,7 @@ body.commons-header-is-hidden .reserve-sidebar {
   }
 
   .reserve-page__layout {
-    flex-direction: column;
+    flex-direction: column-reverse;
     gap: 40px;
   }
 

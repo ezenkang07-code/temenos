@@ -54,10 +54,9 @@ export function AboutKvSection({
       '(prefers-reduced-motion: no-preference)',
       () => {
         const rootStyles = getComputedStyle(document.documentElement);
-        const subBgColor =
-          rootStyles.getPropertyValue('--sub-bg-color').trim() || '#c1bc9e';
-        const subFontColor =
-          rootStyles.getPropertyValue('--sub-font-color').trim() || '#3a2c1f';
+        const mainFontColor =
+          rootStyles.getPropertyValue('--main-font-color').trim() || '#20201d';
+        const mutedCopyColor = 'rgba(32, 32, 29, 0.22)';
 
         if (animateIntro) {
           const introTl = gsap.timeline({ defaults: { ease: 'power3.out' } });
@@ -213,21 +212,21 @@ export function AboutKvSection({
               {
                 opacity: 1,
                 y: 0,
-                duration: 0.3,
+                duration: 0.22,
                 ease: 'power3.out',
               },
-              0.25,
+              0.18,
             )
             .fromTo(
               '.about-kv__copy-char',
-              { color: subBgColor },
+              { color: mutedCopyColor },
               {
-                color: subFontColor,
-                duration: 0.08,
-                stagger: { amount: 0.56, from: 'start' },
+                color: mainFontColor,
+                duration: 0.06,
+                stagger: { amount: 0.58, from: 'start' },
                 ease: 'none',
               },
-              0.42,
+              0.34,
             );
         }
 

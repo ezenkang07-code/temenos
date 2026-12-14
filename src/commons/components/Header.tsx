@@ -75,9 +75,7 @@ export function Header({
   onNavigate,
 }: HeaderProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [openMobileGroup, setOpenMobileGroup] = useState<string | null>(
-    navItems[0]?.label ?? null,
-  );
+  const [openMobileGroup, setOpenMobileGroup] = useState<string | null>(null);
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const [isHidden, setIsHidden] = useState(false);
   const [isInKv, setIsInKv] = useState(variant === 'kv');
@@ -171,6 +169,12 @@ export function Header({
       document.body.classList.remove('commons-header-is-hidden');
     };
   }, [isHidden]);
+
+  useEffect(() => {
+    if (!mobileOpen) {
+      setOpenMobileGroup(null);
+    }
+  }, [mobileOpen]);
 
   const handleLinkClick = (
     event: MouseEvent<HTMLAnchorElement>,
