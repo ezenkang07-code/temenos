@@ -151,23 +151,22 @@ export function AboutKvSection({
         updateNextSectionMargin();
         ScrollTrigger.addEventListener('refreshInit', updateNextSectionMargin);
 
-        const scrollTl = gsap.timeline({
+        const shrinkTl = gsap.timeline({
           scrollTrigger: {
             trigger: kvEl,
-            start: () => `top ${getHeaderHeight()}px`,
-            end: 'bottom bottom',
-            scrub: isMobileViewport ? 0.8 : 1.5,
+            start: () => `top ${getHeaderHeight() - 12}px`,
+            toggleActions: 'play none none reverse',
             invalidateOnRefresh: true,
           },
         });
 
-        scrollTl
+        shrinkTl
           .to(
             '.about-kv__overlay',
             {
               opacity: 0,
               y: -20,
-              duration: 0.3,
+              duration: 0.45,
               ease: 'power2.out',
             },
             0,
@@ -176,7 +175,7 @@ export function AboutKvSection({
             '.about-kv__scrim',
             {
               opacity: 0,
-              duration: 0.35,
+              duration: 0.5,
               ease: 'power2.out',
             },
             0,
@@ -190,8 +189,8 @@ export function AboutKvSection({
             {
               width: getTargetWidth,
               height: getTargetHeight,
-              duration: 0.55,
-              ease: 'power2.inOut',
+              duration: 0.9,
+              ease: 'power3.inOut',
             },
             0,
           )
@@ -200,36 +199,46 @@ export function AboutKvSection({
             { y: 0 },
             {
               y: getStageDropY,
-              duration: 0.55,
-              ease: 'power2.inOut',
+              duration: 0.9,
+              ease: 'power3.inOut',
             },
             0,
           );
 
         if (introEl) {
-          scrollTl
-            .fromTo(
-              introEl,
-              { opacity: 0, y: 24 },
-              {
-                opacity: 1,
-                y: 0,
-                duration: 0.22,
-                ease: 'power3.out',
-              },
-              0.18,
-            )
-            .fromTo(
-              '.about-kv__copy-char',
-              { color: mutedCopyColor },
-              {
-                color: mainFontColor,
-                duration: 0.06,
-                stagger: { amount: 0.58, from: 'start' },
-                ease: 'none',
-              },
-              0.34,
-            );
+          shrinkTl.fromTo(
+            introEl,
+            { opacity: 0, y: 24 },
+            {
+              opacity: 1,
+              y: 0,
+              duration: 0.65,
+              ease: 'power3.out',
+            },
+            0.35,
+          );
+
+          const copyTl = gsap.timeline({
+            scrollTrigger: {
+              trigger: kvEl,
+              start: () => `top ${getHeaderHeight()}px`,
+              end: 'bottom bottom',
+              scrub: isMobileViewport ? 0.8 : 1.2,
+              invalidateOnRefresh: true,
+            },
+          });
+
+          copyTl.fromTo(
+            '.about-kv__copy-char',
+            { color: mutedCopyColor },
+            {
+              color: mainFontColor,
+              duration: 0.06,
+              stagger: { amount: 0.7, from: 'start' },
+              ease: 'none',
+            },
+            0,
+          );
         }
 
         return () => {
