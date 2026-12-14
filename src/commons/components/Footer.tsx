@@ -42,11 +42,6 @@ export function Footer({
     }
   };
 
-  const handleScrollToTop = (event: MouseEvent<HTMLAnchorElement>) => {
-    event.preventDefault();
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
-
   return (
     <footer className="commons-footer">
       <div className="commons-footer__inner">
@@ -126,36 +121,20 @@ export function Footer({
 
           <div className="commons-footer__meta">
             <div className="commons-footer__sns">
-              <a
-                href="#top"
-                aria-label="Instagram (페이지 상단으로 이동)"
-                className="commons-footer__sns-link"
-                onClick={handleScrollToTop}
-              >
-                <img
-                  src="/icons/insta-icon.svg"
-                  alt=""
-                  aria-hidden="true"
-                  width={15}
-                  height={15}
-                  className="commons-footer__icon"
-                />
-              </a>
-              <a
-                href="#top"
-                aria-label="KakaoTalk (페이지 상단으로 이동)"
-                className="commons-footer__sns-link"
-                onClick={handleScrollToTop}
-              >
-                <img
-                  src="/icons/kakao-icon.svg"
-                  alt=""
-                  aria-hidden="true"
-                  width={15}
-                  height={15}
-                  className="commons-footer__icon"
-                />
-              </a>
+              <img
+                src="/icons/insta-icon.svg"
+                alt="Instagram"
+                width={22}
+                height={22}
+                className="commons-footer__icon"
+              />
+              <img
+                src="/icons/kakao-icon.svg"
+                alt="KakaoTalk"
+                width={22}
+                height={22}
+                className="commons-footer__icon"
+              />
             </div>
 
             <div className="commons-footer__policies">

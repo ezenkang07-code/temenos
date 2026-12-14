@@ -136,18 +136,7 @@
 .commons-footer__sns {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-}
-
-.commons-footer__sns-link {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  transition: opacity 180ms ease;
-}
-
-.commons-footer__sns-link:hover {
-  opacity: 0.7;
+  gap: 12px;
 }
 
 @media (max-width: 1279px) {
