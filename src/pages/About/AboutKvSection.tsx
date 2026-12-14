@@ -152,6 +152,27 @@ export function AboutKvSection({
         updateNextSectionMargin();
         ScrollTrigger.addEventListener('refreshInit', updateNextSectionMargin);
 
+        const updatePinState = () => {
+          const kvRect = kvEl.getBoundingClientRect();
+          const stickyHeight = stickyEl.offsetHeight || window.innerHeight;
+          if (kvRect.top <= 0 && kvRect.bottom > stickyHeight) {
+            stickyEl.classList.add('about-kv__sticky--fixed');
+            stickyEl.classList.remove('about-kv__sticky--bottom');
+          } else if (kvRect.bottom <= stickyHeight) {
+            stickyEl.classList.remove('about-kv__sticky--fixed');
+            stickyEl.classList.add('about-kv__sticky--bottom');
+          } else {
+            stickyEl.classList.remove(
+              'about-kv__sticky--fixed',
+              'about-kv__sticky--bottom',
+            );
+          }
+        };
+
+        updatePinState();
+        window.addEventListener('scroll', updatePinState, { passive: true });
+        window.addEventListener('resize', updatePinState, { passive: true });
+
         const shrinkTl = gsap.timeline({
           scrollTrigger: {
             trigger: kvEl,
@@ -241,6 +262,12 @@ export function AboutKvSection({
         }
 
         return () => {
+          window.removeEventListener('scroll', updatePinState);
+          window.removeEventListener('resize', updatePinState);
+          stickyEl.classList.remove(
+            'about-kv__sticky--fixed',
+            'about-kv__sticky--bottom',
+          );
           ScrollTrigger.removeEventListener('refreshInit', updateNextSectionMargin);
           if (nextSectionEl) {
             nextSectionEl.style.marginTop = '';

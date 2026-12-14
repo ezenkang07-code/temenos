@@ -70,9 +70,6 @@ export function App() {
       lerp: 0.065,
       smoothWheel: true,
       wheelMultiplier: 0.95,
-      syncTouch: true,
-      syncTouchLerp: 0.075,
-      touchMultiplier: 1.15,
     });
     lenisRef.current = lenis;
 

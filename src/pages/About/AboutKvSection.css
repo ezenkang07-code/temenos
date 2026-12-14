@@ -19,12 +19,27 @@
 }
 
 .about-kv__sticky {
-  position: sticky;
-  top: 0;
+  position: relative;
   width: 100%;
   height: 100vh;
   height: 100svh;
   overflow: hidden;
+}
+
+.about-kv__sticky--fixed {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 2;
+}
+
+.about-kv__sticky--bottom {
+  position: absolute;
+  top: auto;
+  bottom: 0;
+  left: 0;
+  right: 0;
 }
 
 .about-kv__stage {

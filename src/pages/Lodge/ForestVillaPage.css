@@ -175,6 +175,10 @@
   margin-top: 0;
 }
 
+.forest-villa-tabs-wrap {
+  display: contents;
+}
+
 .forest-villa-tabs {
   position: sticky;
   top: var(--header-height);
@@ -1325,8 +1329,25 @@
     order: 3;
   }
 
-  .forest-villa-tabs {
+  .forest-villa-tabs-wrap {
+    display: block;
     order: 4;
+    width: 100%;
+  }
+
+  .forest-villa-tabs {
+    position: static;
+    top: auto;
+  }
+
+  .forest-villa-tabs--fixed {
+    position: fixed;
+    top: calc(var(--header-height) - 1px);
+    left: 0;
+    right: 0;
+    padding-left: var(--layout-side-margin);
+    padding-right: var(--layout-side-margin);
+    z-index: 15;
   }
 
   .forest-villa-detail__divider--bottom {

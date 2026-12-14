@@ -231,6 +231,8 @@ export function VillaDetailTemplate({
     direction: -1,
   });
   const [activeTab, setActiveTab] = useState<VillaTabId>('intro');
+  const [isMobileTabsFixed, setIsMobileTabsFixed] = useState(false);
+  const [mobileTabsHeight, setMobileTabsHeight] = useState(0);
   const [isRoomMenuOpen, setIsRoomMenuOpen] = useState(false);
   const [roomImageIndexes, setRoomImageIndexes] = useState<
     Record<string, number>
@@ -256,6 +258,8 @@ export function VillaDetailTemplate({
   const [openOptionId, setOpenOptionId] = useState<string | null>('dining');
   const bookingBarRef = useRef<HTMLDivElement | null>(null);
   const sliderViewportRef = useRef<HTMLDivElement | null>(null);
+  const tabsWrapRef = useRef<HTMLDivElement | null>(null);
+  const tabsBarRef = useRef<HTMLDivElement | null>(null);
   const activeIndex = slideState.activeIndex;
   const selectedRoom =
     config.rooms.find((room) => room.id === selectedRoomId) ?? config.rooms[0];
@@ -322,6 +326,16 @@ export function VillaDetailTemplate({
       const reachedPageBottom =
         window.innerHeight + window.scrollY >=
         document.documentElement.scrollHeight - 16;
+
+      if (window.innerWidth <= 1024 && tabsWrapRef.current) {
+        const wrapTop = tabsWrapRef.current.getBoundingClientRect().top;
+        setIsMobileTabsFixed(wrapTop <= headerHeight - 1);
+        if (tabsBarRef.current) {
+          setMobileTabsHeight(tabsBarRef.current.offsetHeight);
+        }
+      } else {
+        setIsMobileTabsFixed(false);
+      }
 
       if (
         (guideEl &&
@@ -453,27 +467,40 @@ export function VillaDetailTemplate({
           <div className="forest-villa-detail__divider" aria-hidden="true" />
 
           <div
-            className="forest-villa-tabs"
-            role="tablist"
-            aria-label="객실 상세 정보 탭"
+            ref={tabsWrapRef}
+            className="forest-villa-tabs-wrap"
+            style={
+              isMobileTabsFixed && mobileTabsHeight
+                ? { minHeight: `${mobileTabsHeight}px` }
+                : undefined
+            }
           >
-            {VILLA_TABS.map((tab) => {
-              const isSelected = activeTab === tab.id;
-              return (
-                <button
-                  key={tab.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={isSelected}
-                  className={`forest-villa-tabs__btn ${
-                    isSelected ? 'forest-villa-tabs__btn--active' : ''
-                  }`}
-                  onClick={() => handleTabClick(tab)}
-                >
-                  <span className="forest-villa-tabs__label">{tab.label}</span>
-                </button>
-              );
-            })}
+            <div
+              ref={tabsBarRef}
+              className={`forest-villa-tabs ${
+                isMobileTabsFixed ? 'forest-villa-tabs--fixed' : ''
+              }`}
+              role="tablist"
+              aria-label="객실 상세 정보 탭"
+            >
+              {VILLA_TABS.map((tab) => {
+                const isSelected = activeTab === tab.id;
+                return (
+                  <button
+                    key={tab.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={isSelected}
+                    className={`forest-villa-tabs__btn ${
+                      isSelected ? 'forest-villa-tabs__btn--active' : ''
+                    }`}
+                    onClick={() => handleTabClick(tab)}
+                  >
+                    <span className="forest-villa-tabs__label">{tab.label}</span>
+                  </button>
+                );
+              })}
+            </div>
           </div>
 
           <div
