@@ -140,7 +140,7 @@ const INITIAL_MAP_ZOOM = 16;
 const INITIAL_MOBILE_MAP_ZOOM = 14;
 const TEMENOS_PIN_COORDS: [number, number] = [37.6240, 127.3662];
 const TEMENOS_INITIAL_CENTER: [number, number] = [37.6240, 127.3605];
-const TEMENOS_MOBILE_CENTER: [number, number] = [37.6240, 127.3585];
+const TEMENOS_MOBILE_CENTER: [number, number] = TEMENOS_PIN_COORDS;
 
 export function HousePage(_props: SubMenuPageProps) {
   const [mapZoom, setMapZoom] = useState(() =>
@@ -459,12 +459,29 @@ export function HousePage(_props: SubMenuPageProps) {
     };
   }, [isExpanded]);
 
+  const zoomAroundPin = (delta: number) => {
+    const map = leafletMapRef.current;
+    if (!map) return;
+
+    const nextZoom = Math.max(
+      MIN_MAP_ZOOM,
+      Math.min(MAX_MAP_ZOOM, map.getZoom() + delta),
+    );
+    if (nextZoom === map.getZoom()) return;
+
+    if (map.getBounds().contains(TEMENOS_PIN_COORDS)) {
+      map.setZoomAround(TEMENOS_PIN_COORDS, nextZoom, { animate: true });
+    } else {
+      map.setView(TEMENOS_PIN_COORDS, nextZoom, { animate: true });
+    }
+  };
+
   const handleZoomIn = () => {
-    leafletMapRef.current?.zoomIn();
+    zoomAroundPin(1);
   };
 
   const handleZoomOut = () => {
-    leafletMapRef.current?.zoomOut();
+    zoomAroundPin(-1);
   };
 
   const handleToggleExpand = () => {
