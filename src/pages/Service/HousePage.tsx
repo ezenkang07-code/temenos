@@ -171,7 +171,9 @@ export function HousePage(_props: SubMenuPageProps) {
         storyBlocks.forEach((blockEl, idx) => {
           const isReverse = blockEl.classList.contains('house-intro__inner--reverse');
           const titleLines = blockEl.querySelectorAll('.house-intro__title-line-inner');
-          const descLines = blockEl.querySelectorAll('.house-intro__desc-line');
+          const descEls = blockEl.querySelectorAll(
+            isDesktop ? '.house-intro__desc--desktop' : '.house-intro__desc--mobile',
+          );
           const mediaEl = blockEl.querySelector<HTMLElement>('.house-intro__media');
           const imgEl = blockEl.querySelector<HTMLElement>('.house-intro__img');
           const textCol = blockEl.querySelector<HTMLElement>('.house-intro__text');
@@ -197,15 +199,15 @@ export function HousePage(_props: SubMenuPageProps) {
             });
           }
 
-          if (descLines.length > 0) {
+          if (descEls.length > 0) {
             revealTl.from(
-              descLines,
+              descEls,
               {
-                y: 16,
+                y: 22,
                 clipPath: 'inset(0% 0% 100% 0%)',
                 opacity: 0,
-                duration: 0.85,
-                stagger: 0.08,
+                duration: 0.9,
+                stagger: 0.14,
                 ease: 'power3.out',
                 clearProps: 'transform,opacity,clipPath',
               },

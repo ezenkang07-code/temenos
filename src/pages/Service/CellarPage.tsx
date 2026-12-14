@@ -270,17 +270,17 @@ export function CellarPage(_props: SubMenuPageProps) {
             clearProps: 'transform,opacity,filter',
           })
           .from(
-            '.cellar-intro__desc-line',
+            '.cellar-intro__desc',
             {
-              y: 16,
+              y: 22,
               clipPath: 'inset(0% 0% 100% 0%)',
               opacity: 0,
-              duration: 0.85,
-              stagger: 0.09,
+              duration: 0.9,
+              stagger: 0.14,
               ease: 'power3.out',
               clearProps: 'transform,opacity,clipPath',
             },
-            0.18,
+            0.16,
           );
 
         const spacesTl = gsap.timeline({
