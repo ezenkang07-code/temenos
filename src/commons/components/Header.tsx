@@ -231,7 +231,7 @@ export function Header({
                     <a
                       href={item.href}
                       className="commons-header__link aboreto-regular"
-                      onClick={(e) => handleLinkClick(e, item.href)}
+                      onClick={(e) => e.preventDefault()}
                     >
                       {item.label}
                     </a>
@@ -318,7 +318,15 @@ export function Header({
                     href={item.href}
                     className="commons-header__link aboreto-regular"
                     tabIndex={mobileOpen ? 0 : -1}
-                    onClick={(e) => handleLinkClick(e, item.href)}
+                    aria-expanded={hasSubItems ? isGroupOpen : undefined}
+                    onClick={(e) => {
+                      if (hasSubItems) {
+                        e.preventDefault();
+                        setOpenMobileGroup(isGroupOpen ? null : item.label);
+                      } else {
+                        handleLinkClick(e, item.href);
+                      }
+                    }}
                   >
                     {item.label}
                   </a>
