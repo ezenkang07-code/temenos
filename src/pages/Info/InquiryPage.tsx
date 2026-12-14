@@ -118,38 +118,20 @@ export function InquiryPage(_props: SubMenuPageProps) {
           </div>
 
           <div className="inquiry-contact__sns">
-            <a
-              href="https://instagram.com"
-              target="_blank"
-              rel="noreferrer"
-              aria-label="Instagram"
-              className="inquiry-contact__sns-link"
-            >
-              <img
-                src="/icons/insta-icon.svg"
-                alt=""
-                aria-hidden="true"
-                width={15}
-                height={15}
-                className="inquiry-contact__sns-icon"
-              />
-            </a>
-            <a
-              href="https://pf.kakao.com"
-              target="_blank"
-              rel="noreferrer"
-              aria-label="KakaoTalk"
-              className="inquiry-contact__sns-link"
-            >
-              <img
-                src="/icons/kakao-icon.svg"
-                alt=""
-                aria-hidden="true"
-                width={15}
-                height={15}
-                className="inquiry-contact__sns-icon"
-              />
-            </a>
+            <img
+              src="/icons/insta-icon.svg"
+              alt="Instagram"
+              width={22}
+              height={22}
+              className="inquiry-contact__sns-icon"
+            />
+            <img
+              src="/icons/kakao-icon.svg"
+              alt="KakaoTalk"
+              width={22}
+              height={22}
+              className="inquiry-contact__sns-icon"
+            />
           </div>
         </div>
 

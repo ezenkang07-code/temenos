@@ -71,24 +71,13 @@
   margin-top: 40px;
   display: flex;
   align-items: center;
-  gap: 10px;
-}
-
-.inquiry-contact__sns-link {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  transition: opacity 180ms ease;
-}
-
-.inquiry-contact__sns-link:hover {
-  opacity: 0.7;
+  gap: 12px;
 }
 
 .inquiry-contact__sns-icon {
   display: block;
-  width: 15px;
-  height: 15px;
+  width: 22px;
+  height: 22px;
 }
 
 .inquiry-form {
