@@ -67,10 +67,12 @@ export function App() {
     gsap.registerPlugin(ScrollTrigger);
 
     const lenis = new Lenis({
-      duration: 1.2,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      lerp: 0.065,
       smoothWheel: true,
-      wheelMultiplier: 1,
+      wheelMultiplier: 0.95,
+      syncTouch: true,
+      syncTouchLerp: 0.075,
+      touchMultiplier: 1.15,
     });
     lenisRef.current = lenis;
 
