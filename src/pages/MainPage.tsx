@@ -677,11 +677,10 @@ export function MainPage({ onNavigate }: MainPageProps) {
                   src="/icons/drop-down-icon.svg"
                   alt=""
                   aria-hidden="true"
-                  className={`main-reserve__dropdown-icon ${
-                    openPopover === 'schedule'
-                      ? 'main-reserve__dropdown-icon--open'
-                      : ''
-                  }`}
+                  className={`main-reserve__dropdown-icon ${openPopover === 'schedule'
+                    ? 'main-reserve__dropdown-icon--open'
+                    : ''
+                    }`}
                 />
               </button>
 
@@ -735,11 +734,10 @@ export function MainPage({ onNavigate }: MainPageProps) {
                   src="/icons/drop-down-icon.svg"
                   alt=""
                   aria-hidden="true"
-                  className={`main-reserve__dropdown-icon ${
-                    openPopover === 'guests'
-                      ? 'main-reserve__dropdown-icon--open'
-                      : ''
-                  }`}
+                  className={`main-reserve__dropdown-icon ${openPopover === 'guests'
+                    ? 'main-reserve__dropdown-icon--open'
+                    : ''
+                    }`}
                 />
               </button>
 
