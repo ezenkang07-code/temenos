@@ -137,11 +137,17 @@ function renderParagraphLines(lines: readonly string[]) {
 const MIN_MAP_ZOOM = 12;
 const MAX_MAP_ZOOM = 18;
 const INITIAL_MAP_ZOOM = 16;
+const INITIAL_MOBILE_MAP_ZOOM = 14;
 const TEMENOS_PIN_COORDS: [number, number] = [37.6240, 127.3662];
 const TEMENOS_INITIAL_CENTER: [number, number] = [37.6240, 127.3605];
+const TEMENOS_MOBILE_CENTER: [number, number] = [37.6240, 127.3585];
 
 export function HousePage(_props: SubMenuPageProps) {
-  const [mapZoom, setMapZoom] = useState(INITIAL_MAP_ZOOM);
+  const [mapZoom, setMapZoom] = useState(() =>
+    typeof window !== 'undefined' && window.innerWidth <= 768
+      ? INITIAL_MOBILE_MAP_ZOOM
+      : INITIAL_MAP_ZOOM,
+  );
   const [isExpanded, setIsExpanded] = useState(false);
   const pageRef = useRef<HTMLElement | null>(null);
   const locationRef = useRef<HTMLElement | null>(null);
@@ -382,12 +388,17 @@ export function HousePage(_props: SubMenuPageProps) {
     const mapContainer = mapStageRef.current;
     if (!mapContainer) return;
 
-    const initialCenter: [number, number] =
-      window.innerWidth <= 768 ? TEMENOS_PIN_COORDS : TEMENOS_INITIAL_CENTER;
+    const isMobileMap = window.innerWidth <= 768;
+    const initialCenter: [number, number] = isMobileMap
+      ? TEMENOS_MOBILE_CENTER
+      : TEMENOS_INITIAL_CENTER;
+    const initialZoom = isMobileMap
+      ? INITIAL_MOBILE_MAP_ZOOM
+      : INITIAL_MAP_ZOOM;
 
     const map = L.map(mapContainer, {
       center: initialCenter,
-      zoom: INITIAL_MAP_ZOOM,
+      zoom: initialZoom,
       minZoom: MIN_MAP_ZOOM,
       maxZoom: MAX_MAP_ZOOM,
       zoomControl: false,

@@ -467,7 +467,7 @@
     grid-column: 1;
     grid-row: 1;
     align-self: end;
-    z-index: 2;
+    z-index: 500;
     padding: 0 16px 16px;
     pointer-events: none;
   }
