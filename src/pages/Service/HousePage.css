@@ -106,6 +106,8 @@
 
 .house-location__map-wrap {
   position: relative;
+  z-index: 1;
+  isolation: isolate;
   width: 100%;
   aspect-ratio: 1760 / 758;
   max-height: 758px;
@@ -126,6 +128,9 @@
 }
 
 .house-location__map-stage {
+  position: relative;
+  z-index: 1;
+  isolation: isolate;
   width: 100%;
   height: 100%;
   overflow: hidden;
