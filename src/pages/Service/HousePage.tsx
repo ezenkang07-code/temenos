@@ -1,6 +1,8 @@
-import { Fragment, useEffect, useRef, useState, type PointerEvent } from 'react';
+import { Fragment, useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import L from 'leaflet';
+import 'leaflet/dist/leaflet.css';
 import { AboutKvSection } from '../About/AboutKvSection';
 import type { SubMenuPageProps } from '../About';
 import './HousePage.css';
@@ -132,19 +134,19 @@ function renderParagraphLines(lines: readonly string[]) {
   ));
 }
 
-const MIN_MAP_ZOOM = 1;
-const MAX_MAP_ZOOM = 2.2;
+const MIN_MAP_ZOOM = 12;
+const MAX_MAP_ZOOM = 18;
+const INITIAL_MAP_ZOOM = 16;
+const TEMENOS_PIN_COORDS: [number, number] = [37.6245, 127.3585];
+const TEMENOS_INITIAL_CENTER: [number, number] = [37.6245, 127.3550];
 
 export function HousePage(_props: SubMenuPageProps) {
-  const [mapZoom, setMapZoom] = useState(1);
-  const [mapOffset, setMapOffset] = useState({ x: 0, y: 0 });
-  const [isDragging, setIsDragging] = useState(false);
+  const [mapZoom, setMapZoom] = useState(INITIAL_MAP_ZOOM);
   const [isExpanded, setIsExpanded] = useState(false);
   const pageRef = useRef<HTMLElement | null>(null);
   const locationRef = useRef<HTMLElement | null>(null);
-  const dragStartRef = useRef({ x: 0, y: 0 });
-  const offsetStartRef = useRef({ x: 0, y: 0 });
   const mapStageRef = useRef<HTMLDivElement | null>(null);
+  const leafletMapRef = useRef<L.Map | null>(null);
 
   useEffect(() => {
     const pageEl = pageRef.current;
@@ -376,56 +378,86 @@ export function HousePage(_props: SubMenuPageProps) {
     return () => mm.revert();
   }, []);
 
-  const clampMapOffset = (x: number, y: number, zoom: number) => {
-    const stage = mapStageRef.current;
-    if (!stage || zoom <= 1) return { x: 0, y: 0 };
-    const maxX = ((stage.clientWidth * (zoom - 1)) / 2);
-    const maxY = ((stage.clientHeight * (zoom - 1)) / 2);
-    return {
-      x: Math.max(-maxX, Math.min(maxX, x)),
-      y: Math.max(-maxY, Math.min(maxY, y)),
+  useEffect(() => {
+    const mapContainer = mapStageRef.current;
+    if (!mapContainer) return;
+
+    const initialCenter: [number, number] =
+      window.innerWidth <= 768 ? TEMENOS_PIN_COORDS : TEMENOS_INITIAL_CENTER;
+
+    const map = L.map(mapContainer, {
+      center: initialCenter,
+      zoom: INITIAL_MAP_ZOOM,
+      minZoom: MIN_MAP_ZOOM,
+      maxZoom: MAX_MAP_ZOOM,
+      zoomControl: false,
+      attributionControl: false,
+      scrollWheelZoom: false,
+    });
+
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: MAX_MAP_ZOOM,
+    }).addTo(map);
+
+    const pinIcon = L.divIcon({
+      className: 'house-location__pin-wrapper',
+      html: `
+        <div class="house-location__pin">
+          <span class="house-location__pin-label">TEMENOS HOUSE</span>
+          <svg class="house-location__pin-svg" width="28" height="36" viewBox="0 0 28 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M14 0C6.268 0 0 6.268 0 14C0 24.5 14 36 14 36C14 36 28 24.5 28 14C28 6.268 21.732 0 14 0Z" fill="#20201D"/>
+            <circle cx="14" cy="13.5" r="4.5" fill="#F4F4F4"/>
+          </svg>
+          <span class="house-location__pin-shadow" aria-hidden="true"></span>
+        </div>
+      `,
+      iconSize: [0, 0],
+      iconAnchor: [0, 0],
+    });
+
+    L.marker(TEMENOS_PIN_COORDS, { icon: pinIcon, interactive: false }).addTo(
+      map,
+    );
+
+    map.on('zoomend', () => {
+      setMapZoom(map.getZoom());
+    });
+
+    leafletMapRef.current = map;
+
+    return () => {
+      map.remove();
+      leafletMapRef.current = null;
     };
-  };
+  }, []);
+
+  useEffect(() => {
+    const map = leafletMapRef.current;
+    if (!map) return;
+
+    const rafId = window.requestAnimationFrame(() => {
+      map.invalidateSize();
+    });
+    const timerId = window.setTimeout(() => {
+      map.invalidateSize();
+    }, 260);
+
+    return () => {
+      window.cancelAnimationFrame(rafId);
+      window.clearTimeout(timerId);
+    };
+  }, [isExpanded]);
 
   const handleZoomIn = () => {
-    setMapZoom((prev) => Math.min(MAX_MAP_ZOOM, Number((prev + 0.25).toFixed(2))));
+    leafletMapRef.current?.zoomIn();
   };
 
   const handleZoomOut = () => {
-    setMapZoom((prev) => {
-      const next = Math.max(MIN_MAP_ZOOM, Number((prev - 0.25).toFixed(2)));
-      setMapOffset((cur) => clampMapOffset(cur.x, cur.y, next));
-      return next;
-    });
+    leafletMapRef.current?.zoomOut();
   };
 
   const handleToggleExpand = () => {
     setIsExpanded((prev) => !prev);
-  };
-
-  const handlePointerDown = (event: PointerEvent<HTMLDivElement>) => {
-    if (mapZoom <= 1) return;
-    event.currentTarget.setPointerCapture(event.pointerId);
-    setIsDragging(true);
-    dragStartRef.current = { x: event.clientX, y: event.clientY };
-    offsetStartRef.current = mapOffset;
-  };
-
-  const handlePointerMove = (event: PointerEvent<HTMLDivElement>) => {
-    if (!isDragging) return;
-    const dx = event.clientX - dragStartRef.current.x;
-    const dy = event.clientY - dragStartRef.current.y;
-    setMapOffset(
-      clampMapOffset(
-        offsetStartRef.current.x + dx,
-        offsetStartRef.current.y + dy,
-        mapZoom,
-      ),
-    );
-  };
-
-  const handlePointerUp = () => {
-    setIsDragging(false);
   };
 
   return (
@@ -493,24 +525,9 @@ export function HousePage(_props: SubMenuPageProps) {
         >
           <div
             ref={mapStageRef}
-            className={`house-location__map-stage ${
-              mapZoom > 1 ? 'house-location__map-stage--pannable' : ''
-            } ${isDragging ? 'house-location__map-stage--dragging' : ''}`}
-            onPointerDown={handlePointerDown}
-            onPointerMove={handlePointerMove}
-            onPointerUp={handlePointerUp}
-            onPointerCancel={handlePointerUp}
-          >
-            <img
-              src="/images/map.jpg"
-              alt="TEMENOS HOUSE 오시는 길 지도"
-              className="house-location__map-img"
-              draggable={false}
-              style={{
-                transform: `translate3d(${mapOffset.x}px, ${mapOffset.y}px, 0) scale(${mapZoom})`,
-              }}
-            />
-          </div>
+            className="house-location__map-stage"
+            aria-label="TEMENOS HOUSE 오시는 길 실제 지도"
+          />
 
           <div className="house-location__overlay">
             <div className="house-location__card">

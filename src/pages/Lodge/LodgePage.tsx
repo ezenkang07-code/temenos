@@ -292,11 +292,10 @@ export function LodgePage({ onNavigate }: SubMenuPageProps) {
                   </span>
                 </span>
                 <span
-                  className={`lodge-reserve__icon lodge-reserve__icon--dropdown ${
-                    openPopover === 'schedule'
+                  className={`lodge-reserve__icon lodge-reserve__icon--dropdown ${openPopover === 'schedule'
                       ? 'lodge-reserve__icon--dropdown-open'
                       : ''
-                  }`}
+                    }`}
                   aria-hidden="true"
                 />
               </button>
@@ -344,11 +343,10 @@ export function LodgePage({ onNavigate }: SubMenuPageProps) {
                   </span>
                 </span>
                 <span
-                  className={`lodge-reserve__icon lodge-reserve__icon--dropdown ${
-                    openPopover === 'guests'
+                  className={`lodge-reserve__icon lodge-reserve__icon--dropdown ${openPopover === 'guests'
                       ? 'lodge-reserve__icon--dropdown-open'
                       : ''
-                  }`}
+                    }`}
                   aria-hidden="true"
                 />
               </button>
@@ -470,58 +468,57 @@ export function LodgePage({ onNavigate }: SubMenuPageProps) {
           filteredGroups.map((group, groupIdx) => (
             <article
               key={group.id}
-              className={`lodge-room ${
-                groupIdx > 0 && group.spaciousHeaderGap
+              className={`lodge-room ${groupIdx > 0 && group.spaciousHeaderGap
                   ? 'lodge-room--spacious-head'
                   : ''
-              }`}
+                }`}
               aria-label={group.sectionTitle}
             >
-            <div className="lodge-room__divider" aria-hidden="true" />
-            <h2 className="lodge-room__title">{group.sectionTitle}</h2>
+              <div className="lodge-room__divider" aria-hidden="true" />
+              <h2 className="lodge-room__title">{group.sectionTitle}</h2>
 
-            {group.rooms.map((room) => (
-              <div key={room.id} className="lodge-room__row">
-                <div className="lodge-room__media">
-                  <img
-                    src={room.imageSrc}
-                    alt={room.imageAlt}
-                    className="lodge-room__img"
-                  />
-                </div>
-
-                <div className="lodge-room__info">
-                  <h3 className="lodge-room__type">{room.roomType}</h3>
-
-                  <div className="lodge-room__meta">
-                    {room.specs.map((spec, idx) => (
-                      <span
-                        key={`${room.id}-spec-${idx}`}
-                        aria-hidden={spec === '|' ? true : undefined}
-                      >
-                        {spec}
-                      </span>
-                    ))}
+              {group.rooms.map((room) => (
+                <div key={room.id} className="lodge-room__row">
+                  <div className="lodge-room__media">
+                    <img
+                      src={room.imageSrc}
+                      alt={room.imageAlt}
+                      className="lodge-room__img"
+                    />
                   </div>
 
-                  <p className="lodge-room__price">{room.price}</p>
-                  <p className="lodge-room__price-unit">{room.priceUnit}</p>
+                  <div className="lodge-room__info">
+                    <h3 className="lodge-room__type">{room.roomType}</h3>
 
-                  <button
-                    type="button"
-                    className="lodge-room__view-more"
-                    onClick={() => {
-                      setSelectedRoomId(room.id);
-                      onNavigate?.(room.href);
-                    }}
-                  >
-                    <span>View more</span>
-                    <span className="lodge-room__arrow" aria-hidden="true" />
-                  </button>
+                    <div className="lodge-room__meta">
+                      {room.specs.map((spec, idx) => (
+                        <span
+                          key={`${room.id}-spec-${idx}`}
+                          aria-hidden={spec === '|' ? true : undefined}
+                        >
+                          {spec}
+                        </span>
+                      ))}
+                    </div>
+
+                    <p className="lodge-room__price">{room.price}</p>
+                    <p className="lodge-room__price-unit">{room.priceUnit}</p>
+
+                    <button
+                      type="button"
+                      className="lodge-room__view-more"
+                      onClick={() => {
+                        setSelectedRoomId(room.id);
+                        onNavigate?.(room.href);
+                      }}
+                    >
+                      <span>View more</span>
+                      <span className="lodge-room__arrow" aria-hidden="true" />
+                    </button>
+                  </div>
                 </div>
-              </div>
-            ))}
-          </article>
+              ))}
+            </article>
           ))
         ) : (
           <div className="lodge-rooms__empty">
