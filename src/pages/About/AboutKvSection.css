@@ -24,6 +24,7 @@
   width: 100%;
   height: 100vh;
   overflow: hidden;
+  transform: translateZ(0);
 }
 
 .about-kv__stage {
@@ -113,6 +114,16 @@
 
 .about-kv__copy-char {
   will-change: color;
+}
+
+@media (max-width: 768px) {
+  .about-kv__stage {
+    gap: 28px;
+  }
+
+  .about-kv__intro {
+    gap: 24px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -124,6 +124,8 @@ export function AboutKvSection({
           return Math.max(180, Math.round((getTargetWidth() * 300) / 1760));
         };
 
+        const isMobileViewport = window.innerWidth <= 768;
+
         const getStageDropY = () => 80;
 
         if (!scrollShrink) {
@@ -154,7 +156,7 @@ export function AboutKvSection({
             trigger: kvEl,
             start: () => `top ${getHeaderHeight()}px`,
             end: 'bottom bottom',
-            scrub: 1.5,
+            scrub: isMobileViewport ? 0.8 : 1.5,
             invalidateOnRefresh: true,
           },
         });

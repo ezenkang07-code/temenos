@@ -214,6 +214,10 @@
 }
 
 @media (max-width: 1024px) {
+  .commons-header-spacer {
+    margin-bottom: -1px;
+  }
+
   .commons-header__right,
   .commons-header__nav-list {
     gap: 36px;

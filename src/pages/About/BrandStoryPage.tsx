@@ -108,34 +108,61 @@ export function BrandStoryPage(_props: SubMenuPageProps) {
     const mm = gsap.matchMedia();
 
     mm.add(
-      '(prefers-reduced-motion: no-preference)',
-      () => {
-        const tl = gsap.timeline({
-          scrollTrigger: {
-            trigger: valuesEl,
-            start: 'top 80%',
-            once: true,
-          },
-        });
+      {
+        isDesktop: '(min-width: 769px)',
+        canAnimate: '(prefers-reduced-motion: no-preference)',
+      },
+      (context) => {
+        const { isDesktop, canAnimate } = context.conditions ?? {};
+        if (!canAnimate) return;
 
-        tl.from('.brand-values__title', {
+        gsap.from('.brand-values__title', {
           y: 26,
           opacity: 0,
           duration: 0.85,
           ease: 'power3.out',
           clearProps: 'transform,opacity',
-        }).from(
-          '.brand-values__card',
-          {
+          scrollTrigger: {
+            trigger: valuesEl,
+            start: 'top 85%',
+            once: true,
+          },
+        });
+
+        if (isDesktop) {
+          gsap.from('.brand-values__card', {
             y: 32,
             opacity: 0,
             duration: 0.9,
             stagger: 0.1,
             ease: 'power3.out',
             clearProps: 'transform,opacity',
-          },
-          0.18,
-        );
+            scrollTrigger: {
+              trigger: valuesEl,
+              start: 'top 80%',
+              once: true,
+            },
+          });
+        } else {
+          const cards = gsap.utils.toArray<HTMLElement>(
+            '.brand-values__card',
+            valuesEl,
+          );
+          cards.forEach((card) => {
+            gsap.from(card, {
+              y: 28,
+              opacity: 0,
+              duration: 0.8,
+              ease: 'power3.out',
+              clearProps: 'transform,opacity',
+              scrollTrigger: {
+                trigger: card,
+                start: 'top 90%',
+                once: true,
+              },
+            });
+          });
+        }
       },
       valuesEl,
     );
