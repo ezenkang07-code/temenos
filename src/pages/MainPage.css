@@ -625,6 +625,17 @@
   .main-intro__desc {
     font-size: 16px;
   }
+
+  .main-intro__more-btn {
+    gap: 6px;
+    padding: 8px 12px;
+    font-size: 12px;
+  }
+
+  .main-intro__more-btn .commons-view-more__icon {
+    width: 10px;
+    height: 8px;
+  }
 }
 
 @media (max-width: 900px) {
