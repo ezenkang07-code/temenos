@@ -234,6 +234,7 @@ export function MainPage({ onNavigate }: MainPageProps) {
   const guestsRef = useRef<HTMLDivElement | null>(null);
   const kvRef = useRef<HTMLElement | null>(null);
   const introRef = useRef<HTMLElement | null>(null);
+  const lodgesRef = useRef<HTMLElement | null>(null);
   const experienceRef = useRef<HTMLElement | null>(null);
   const bannerRef = useRef<HTMLElement | null>(null);
 
@@ -407,6 +408,61 @@ export function MainPage({ onNavigate }: MainPageProps) {
         );
       },
       introEl,
+    );
+
+    return () => mm.revert();
+  }, []);
+
+  useEffect(() => {
+    const lodgesEl = lodgesRef.current;
+    if (!lodgesEl) return;
+
+    const mm = gsap.matchMedia();
+
+    mm.add(
+      '(prefers-reduced-motion: no-preference)',
+      () => {
+        const tl = gsap.timeline({
+          scrollTrigger: {
+            trigger: lodgesEl,
+            start: 'top 82%',
+            once: true,
+          },
+        });
+
+        tl.from('.main-lodges__title-line', {
+          letterSpacing: '0.1em',
+          duration: 1.1,
+          ease: 'expo.out',
+          clearProps: 'letterSpacing',
+        })
+          .from(
+            '.main-lodges__title-char',
+            {
+              yPercent: 110,
+              opacity: 0,
+              filter: 'blur(5px)',
+              duration: 1.0,
+              stagger: 0.04,
+              ease: 'expo.out',
+              clearProps: 'transform,opacity,filter',
+            },
+            0,
+          )
+          .from(
+            '.main-lodges__desc',
+            {
+              y: 22,
+              clipPath: 'inset(0% 0% 100% 0%)',
+              opacity: 0,
+              duration: 0.95,
+              ease: 'power3.out',
+              clearProps: 'transform,opacity,clipPath',
+            },
+            0.2,
+          );
+      },
+      lodgesEl,
     );
 
     return () => mm.revert();
@@ -930,11 +986,19 @@ export function MainPage({ onNavigate }: MainPageProps) {
 
       <section
         id="lodges"
+        ref={lodgesRef}
         className="main-lodges"
         aria-label="THE LODGES"
       >
         <div className="main-lodges__header">
-          <h2 className="main-lodges__title aboreto-regular">THE LODGES</h2>
+          <h2 className="main-lodges__title aboreto-regular" aria-label="THE LODGES">
+            {renderSplitLines(
+              ['THE LODGES'],
+              'main-lodges__title-mask',
+              'main-lodges__title-line',
+              'main-lodges__title-char',
+            )}
+          </h2>
           <p className="main-lodges__desc">
             <span className="main-lodges__desc-desktop">
               서로 다른 자연의 풍경을 품은 세 가지 형태의 프라이빗 독채입니다.
