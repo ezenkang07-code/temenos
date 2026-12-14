@@ -168,8 +168,8 @@ export function ShalaPage(_props: SubMenuPageProps) {
             rotateX: -32,
             filter: 'blur(5px)',
             opacity: 0,
-            duration: 1.0,
-            stagger: 0.045,
+            duration: 1.25,
+            stagger: 0.065,
             ease: 'expo.out',
             clearProps: 'transform,opacity,filter',
           })
@@ -179,12 +179,12 @@ export function ShalaPage(_props: SubMenuPageProps) {
               y: 22,
               clipPath: 'inset(0% 0% 100% 0%)',
               opacity: 0,
-              duration: 0.9,
-              stagger: 0.14,
+              duration: 1.2,
+              stagger: 0.2,
               ease: 'power3.out',
               clearProps: 'transform,opacity,clipPath',
             },
-            0.16,
+            0.2,
           )
           .from(
             '.shala-intro__item .shala-intro__number',
@@ -247,11 +247,11 @@ export function ShalaPage(_props: SubMenuPageProps) {
               x: -18,
               clipPath: 'inset(0% 100% 0% 0%)',
               opacity: 0,
-              duration: 0.8,
+              duration: 1.05,
               ease: 'power2.out',
               clearProps: 'transform,opacity,clipPath',
             },
-            0.42,
+            0.45,
           )
           .from(
             '.shala-wellness__desc',
@@ -259,12 +259,12 @@ export function ShalaPage(_props: SubMenuPageProps) {
               y: 24,
               clipPath: 'inset(0% 0% 100% 0%)',
               opacity: 0,
-              duration: 0.95,
-              stagger: 0.16,
+              duration: 1.25,
+              stagger: 0.22,
               ease: 'power3.out',
               clearProps: 'transform,opacity,clipPath',
             },
-            0.18,
+            0.22,
           )
           .from(
             '.shala-wellness__media-col--right .shala-intro__number',

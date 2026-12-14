@@ -162,6 +162,32 @@ const PROMOTIONS: readonly PromotionItem[] = [
     ],
     period: '2026.12.03 - 2027.12.31',
   },
+  {
+    id: 'promotion-09',
+    status: 'ongoing',
+    imageSrc: '/images/promotion-09.jpg',
+    imageAlt: '새해 연박 스테이 숙박 요금 할인',
+    tag: '#EVENT',
+    title: '새해 연박 스테이 숙박 요금 할인',
+    descriptionLines: [
+      '2박 이상 연박 투숙 시 1박당 2만 원 할인 혜택을 제공합니다.',
+      '길어진 휴식과 함께 더욱 여유로운 시간을 누려보세요.',
+    ],
+    period: '2027.01.01 - 2027.02.01',
+  },
+  {
+    id: 'promotion-10',
+    status: 'ongoing',
+    imageSrc: '/images/promotion-10.jpg',
+    imageAlt: '겨울·설 연휴 패밀리 케어 패키지',
+    tag: '#EVENT',
+    title: '겨울·설 연휴 패밀리 케어 패키지',
+    descriptionLines: [
+      '연휴 기간 가족 동반 고객께 객실 여건에 맞춘 체크인·체크아웃',
+      '시간 안내와 식사·라운지 좌석 우선 배정 혜택을 지원합니다',
+    ],
+    period: '2027 설 연휴 기간',
+  },
 ];
 
 export function PromotionPage(_props: SubMenuPageProps) {
