@@ -487,6 +487,10 @@
   word-break: keep-all;
 }
 
+.esg-metrics__desc--mobile {
+  display: none;
+}
+
 @media (max-width: 1279px) {
   .esg-metrics__desc br {
     display: none;
@@ -594,5 +598,21 @@
 
   .esg-metrics__desc span:not(:last-child)::after {
     content: ' ';
+  }
+
+  .esg-metrics__desc--desktop {
+    display: none;
+  }
+
+  .esg-metrics__desc--mobile {
+    display: block;
+  }
+
+  .esg-metrics__desc--mobile br {
+    display: inline;
+  }
+
+  .esg-metrics__desc--mobile span:not(:last-child)::after {
+    content: '';
   }
 }

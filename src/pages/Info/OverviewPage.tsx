@@ -172,8 +172,9 @@ export function OverviewPage(_props: SubMenuPageProps) {
             experience beyond stay
           </h2>
           <p className="overview-experience__desc">
-            머무는 시간을 넘어 몸과 마음의 감각을 깊이 깨우는 테메노스만의
-            웰니스 공간입니다.
+            머무는 시간을 넘어 몸과 마음의 감각을 깊이 깨우는
+            <br className="overview-experience__mobile-break" />{' '}
+            테메노스만의 웰니스 공간입니다.
           </p>
         </header>
 

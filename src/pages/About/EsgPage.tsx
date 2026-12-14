@@ -178,6 +178,7 @@ interface EsgMetricItem {
   suffix?: string;
   labelLines: readonly string[];
   descriptionLines: readonly string[];
+  mobileDescriptionLines?: readonly string[];
 }
 
 const ESG_METRICS: readonly EsgMetricItem[] = [
@@ -189,6 +190,10 @@ const ESG_METRICS: readonly EsgMetricItem[] = [
     descriptionLines: [
       '자연 부하를 최소화 하기 위해',
       '하루 투숙 인원을 엄격하게 제한.',
+    ],
+    mobileDescriptionLines: [
+      '자연 부하를 최소화 하기 위해 하루 투숙 인원을',
+      '엄격하게 제한.',
     ],
   },
   {
@@ -211,6 +216,10 @@ const ESG_METRICS: readonly EsgMetricItem[] = [
     descriptionLines: [
       'Cellar, 조식에 반경 30km 이내',
       '친환경 농가 직거래 재료 사용.',
+    ],
+    mobileDescriptionLines: [
+      'Cellar, 조식에 반경 30km 이내 친환경 농가 직거래',
+      '재료 사용.',
     ],
   },
   {
@@ -521,9 +530,20 @@ export function EsgPage(_props: SubMenuPageProps) {
                 <p className="esg-metrics__label">
                   {renderLines(metric.labelLines)}
                 </p>
-                <p className="esg-metrics__desc">
-                  {renderLines(metric.descriptionLines)}
-                </p>
+                {metric.mobileDescriptionLines ? (
+                  <>
+                    <p className="esg-metrics__desc esg-metrics__desc--desktop">
+                      {renderLines(metric.descriptionLines)}
+                    </p>
+                    <p className="esg-metrics__desc esg-metrics__desc--mobile">
+                      {renderLines(metric.mobileDescriptionLines)}
+                    </p>
+                  </>
+                ) : (
+                  <p className="esg-metrics__desc">
+                    {renderLines(metric.descriptionLines)}
+                  </p>
+                )}
               </div>
             ))}
           </div>

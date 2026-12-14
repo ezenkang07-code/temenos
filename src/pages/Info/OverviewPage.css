@@ -37,6 +37,10 @@
   word-break: keep-all;
 }
 
+.overview-experience__mobile-break {
+  display: none;
+}
+
 .overview-facilities__grid {
   margin-top: 80px;
   display: grid;
@@ -177,6 +181,10 @@
   .overview-experience {
     margin-top: 56px;
     padding-bottom: 80px;
+  }
+
+  .overview-experience__mobile-break {
+    display: inline;
   }
 
   .overview-facilities__grid {
