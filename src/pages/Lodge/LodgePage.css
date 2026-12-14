@@ -392,11 +392,11 @@
 }
 
 .lodge-room__view-more {
-  margin-top: 60px;
+  margin-top: 40px;
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 5px 15px;
+  padding: 10px 20px;
   border: 0;
   border-radius: 10px;
   background-color: var(--main-font-color);
@@ -516,7 +516,7 @@
   }
 
   .lodge-room__view-more {
-    margin-top: 36px;
+    margin-top: 28px;
   }
 
   .lodge-reserve__box {
