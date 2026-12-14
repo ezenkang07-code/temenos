@@ -1494,6 +1494,13 @@
     margin-top: 48px;
   }
 
+  .forest-villa-options__toggle-icon,
+  .forest-villa-options__icon-plus,
+  .forest-villa-options__icon-minus {
+    width: 11px;
+    height: 11px;
+  }
+
   .forest-villa-options__stepper-btn {
     width: 26px;
     height: 26px;
