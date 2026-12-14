@@ -230,13 +230,34 @@ export function CellarPage(_props: SubMenuPageProps) {
       : null;
 
   const stepSlide = (dir: 1 | -1) => {
-    setSlideState((prev) => ({
-      activeIndex:
-        (prev.activeIndex + dir + CELLAR_SLIDES.length) % CELLAR_SLIDES.length,
-      prevIndex: prev.activeIndex,
-      dir,
-      seq: prev.seq + 1,
-    }));
+    setSlideState((prev) => {
+      const nextIndex = Math.max(
+        0,
+        Math.min(CELLAR_SLIDES.length - 1, prev.activeIndex + dir),
+      );
+      if (nextIndex === prev.activeIndex) return prev;
+      return {
+        activeIndex: nextIndex,
+        prevIndex: prev.activeIndex,
+        dir,
+        seq: prev.seq + 1,
+      };
+    });
+  };
+
+  const isAtStart = slideState.activeIndex === 0;
+  const isAtEnd = slideState.activeIndex === CELLAR_SLIDES.length - 1;
+
+  const goToSlide = (targetIndex: number) => {
+    setSlideState((prev) => {
+      if (targetIndex === prev.activeIndex) return prev;
+      return {
+        activeIndex: targetIndex,
+        prevIndex: prev.activeIndex,
+        dir: targetIndex > prev.activeIndex ? 1 : -1,
+        seq: prev.seq + 1,
+      };
+    });
   };
 
   useEffect(() => {
@@ -498,6 +519,7 @@ export function CellarPage(_props: SubMenuPageProps) {
             type="button"
             className="cellar-spaces__nav cellar-spaces__nav--prev"
             aria-label="이전 다이닝 공간"
+            disabled={isAtStart}
             onClick={() => stepSlide(-1)}
           >
             <img
@@ -563,10 +585,34 @@ export function CellarPage(_props: SubMenuPageProps) {
             </div>
           </div>
 
+          <div
+            className="cellar-spaces__anchors"
+            role="tablist"
+            aria-label="다이닝 공간 선택"
+          >
+            {CELLAR_SLIDES.map((slide, idx) => {
+              const isActive = idx === slideState.activeIndex;
+              return (
+                <button
+                  key={slide.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={isActive}
+                  aria-label={`${slide.title} 보기`}
+                  className={`cellar-spaces__anchor ${
+                    isActive ? 'cellar-spaces__anchor--active' : ''
+                  }`}
+                  onClick={() => goToSlide(idx)}
+                />
+              );
+            })}
+          </div>
+
           <button
             type="button"
             className="cellar-spaces__nav cellar-spaces__nav--next"
             aria-label="다음 다이닝 공간"
+            disabled={isAtEnd}
             onClick={() => stepSlide(1)}
           >
             <img

@@ -428,9 +428,37 @@
   transform: translateX(3px);
 }
 
-@media (min-width: 961px) and (max-width: 1440px) {
+@media (min-width: 961px) and (max-width: 1480px) {
   .lodge-room__media {
     flex-basis: 60%;
+  }
+
+  .lodge-room__meta {
+    margin-top: 12px;
+    gap: 14px;
+    font-size: 14px;
+  }
+
+  .lodge-room__price {
+    margin-top: 18px;
+  }
+
+  .lodge-room__price-unit {
+    margin-top: 6px;
+    font-size: 14px;
+  }
+
+  .lodge-room__view-more {
+    margin-top: 16px;
+    gap: 6px;
+    padding: 7px 14px;
+    border-radius: 8px;
+    font-size: 12px;
+  }
+
+  .lodge-room__arrow {
+    width: 10px;
+    height: 8px;
   }
 }
 
