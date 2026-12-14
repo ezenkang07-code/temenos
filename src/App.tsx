@@ -1,4 +1,8 @@
-import { useEffect, useState, type ComponentType } from 'react';
+import { useEffect, useRef, useState, type ComponentType } from 'react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import Lenis from 'lenis';
+import 'lenis/dist/lenis.css';
 import { Footer, Header } from './commons';
 import { MainPage } from './pages/MainPage';
 import { BrandStoryPage, EsgPage, type SubMenuPageProps } from './pages/About';
@@ -53,11 +57,47 @@ export function App() {
   const [route, setRoute] = useState<string>(() =>
     normalizeRoute(window.location.pathname),
   );
+  const lenisRef = useRef<Lenis | null>(null);
+
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      return undefined;
+    }
+
+    gsap.registerPlugin(ScrollTrigger);
+
+    const lenis = new Lenis({
+      duration: 1.2,
+      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      smoothWheel: true,
+      wheelMultiplier: 1,
+    });
+    lenisRef.current = lenis;
+
+    lenis.on('scroll', ScrollTrigger.update);
+
+    const updateLenis = (time: number) => {
+      lenis.raf(time * 1000);
+    };
+
+    gsap.ticker.add(updateLenis);
+    gsap.ticker.lagSmoothing(0);
+
+    return () => {
+      gsap.ticker.remove(updateLenis);
+      lenis.destroy();
+      lenisRef.current = null;
+    };
+  }, []);
 
   useEffect(() => {
     const handlePopState = () => {
       setRoute(normalizeRoute(window.location.pathname));
-      window.scrollTo({ top: 0, behavior: 'auto' });
+      if (lenisRef.current) {
+        lenisRef.current.scrollTo(0, { immediate: true });
+      } else {
+        window.scrollTo({ top: 0, behavior: 'auto' });
+      }
     };
 
     window.addEventListener('popstate', handlePopState);
@@ -70,7 +110,11 @@ export function App() {
       window.history.pushState({}, '', nextRoute);
       setRoute(nextRoute);
     }
-    window.scrollTo({ top: 0, behavior: 'auto' });
+    if (lenisRef.current) {
+      lenisRef.current.scrollTo(0, { immediate: true });
+    } else {
+      window.scrollTo({ top: 0, behavior: 'auto' });
+    }
   };
 
   const SubMenuComponent = SUB_MENU_ROUTES[route];
