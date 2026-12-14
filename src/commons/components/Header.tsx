@@ -352,21 +352,30 @@ export function Header({
                   </div>
                 )}
 
-                {hasSubItems && isGroupOpen && (
-                  <ul className="commons-header__mobile-subnav">
-                    {item.subItems!.map((subItem) => (
-                      <li key={subItem.href}>
-                        <a
-                          href={subItem.href}
-                          className="commons-header__sublink"
-                          tabIndex={mobileOpen ? 0 : -1}
-                          onClick={(e) => handleLinkClick(e, subItem.href)}
-                        >
-                          {subItem.label}
-                        </a>
-                      </li>
-                    ))}
-                  </ul>
+                {hasSubItems && (
+                  <div
+                    className={`commons-header__mobile-subnav-wrap ${
+                      isGroupOpen
+                        ? 'commons-header__mobile-subnav-wrap--open'
+                        : ''
+                    }`}
+                    aria-hidden={!isGroupOpen}
+                  >
+                    <ul className="commons-header__mobile-subnav">
+                      {item.subItems!.map((subItem) => (
+                        <li key={subItem.href}>
+                          <a
+                            href={subItem.href}
+                            className="commons-header__sublink"
+                            tabIndex={mobileOpen && isGroupOpen ? 0 : -1}
+                            onClick={(e) => handleLinkClick(e, subItem.href)}
+                          >
+                            {subItem.label}
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
                 )}
               </div>
             );

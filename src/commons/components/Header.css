@@ -364,11 +364,35 @@
     transform: rotate(180deg);
   }
 
+  .commons-header__mobile-subnav-wrap {
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    transition:
+      grid-template-rows 360ms cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 280ms ease;
+  }
+
+  .commons-header__mobile-subnav-wrap--open {
+    grid-template-rows: 1fr;
+    opacity: 1;
+  }
+
   .commons-header__mobile-subnav {
+    overflow: hidden;
     display: flex;
     flex-direction: column;
     gap: 14px;
+    padding: 0 0 0 12px;
+    transform: translateY(-6px);
+    transition:
+      padding 360ms cubic-bezier(0.22, 1, 0.36, 1),
+      transform 360ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .commons-header__mobile-subnav-wrap--open .commons-header__mobile-subnav {
     padding: 14px 0 4px 12px;
+    transform: translateY(0);
   }
 
   .commons-header__reserve-btn--mobile {
