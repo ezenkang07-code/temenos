@@ -248,13 +248,12 @@ export function VillaDetailTemplate({
     setChildren,
     setSelectedRoomId,
     updateOptionQuantity,
-    resetOptions,
   } = useLodgeReservation();
   const [openPopover, setOpenPopover] = useState<'schedule' | 'guests' | null>(
     null,
   );
   const [openGuideIds, setOpenGuideIds] = useState<Record<string, boolean>>({});
-  const [openOptionId, setOpenOptionId] = useState<string | null>(null);
+  const [openOptionId, setOpenOptionId] = useState<string | null>('dining');
   const bookingBarRef = useRef<HTMLDivElement | null>(null);
   const sliderViewportRef = useRef<HTMLDivElement | null>(null);
   const activeIndex = slideState.activeIndex;
@@ -970,18 +969,6 @@ export function VillaDetailTemplate({
             <div className="forest-villa-options" aria-label="옵션 선택">
               <div className="forest-villa-options__header">
                 <p className="forest-villa-options__heading">Option</p>
-                <button
-                  type="button"
-                  className="forest-villa-options__reset-btn"
-                  aria-label="옵션 초기화"
-                  title="옵션 초기화"
-                  onClick={() => resetOptions()}
-                >
-                  <span
-                    className="forest-villa-options__reset-icon"
-                    aria-hidden="true"
-                  />
-                </button>
               </div>
 
               <div className="forest-villa-options__categories">
@@ -1018,15 +1005,15 @@ export function VillaDetailTemplate({
                           <img
                             src="/icons/plus-btn.svg"
                             alt=""
-                            width={9}
-                            height={9}
+                            width={10}
+                            height={10}
                             className="forest-villa-options__icon-plus"
                           />
                           <img
                             src="/icons/minus-btn.svg"
                             alt=""
-                            width={9}
-                            height={1}
+                            width={10}
+                            height={10}
                             className="forest-villa-options__icon-minus"
                           />
                         </span>
