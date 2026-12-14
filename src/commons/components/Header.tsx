@@ -228,13 +228,12 @@ export function Header({
               <ul className="commons-header__nav-list">
                 {navItems.map((item) => (
                   <li key={item.href} className="commons-header__nav-item">
-                    <a
-                      href={item.href}
-                      className="commons-header__link aboreto-regular"
-                      onClick={(e) => e.preventDefault()}
+                    <button
+                      type="button"
+                      className="commons-header__link commons-header__link-btn aboreto-regular"
                     >
                       {item.label}
-                    </a>
+                    </button>
 
                     {item.subItems && item.subItems.length > 0 && (
                       <ul className="commons-header__submenu">
@@ -313,44 +312,45 @@ export function Header({
 
             return (
               <div key={item.href} className="commons-header__mobile-group">
-                <div className="commons-header__mobile-group-head">
-                  <a
-                    href={item.href}
-                    className="commons-header__link aboreto-regular"
+                {hasSubItems ? (
+                  <button
+                    type="button"
+                    className="commons-header__mobile-group-head commons-header__mobile-group-btn"
+                    aria-label={`${item.label} 하위 메뉴 ${
+                      isGroupOpen ? '접기' : '펼치기'
+                    }`}
+                    aria-expanded={isGroupOpen}
                     tabIndex={mobileOpen ? 0 : -1}
-                    aria-expanded={hasSubItems ? isGroupOpen : undefined}
-                    onClick={(e) => {
-                      if (hasSubItems) {
-                        e.preventDefault();
-                        setOpenMobileGroup(isGroupOpen ? null : item.label);
-                      } else {
-                        handleLinkClick(e, item.href);
-                      }
-                    }}
+                    onClick={() =>
+                      setOpenMobileGroup(isGroupOpen ? null : item.label)
+                    }
                   >
-                    {item.label}
-                  </a>
-                  {hasSubItems && (
-                    <button
-                      type="button"
+                    <span className="commons-header__link aboreto-regular">
+                      {item.label}
+                    </span>
+                    <span
                       className={`commons-header__mobile-toggle ${
                         isGroupOpen
                           ? 'commons-header__mobile-toggle--open'
                           : ''
                       }`}
-                      aria-label={`${item.label} 하위 메뉴 ${
-                        isGroupOpen ? '접기' : '펼치기'
-                      }`}
-                      aria-expanded={isGroupOpen}
-                      tabIndex={mobileOpen ? 0 : -1}
-                      onClick={() =>
-                        setOpenMobileGroup(isGroupOpen ? null : item.label)
-                      }
+                      aria-hidden="true"
                     >
                       <ChevronDown size={18} />
-                    </button>
-                  )}
-                </div>
+                    </span>
+                  </button>
+                ) : (
+                  <div className="commons-header__mobile-group-head">
+                    <a
+                      href={item.href}
+                      className="commons-header__link aboreto-regular"
+                      tabIndex={mobileOpen ? 0 : -1}
+                      onClick={(e) => handleLinkClick(e, item.href)}
+                    >
+                      {item.label}
+                    </a>
+                  </div>
+                )}
 
                 {hasSubItems && isGroupOpen && (
                   <ul className="commons-header__mobile-subnav">

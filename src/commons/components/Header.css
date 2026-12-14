@@ -82,6 +82,13 @@
   transition: color 180ms ease;
 }
 
+.commons-header__link-btn {
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+}
+
 .commons-header__link:hover {
   color: var(--sub-font-color);
 }
@@ -328,6 +335,15 @@
     align-items: center;
     justify-content: space-between;
     gap: 12px;
+  }
+
+  .commons-header__mobile-group-btn {
+    width: 100%;
+    padding: 0;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    text-align: left;
   }
 
   .commons-header__mobile-toggle {
