@@ -21,7 +21,7 @@ gsap.registerPlugin(ScrollTrigger);
 const INTRO_MAIN_IMAGE = '/images/main-center-img.jpg';
 
 const KV_EYEBROW_ITEMS = [
-  { label: 'LODGE', href: '/lodge' },
+  { label: 'HOUSE', href: '/service/house' },
   { label: '|', href: null },
   { label: 'SHALA', href: '/service/shala' },
   { label: '|', href: null },
