@@ -137,8 +137,8 @@ function renderParagraphLines(lines: readonly string[]) {
 const MIN_MAP_ZOOM = 12;
 const MAX_MAP_ZOOM = 18;
 const INITIAL_MAP_ZOOM = 16;
-const TEMENOS_PIN_COORDS: [number, number] = [37.6245, 127.3585];
-const TEMENOS_INITIAL_CENTER: [number, number] = [37.6245, 127.3550];
+const TEMENOS_PIN_COORDS: [number, number] = [37.6240, 127.3662];
+const TEMENOS_INITIAL_CENTER: [number, number] = [37.6240, 127.3605];
 
 export function HousePage(_props: SubMenuPageProps) {
   const [mapZoom, setMapZoom] = useState(INITIAL_MAP_ZOOM);
