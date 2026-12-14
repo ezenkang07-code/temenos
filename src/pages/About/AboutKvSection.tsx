@@ -4,6 +4,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import './AboutKvSection.css';
 
 gsap.registerPlugin(ScrollTrigger);
+ScrollTrigger.config({ ignoreMobileResize: true });
 
 export function renderRevealChars(text: string, keyPrefix: string) {
   return Array.from(text).map((char, index) =>
@@ -154,9 +155,8 @@ export function AboutKvSection({
         const shrinkTl = gsap.timeline({
           scrollTrigger: {
             trigger: kvEl,
-            start: () => `top ${getHeaderHeight() - 12}px`,
+            start: () => `top ${getHeaderHeight() - 20}px`,
             toggleActions: 'play none none reverse',
-            invalidateOnRefresh: true,
           },
         });
 
@@ -223,8 +223,7 @@ export function AboutKvSection({
               trigger: kvEl,
               start: () => `top ${getHeaderHeight()}px`,
               end: 'bottom bottom',
-              scrub: isMobileViewport ? 0.8 : 1.2,
-              invalidateOnRefresh: true,
+              scrub: isMobileViewport ? true : 1.2,
             },
           });
 

@@ -23,8 +23,8 @@
   top: 0;
   width: 100%;
   height: 100vh;
+  height: 100svh;
   overflow: hidden;
-  transform: translateZ(0);
 }
 
 .about-kv__stage {
@@ -43,7 +43,6 @@
   max-height: 450px;
   overflow: hidden;
   background-color: var(--main-font-color);
-  will-change: width, height;
 }
 
 .about-kv__img {
