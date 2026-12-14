@@ -1074,8 +1074,9 @@ export function MainPage({ onNavigate }: MainPageProps) {
             테메노스로 당신을 초대합니다.
           </h2>
           <p className="main-banner__desc">
-            사계절의 숲이 머무는 프라이빗 빌라에서
-            <br />특별한 휴식을 계획해보세요.
+            사계절의 숲이 머무는 프라이빗 빌라에서{' '}
+            <br className="main-banner__desc-mobile-break" />
+            특별한 휴식을 계획해보세요.
           </p>
           <div className="main-banner__actions">
             <a

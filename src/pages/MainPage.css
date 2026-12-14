@@ -1289,20 +1289,24 @@
   margin: 0;
   font-family: var(--font-pretendard);
   font-size: 40px;
-  font-weight: 700;
+  font-weight: 500;
   line-height: 1.35;
   color: var(--bg-color);
 }
 
 .main-banner__desc {
-  margin: 40px 0 0;
+  margin: 20px 0 0;
   font-family: var(--font-pretendard);
   font-size: 20px;
   font-weight: 400;
   line-height: 1.5;
-  color: var(--sub-bg-color);
+  color: var(--third-bg-color);
   word-break: keep-all;
   overflow-wrap: break-word;
+}
+
+.main-banner__desc-mobile-break {
+  display: none;
 }
 
 .main-banner__actions {
@@ -1322,7 +1326,7 @@
   border-radius: 15px;
   font-family: var(--font-pretendard);
   font-size: 20px;
-  font-weight: 600;
+  font-weight: 500;
   line-height: 1;
   color: var(--bg-color);
   white-space: nowrap;
@@ -1388,7 +1392,7 @@
   }
 
   .main-banner__desc {
-    margin-top: 14px;
+    margin-top: 20px;
     font-size: 15px;
   }
 
@@ -1416,8 +1420,12 @@
   }
 
   .main-banner__desc {
-    margin-top: 12px;
+    margin-top: 20px;
     font-size: 14px;
+  }
+
+  .main-banner__desc-mobile-break {
+    display: inline;
   }
 
   .main-banner__actions {
@@ -1455,7 +1463,7 @@
   }
 
   .main-banner__desc {
-    margin-top: 10px;
+    margin-top: 20px;
     font-size: 14px;
     line-height: 1.5;
   }
